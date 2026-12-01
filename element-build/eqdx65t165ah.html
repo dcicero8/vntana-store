@@ -10,7 +10,7 @@
   .cf{display:inline-block;background:#fff3d6;color:#8a5a00;border:1px solid #f0cf7a;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800;letter-spacing:.03em;margin-left:6px;vertical-align:middle;white-space:nowrap}
   .open{background:#fff8e6;border:1px solid #f2dfa8;border-radius:10px;padding:14px 18px;margin:18px 0 6px;font-size:14px}
   .open b.h{display:block;font-size:15px;color:#8a5a00;margin-bottom:6px}
-  .open ul{margin:0;padding-left:20px}
+  .open ul{margin:6px 0 0;padding-left:20px}
   .open li{margin:4px 0}
   .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:10px 0 16px}
   .gal a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}
@@ -28,20 +28,20 @@
 <div class="head"><div class="wrap">
   <div class="crumbs">Element Electronics / EQDX65T165AH</div>
   <h1>Element 65" TiVo TV UHD 165Hz OLED</h1>
-  <p><span class="pill">SKU: EQDX65T165AH</span><span class="pill">Prefix: EQDX65T165AH_</span><span class="pill">Assets: 1 (TV on its stand, screen off)</span><span class="pill">Size on stand: 56.9 &times; 35.4 &times; 11.3 in (W &times; H &times; D)</span><span class="pill">Due: agreed before start</span></p>
+  <p><span class="pill">SKU: EQDX65T165AH</span><span class="pill">Prefix: EQDX65T165AH_</span><span class="pill">Assets: 1 (TV on its stand, screen off)</span><span class="pill">Size on stand: 56.9 &times; 35.4 in (W &times; H)</span><span class="pill">Due: agreed before start</span></p>
 </div></div>
 
 <div class="wrap">
 
 <div class="open">
-  <b class="h">Open questions with Element (Nov 30, 2026)</b>
-  Everything marked <span class="cf" style="margin:0 4px">CONFIRM</span> below is waiting on an answer. You can start now: the panel, the rear housing and the ports do not depend on any of them. We will update this page and tell you when the answers arrive.
+  <b class="h">One open question with Element (Nov 30, 2026): the depth of the stand</b>
+  Element lists the TV as 11.3 in (287 mm) deep on its stand. The Side and Top renders both measure 317 mm. We have asked Element which is right.
   <ul>
-    <li><b>Stand depth.</b> Element lists 11.3 in (287 mm). The Side and Top renders both measure about 317 mm. Build the stand from the Side render for now.</li>
-    <li><b>The side without ports.</b> There is no render of it. The Back render shows a small recess on that side (likely the power inlet).</li>
-    <li><b>Underside.</b> No bottom view of the housing or of the stand feet.</li>
-    <li><b>Port labels.</b> The Side render shows no printed labels next to the ports. We are asking whether the real product has them.</li>
+    <li><b>Build the two feet last.</b> Nothing else on this page depends on the answer, so you can start now.</li>
+    <li>If you have not heard from us by <b>end of day Wednesday, Dec 2</b>, build the feet from the Side render (317 mm).</li>
+    <li>If the number changes later, only the length of the feet changes.</li>
   </ul>
+  <p style="margin:8px 0 0">The renders do not show the side without ports or the underside. Do not wait for these: build what the renders show and keep hidden areas plain. Section 1 says what to do for each.</p>
 </div>
 
 <!-- 0 -->
@@ -51,9 +51,10 @@
     <p style="font-size:17px;margin:0 0 10px"><b>Create a 3D model, in one colorway, of the Element 65" TiVo OLED TV standing on its two-foot stand, using the provided reference images and specs. The model must be true to size, because it will be viewed in 3D and in AR. A CAD file is not available as a starting point.</b></p>
     <ul class="rules">
       <li><b>Deliverables:</b> a GLB plus your source files (section 5). We review the GLB in the VNTANA viewer.</li>
-      <li><b>Effort:</b> about 2 working days. The shapes are simpler than the 32" portable TV (a flat panel, one ribbed box, two feet), and there are no printed labels to rebuild. The ribbed rear housing and the nine ports are where the time goes. Agree the delivery date with us before you start.</li>
-      <li><b>Same rules as the 32" job.</b> Naming, materials, GLB settings and the QA list follow the same pattern. What is different on this one is called out where it matters: ribs as real geometry (section 3), small maps for flat colors (section 4), stand as separate objects (section 3).</li>
-      <li><b>Product page:</b> none provided. The five renders below are the complete reference set today.</li>
+      <li><b>Reuse from the 32" job:</b> your five connector models (optical, coax, RJ45, HDMI, USB-A) and five materials (section 4). Naming, GLB settings and the QA list follow the same pattern.</li>
+      <li><b>Different on this one:</b> ribs as real geometry (section 3), no texture maps for flat colors (section 4), the two feet as separate objects (section 3).</li>
+      <li><b>Effort:</b> our estimate is about 2 working days. The shapes are simple (a flat panel, one ribbed box, two flat feet) and there are no printed labels. The ribbed housing is where the time goes.</li>
+      <li><b>Reference:</b> the five renders in section 2 are the complete set. There is no dimensioned drawing and no product page.</li>
       <li><b>Tools:</b> any 3D package. The GLB is what matters.</li>
     </ul>
   </div>
@@ -64,29 +65,30 @@
   <h2><span class="n">1</span>Specs that affect the model</h2>
   <div class="card" style="padding:8px 14px">
     <table class="t"><tbody>
-      <tr><th style="width:230px">Overall size, on stand</th><td><b>1445 &times; 899 mm, width &times; height</b> (56.9 &times; 35.4 in), from Element. Depth: Element lists 287 mm (11.3 in); the renders measure about 317 mm.<span class="cf">CONFIRM</span> Until Element answers, match the Side render scaled to 899 mm tall.</td></tr>
-      <tr><th>Size without stand</th><td><b>1445 &times; 833 &times; 51 mm</b> (56.9 &times; 32.8 &times; 2.0 in, W &times; H &times; D), from Element. This matches the renders: the glass panel is 824 mm tall, the small tab under its bottom edge adds about 8 mm, and the panel plus the rear housing is about 50 mm deep.</td></tr>
-      <tr><th>Panel</th><td>One flat slab, <b>1445 &times; 824 mm, about 8.5 mm thick</b> for its full height (this is an OLED: the upper half of the TV is only the panel). Square corners with a very small radius. Bottom edge sits about 75 mm above the floor.</td></tr>
-      <tr><th>Screen</th><td>65" class, 16:9. Active area about 1428 &times; 803 mm (64.5 in diagonal). With the screen off, the glass reads as one black surface inside a thin dark frame: about 2 to 3 mm on the top and sides, and a dark gray strip about 7 to 8 mm tall along the bottom.</td></tr>
-      <tr><th>Front details</th><td>The <b>element</b> wordmark is printed in silver on the bottom strip, centered. It is small: about 16 mm wide (measure it from Front at full size). Directly under it, a small tab hangs below the bottom edge: about 33 mm wide, 8 mm tall, 22 mm deep, with rounded lower corners (see Detail_Logo-Tab and Side). No other logo is visible on the product.</td></tr>
-      <tr><th>Back of the panel</th><td>Flat, smooth, medium gray plate covering the full 1445 &times; 824 mm. No seams, holes or labels visible in the Back render.</td></tr>
-      <tr><th>Rear housing</th><td>A ribbed box on the lower half of the back, centered: <b>about 1145 mm wide, 392 mm tall, standing 41 mm proud of the panel back</b> (so 50 mm from the screen face). Its bottom edge lines up with the bottom of the panel; its top edge is 467 mm above the floor. Rounded outer corners. The top face slopes down toward the back by about 7 mm. The whole back face has <b>horizontal ribs at a 4.0 mm pitch</b> (about 98 ribs). The ribs show in the side silhouette.</td></tr>
+      <tr><th style="width:230px">Overall size, on stand</th><td><b>1445 &times; 899 mm, width &times; height</b> (56.9 &times; 35.4 in), from Element. Depth is the open question above: Element lists 287 mm (11.3 in), the renders measure 317 mm.<span class="cf">CONFIRM</span></td></tr>
+      <tr><th>Size without stand</th><td><b>1445 &times; 833 &times; 51 mm</b> (56.9 &times; 32.8 &times; 2.0 in, W &times; H &times; D), from Element. The renders agree within about 3 mm: the panel is 824 mm tall with a 6 mm tab under it, and the panel plus the rear housing is about 50 mm deep.</td></tr>
+      <tr><th>Panel</th><td>One flat slab, <b>1445 &times; 824 mm, about 8.5 mm thick</b> for its full height (the upper half of the TV is only the panel). Square corners with a radius of about 1.5 mm. The bottom edge sits 75 mm above the floor.</td></tr>
+      <tr><th>Screen and frame</th><td>With the screen off, the glass is one black surface, about 1439 &times; 813 mm, inside a thin dark frame. The frame is about 3 mm wide on the top and sides. Along the bottom it is a gray strip about 7.5 mm tall: a flat band of 5.5 mm over a 2 mm rounded lower edge.</td></tr>
+      <tr><th>Front details</th><td>The <b>element</b> wordmark is printed in silver on the bottom strip, centered. It is small: about 16 mm wide and 3.3 mm tall. Directly under it, a small tab hangs below the bottom edge: about 33 mm wide, 6 mm tall and 23 mm deep, with rounded lower corners. The tab starts at the back of the panel, 8.5 mm behind the screen face (see Detail_Logo-Tab and Detail_Stand-Side). No other logo is visible on the product.</td></tr>
+      <tr><th>Back of the panel</th><td>Flat, smooth, dark gray plate covering the full 1445 &times; 824 mm. No seams, holes or labels visible in the Back render.</td></tr>
+      <tr><th>Rear housing</th><td>A ribbed box on the lower half of the back, centered: <b>about 1146 mm wide where it meets the panel, 393 mm tall, standing 41 mm proud of the panel back</b> (so about 50 mm from the screen face). The two end walls lean in slightly, so the back face is about 1136 mm wide. Its bottom edge lines up with the bottom of the panel. Rounded outer corners. The top face slopes down toward the back: 468 mm above the floor at the panel, 460 mm at the back edge. The whole back face has <b>horizontal ribs with a rounded profile at a 4.0 mm pitch</b> (about 98 ribs). The ribs show in the side silhouette.</td></tr>
       <tr><th>On the housing</th><td>Seen from the back (see Detail_Back-Housing). Positions are from the center line, and from the bottom edge of the panel.
         <ul style="margin:6px 0 0;padding-left:18px">
-          <li><b>Five larger screws</b> along the top, 372 mm up: at 0, &plusmn;280 and &plusmn;558 mm.</li>
-          <li><b>Four small mount holes</b>: at &plusmn;202 mm, 372 mm and 70 mm up. This is a 400 &times; 300 mm wall-mount pattern.</li>
+          <li><b>Five screws</b> in round counterbores along the top, about 370 mm up: at 0, &plusmn;280 and &plusmn;558 mm.</li>
+          <li><b>Four mount holes</b>, each with a bright metal ring: at &plusmn;200 mm, 370 mm and 70 mm up. This is the standard 400 &times; 300 mm wall-mount pattern.</li>
           <li><b>Oval recess</b>, centered, 70 mm up: about 165 &times; 77 mm, with a flat floor and a darker beveled rim.</li>
-          <li><b>Port recess</b> on the left edge: about 53 mm wide, 216 mm tall, from 124 to 340 mm up. A flat floor with one screw and a long narrow inset panel. The ports sit on its inner wall and face sideways. The coax connector is the only one that sticks out; you can see its threaded barrel from the back.</li>
-          <li><b>Small recess</b> on the right edge: about 44 mm wide, 100 mm tall, from 119 to 219 mm up, with one screw.<span class="cf">CONFIRM</span> Model the recess as you see it; we are asking Element what is in it.</li>
+          <li><b>Port recess</b> on the left edge, open to the side: about 53 mm wide, 216 mm tall, from 124 to 340 mm up. A flat floor with one screw and a long narrow inset panel. The ports sit on its inner wall and face sideways. The coax connector is the only one that sticks out (about 11 mm); you can see its threaded barrel from the back.</li>
+          <li><b>Small recess</b> on the right edge: about 44 mm wide, 100 mm tall, from 119 to 219 mm up, with one screw. Model it as you see it and leave it empty. No render shows this side of the TV, so keep the side wall plain.</li>
+          <li><b>Foot sockets:</b> a thin rectangular outline, about 29 mm wide and 68 mm tall, at the bottom edge around the point where each foot enters the housing. A shallow groove is enough.</li>
+          <li>A hairline seam outlines a large rectangle on the left third of the ribbed face. It is barely visible: skip it.</li>
         </ul></td></tr>
-      <tr><th>Ports</th><td>On the port side (the viewer's right when facing the screen), top to bottom: <b>optical audio (square), coax antenna, Ethernet RJ45, HDMI &times; 4, USB-A &times; 2</b>. Nine connectors, all facing sideways in one column. No printed labels are visible in the render.<span class="cf">CONFIRM</span> See Detail_Ports.</td></tr>
-      <tr><th>Top of the housing</th><td>Four groups of small rectangular vent slots in a regular grid across the top face (see Detail_Top-Vents). In the Side render they show as shallow notches along the top edge.</td></tr>
-      <tr><th>Stand</th><td>Two identical, mirrored feet, centered <b>535 mm either side of the center line</b>. Each foot is a thin blade, about 15 mm thick. In side view (see Detail_Stand-Side): a low bar on the floor, about 27 mm tall at the front, that runs from 120 mm in front of the screen face to about 197 mm behind it, with a triangular fin rising at the back to meet the housing about 170 mm above the floor, and a rounded notch under the housing. In front view the neck flares and leans slightly outward (see Detail_Foot-Front). Floor contact length is about 317 mm in the renders.<span class="cf">CONFIRM</span></td></tr>
-      <tr><th>Bottom</th><td>No reference.<span class="cf">CONFIRM</span> Until we have one: close the underside of the housing with a plain flat face, and give each foot a flat base. Do not invent vents, pads or labels.</td></tr>
-      <tr><th>Scale check</th><td>Panel 1445 mm wide and 824 mm tall. Top of the panel 899 mm above the floor. Panel plus housing about 50 mm deep. If those three are right, the scale is right.</td></tr>
+      <tr><th>Ports</th><td>On the port side (the viewer's right when facing the screen), top to bottom: <b>optical audio (square), coax antenna, Ethernet RJ45, HDMI &times; 4, USB-A &times; 2</b>. Nine connectors, all facing sideways in one column. The render shows no printed labels, so build none. See Detail_Ports.</td></tr>
+      <tr><th>Top of the housing</th><td>Four groups of small rectangular vent slots, in a regular grid about six rows deep, across the top face (see Detail_Top-Vents). In the Side render they show as shallow notches along the top edge.</td></tr>
+      <tr><th>Stand</th><td>Two identical, mirrored feet, centered <b>535 mm either side of the center line</b>. Each foot is a <b>flat blade, 15 mm thick everywhere, standing vertical and square to the screen</b>. The Top render shows this. In Front and Back the feet look angled, but that is only perspective. In side view (see Detail_Stand-Side): a low bar on the floor, about 27 mm tall at the toe, runs from 120 mm in front of the screen face to about 197 mm behind it. At the back, a triangular fin rises at roughly 42 degrees and meets the back face of the housing about 140 mm above the floor. Under the housing the fin ends in a rounded notch. The toe and heel are rounded. Floor contact length is about 317 mm in the renders.<span class="cf">CONFIRM</span> Build the feet last (see the box at the top).</td></tr>
+      <tr><th>Underside</th><td>Not shown in any render. Close the underside of the housing with a plain flat face, and give each foot a flat base. Do not invent vents, pads or labels.</td></tr>
     </tbody></table>
   </div>
-  <p class="lead">Source: Element's product information (Nov 24, 2026) and the five renders. The numbers that are not Element's were measured from the renders against the 1445 mm width and 899 mm height, so treat them as close, not exact. There is no dimensioned drawing.</p>
+  <p class="lead">Source: Element's product information (Nov 24, 2026) and the five renders. The numbers that are not Element's were measured from the renders against the 1445 mm width and 899 mm height, so treat them as close, not exact.</p>
 </section>
 
 <!-- 2 -->
@@ -94,33 +96,29 @@
   <h2><span class="n">2</span>Reference</h2>
   <p class="lead">Five manufacturer renders from Element (JPG on white, 8000 px on the long side). Click any image for the full-resolution original. The files are Element's property for this job only: do not post or share them.</p>
   <div class="gal">
-    <a class="wide" href="refs-eqdx65t165ah/Front.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Front_web.jpg" alt="Front"><div class="c"><b>Front</b>Modeling backdrop for the front: panel, frame, bottom strip, wordmark, tab, feet. Scale to 1445 mm wide across the panel.</div></a>
-    <a href="refs-eqdx65t165ah/Angle.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Angle_web.jpg" alt="Angle"><div class="c"><b>Angle</b>The look to match: panel edge, how thin the frame is, the shape of the feet.</div></a>
+    <a class="wide" href="refs-eqdx65t165ah/Front.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Front_web.jpg" alt="Front"><div class="c"><b>Front</b>Modeling backdrop for the front: panel, frame, bottom strip, wordmark, tab. Scale to 1445 mm wide across the panel.</div></a>
+    <a href="refs-eqdx65t165ah/Angle.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Angle_web.jpg" alt="Angle"><div class="c"><b>Angle</b>The look to match: panel edge, how thin the frame is, the tone of the feet.</div></a>
     <a href="refs-eqdx65t165ah/Back.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Back_web.jpg" alt="Back"><div class="c"><b>Back</b>Gray panel back, ribbed housing, screws, mount holes, oval recess, the two side recesses.</div></a>
     <a href="refs-eqdx65t165ah/Side.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Side_web.jpg" alt="Side"><div class="c"><b>Side (port side)</b>Side backdrop, 899 mm tall: panel thickness, housing depth, the nine ports, the stand profile.</div></a>
-    <a href="refs-eqdx65t165ah/Top.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Top_web.jpg" alt="Top"><div class="c"><b>Top</b>Plan view: housing width and depth, vent groups, where the feet sit and how far they reach front and back.</div></a>
+    <a href="refs-eqdx65t165ah/Top.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Top_web.jpg" alt="Top"><div class="c"><b>Top</b>Plan view, 1445 mm wide: housing width and depth, vent groups, where the feet sit and how far they reach front and back.</div></a>
   </div>
   <p class="lead" style="margin-top:4px">Close-ups cut from the renders, with the contrast raised so the dark parts are readable. Use them to see what is there; take colors from the originals above.</p>
   <div class="gal">
-    <a class="wide" href="refs-eqdx65t165ah/Detail_Back-Housing.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Back-Housing.jpg" alt="Back housing detail"><div class="c"><b>Detail_Back-Housing</b>Ribs, five screws, four mount holes, oval recess, port recess (left), small recess (right).</div></a>
+    <a class="wide" href="refs-eqdx65t165ah/Detail_Back-Housing.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Back-Housing.jpg" alt="Back housing detail"><div class="c"><b>Detail_Back-Housing</b>Ribs, five screws, four mount holes, oval recess, port recess (left), small recess (right), foot sockets (bottom corners).</div></a>
     <a href="refs-eqdx65t165ah/Detail_Ports.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Ports.jpg" alt="Ports detail"><div class="c"><b>Detail_Ports</b>Optical, coax, RJ45, four HDMI, two USB-A. Note the ribbed edge of the housing on the right.</div></a>
     <a href="refs-eqdx65t165ah/Detail_Stand-Side.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Stand-Side.jpg" alt="Stand side detail"><div class="c"><b>Detail_Stand-Side</b>Foot profile, the notch, and the tab under the panel.</div></a>
-    <a href="refs-eqdx65t165ah/Detail_Foot-Front.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Foot-Front.jpg" alt="Foot front detail"><div class="c"><b>Detail_Foot-Front</b>How the foot neck flares and leans as it leaves the panel.</div></a>
+    <a href="refs-eqdx65t165ah/Detail_Foot-Front.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Foot-Front.jpg" alt="Foot front detail"><div class="c"><b>Detail_Foot-Front</b>The toe and the surface finish of the foot. The angle you see is perspective: the blade is flat and straight.</div></a>
     <a href="refs-eqdx65t165ah/Detail_Logo-Tab.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Logo-Tab.jpg" alt="Logo and tab detail"><div class="c"><b>Detail_Logo-Tab</b>The wordmark on the bottom strip and the tab under it.</div></a>
     <a class="wide" href="refs-eqdx65t165ah/Detail_Top-Vents.jpg" target="_blank" rel="noopener"><img src="refs-eqdx65t165ah/Detail_Top-Vents.jpg" alt="Top vents detail" style="height:120px"><div class="c"><b>Detail_Top-Vents</b>Left half of the housing top: the vent slot grid.</div></a>
   </div>
   <div class="card" style="margin-bottom:14px">
-    <p style="margin:0 0 8px"><b>Logo art from Element</b> (vector, Pantone 877 C, a metallic silver print). Use it for the decal instead of redrawing or tracing the render.</p>
-    <ul class="rules" style="margin:0">
-      <li><a href="refs/Element_Wordmark_for_Factory_Pantone877C.eps" download>Element_Wordmark_for_Factory_Pantone877C.eps</a> (1.3 MB): the <b>element</b> wordmark. Same file as the 32" job.</li>
-      <li><b>Screen:</b> screen off (black glass), the same as the 32" TV. No screen-on variant.</li>
-    </ul>
+    <p style="margin:0"><b>Logo art from Element</b> (vector, Pantone 877 C, a metallic silver print): <a href="refs/Element_Wordmark_for_Factory_Pantone877C.eps" download>Element_Wordmark_for_Factory_Pantone877C.eps</a> (1.3 MB). It is the same file as the 32" job. Use it for the decal instead of redrawing or tracing the render.</p>
   </div>
   <div class="card">
     <ul class="rules">
-      <li><b>Front and Back carry perspective.</b> The feet reach toward the camera, so the whole TV on its stand measures 912 mm tall in Front and 920 mm in Back. The real height is 899 mm. Use Front and Back for the panel and the housing (both flat to the camera), and take the stand from Side and Top.</li>
-      <li><b>Side and Top agree with each other</b> and with Element's 2.0 in depth, so they are your size reference for everything front to back.</li>
-      <li><b>Model only the TV and its stand.</b> No remote, no cables, no wall bracket, no shadow catcher.</li>
+      <li><b>Front and Back carry perspective.</b> Parts nearer the camera look bigger, so the feet look longer and angled, and the TV on its stand measures 912 mm tall in Front and 920 mm in Back (the real height is 899 mm). Use Front and Back for the panel and the housing only.</li>
+      <li><b>Take the stand and every front-to-back size from Side and Top.</b> They agree with each other and with Element's 2.0 in depth.</li>
+      <li><b>Model only the TV and its stand.</b> No remote, cables, wall bracket or shadow catcher.</li>
     </ul>
   </div>
 </section>
@@ -132,12 +130,12 @@
   <div class="card" style="padding:8px 14px">
     <table class="t"><thead><tr><th>Object name</th><th>What it is</th><th>Material</th><th>Detail</th></tr></thead><tbody>
       <tr><td><code>EQDX65T165AH_SCREEN</code></td><td>Display glass, the front face inside the frame. One flat quad is fine.</td><td><code>MAT_SCREEN_GLASS</code></td><td>Full</td></tr>
-      <tr><td><code>EQDX65T165AH_FRAME</code></td><td>The thin edge frame around the panel (top, sides, bottom) including the 7 to 8 mm strip along the bottom of the front</td><td><code>MAT_FRAME_DARK_GRAY</code></td><td>Full</td></tr>
+      <tr><td><code>EQDX65T165AH_FRAME</code></td><td>The thin edge frame around the panel (top, sides, bottom) including the 7.5 mm strip along the bottom of the front</td><td><code>MAT_FRAME_DARK_GRAY</code></td><td>Full</td></tr>
       <tr><td><code>EQDX65T165AH_PANEL_BACK</code></td><td>Flat rear plate of the panel, full width and height</td><td><code>MAT_PANEL_BACK_GRAY</code></td><td>Normal</td></tr>
-      <tr><td><code>EQDX65T165AH_REAR_HOUSING</code></td><td>The ribbed box: ribs, rounded corners, sloped top face with the vent groups, oval recess, the two side recesses with their floors and inset panel</td><td><code>MAT_PLASTIC_BLACK_MATTE</code></td><td>Full</td></tr>
-      <tr><td><code>EQDX65T165AH_SCREWS</code></td><td>The five top screws, the four mount holes and the two recess screws (one object)</td><td><code>MAT_SCREW_BLACK</code></td><td>Simple</td></tr>
-      <tr><td><code>EQDX65T165AH_PORTS</code></td><td>The nine connectors: optical, coax, RJ45, HDMI &times; 4, USB-A &times; 2. Simple shapes with the right colors (HDMI and USB shells silver, coax silver with a white insulator, RJ45 and optical black).</td><td><code>MAT_METAL_CONNECTOR</code>, <code>MAT_PLASTIC_BLACK_MATTE</code></td><td>Normal</td></tr>
-      <tr><td><code>EQDX65T165AH_CENTER_TAB</code></td><td>The small tab under the bottom edge of the panel, centered</td><td><code>MAT_PLASTIC_BLACK_MATTE</code></td><td>Normal</td></tr>
+      <tr><td><code>EQDX65T165AH_REAR_HOUSING</code></td><td>The ribbed box: ribs, rounded corners, sloped top face with the vent groups, oval recess, the two side recesses with their floors and inset panel, the foot-socket outlines</td><td><code>MAT_HOUSING_DARK_GRAY</code></td><td>Full</td></tr>
+      <tr><td><code>EQDX65T165AH_SCREWS</code></td><td>The five top screws, the two recess screws and the four mount-hole rings (one object)</td><td><code>MAT_BLACK_METAL</code> (screws), <code>MAT_METAL_CONNECTOR</code> (rings)</td><td>Simple</td></tr>
+      <tr><td><code>EQDX65T165AH_PORTS</code></td><td>The nine connectors: optical, coax, RJ45, HDMI &times; 4, USB-A &times; 2. Reuse your connector models from the 32" job. Two differences: the coax here is silver with a white insulator (not brass), and the HDMI and USB ports read as black openings with a thin silver rim.</td><td><code>MAT_METAL_CONNECTOR</code>, <code>MAT_PLASTIC_BLACK_MATTE</code></td><td>Normal</td></tr>
+      <tr><td><code>EQDX65T165AH_CENTER_TAB</code></td><td>The small tab under the bottom edge of the panel, centered</td><td><code>MAT_HOUSING_DARK_GRAY</code></td><td>Normal</td></tr>
       <tr><td><code>EQDX65T165AH_LOGO_ELEMENT</code></td><td>element wordmark on the bottom strip, from the EPS. Decal plane just above the surface, or printed into the frame texture.</td><td><code>MAT_PRINT_SILVER</code></td><td>Full</td></tr>
       <tr><td><code>EQDX65T165AH_STAND_LEFT</code></td><td>The foot on the viewer's left when facing the screen</td><td><code>MAT_STAND_DARK_GRAY</code></td><td>Full</td></tr>
       <tr><td><code>EQDX65T165AH_STAND_RIGHT</code></td><td>The foot on the viewer's right, a mirror of the left</td><td><code>MAT_STAND_DARK_GRAY</code></td><td>Full</td></tr>
@@ -145,9 +143,9 @@
   </div>
   <div class="card">
     <ul class="rules">
-      <li><b>Model the ribs as real geometry, not as a normal map.</b> They are 4 mm apart and they show in the silhouette. On the 32" TV we learned that the web version shrinks large textures, and fine texture detail on a big surface disappears. About 98 long ribs with a simple rounded profile is a few thousand triangles, which is fine.</li>
-      <li><b>The top vent slots are the opposite case:</b> hundreds of small holes, rarely seen. Put them in the texture (dark slots in the base color plus a normal map). Do not cut hundreds of holes.</li>
-      <li><b>Keep the two feet as separate objects</b> so the TV can be shown without its stand later. Nothing else should be merged into them.</li>
+      <li><b>Model the ribs as real geometry, not as a normal map.</b> They are 4 mm apart and they show in the silhouette. Geometry also does not depend on texture size or UV seams: on the 32" TV the grooves broke at the seams, and the web version shrinks large textures. About 98 long ribs with a simple rounded profile is a few thousand triangles, which is fine.</li>
+      <li><b>The top vent slots are the opposite case:</b> hundreds of small holes, rarely seen. Put them in the texture (dark slots in the base color plus a normal map). Do not cut them into the mesh.</li>
+      <li><b>Keep the two feet as separate objects.</b> Element lists the TV with and without its stand, so we may need to show it both ways. Nothing else should be merged into the feet.</li>
       <li><b>The Detail column says how much work each part deserves.</b> Full: seen up close in the viewer, so model the shape accurately and texture it fully. Normal: clearly visible but secondary, model it cleanly at a lower polygon count. Simple: barely seen, a basic shape with a flat material is enough.</li>
       <li><b>Mesh quality:</b> clean quad topology on the large visible surfaces while you work; the GLB export will triangulate everything, which is expected. No ngons on curved surfaces, no flipped normals, no overlapping or doubled faces.</li>
       <li><b>Apply all transforms.</b> Scale 1, rotation 0 on every object before export. No empties, no hidden objects, no modifiers left unapplied.</li>
@@ -159,18 +157,25 @@
 <!-- 4 -->
 <section>
   <h2><span class="n">4</span>Materials</h2>
-  <p class="lead">Materials must use the PBR metallic/roughness workflow. Use a unique material for each row in the table below, named exactly as shown. A material that carries detail (the housing with its vents, the logo, the connectors) gets its own UV layout filling the 0 to 1 UV space, with textures up to 2K (2048 &times; 2048 px), and enough texel density that the logo stays sharp in the 3D viewer. <b>A material that is one flat color does not need 2K maps:</b> set the color, metallic and roughness as plain values, or use a 64 px map. On the 32" TV, 19 of the 27 textures were flat colors at 2048 px, which only adds file size. Procedural shading is fine to author with, but everything must be baked: the GLB is what the customer sees.</p>
+  <p class="lead">PBR metallic/roughness workflow. One material per row, named exactly as shown. <b>Five come from your E300AG32PBR file, which Element approved: copy their values so the two TVs match.</b> Four are new. <b>A flat color needs no texture:</b> set the color, metallic and roughness as plain values. On the 32" TV, 19 of the 27 maps were single colors at 2048 px, which only adds file size. A material that carries detail (the housing with its vents, the logo, the connectors) gets its own UV layout filling the 0 to 1 UV space, with textures up to 2K (2048 &times; 2048 px) and enough texel density that the logo stays sharp in the 3D viewer. Procedural shading is fine to author with, but everything must be baked: the GLB is what the customer sees.</p>
   <div class="card" style="padding:8px 14px">
-    <table class="t"><thead><tr><th>Material</th><th>Look</th><th>Notes</th></tr></thead><tbody>
-      <tr><td><code>MAT_SCREEN_GLASS</code></td><td>Black, glossy, slight reflection</td><td>Screen off. Roughness low, base color near black. No emission. Flat values are enough.</td></tr>
-      <tr><td><code>MAT_FRAME_DARK_GRAY</code></td><td>Dark gray, satin</td><td>Frame and the bottom strip. Read the tone from Front and Angle: clearly lighter than the screen.</td></tr>
-      <tr><td><code>MAT_PANEL_BACK_GRAY</code></td><td>Medium gray, smooth, low gloss</td><td>The large flat back of the panel. Read the tone from Back: it is noticeably lighter than the housing. Flat values are enough.</td></tr>
-      <tr><td><code>MAT_PLASTIC_BLACK_MATTE</code></td><td>Very dark gray plastic, fine texture, low gloss</td><td>Rear housing, center tab, black connector bodies. Vent slots baked into this material's maps.</td></tr>
-      <tr><td><code>MAT_STAND_DARK_GRAY</code></td><td>Dark gray, satin, slightly lighter on the faces that catch light</td><td>Both feet. Read from Angle and Detail_Foot-Front.</td></tr>
-      <tr><td><code>MAT_PRINT_SILVER</code></td><td>Pantone 877 C metallic silver print, reads as light gray from a distance</td><td>The element wordmark, from the vector art in section 2.</td></tr>
-      <tr><td><code>MAT_METAL_CONNECTOR</code></td><td>Bright silver metal</td><td>One material with a baked color map is fine for all connector shells.</td></tr>
-      <tr><td><code>MAT_SCREW_BLACK</code></td><td>Black, slightly glossy</td><td>Screws and mount holes. Flat values are enough.</td></tr>
+    <table class="t"><thead><tr><th>Material</th><th>From the 32" job?</th><th>Look and values</th><th>Used on</th></tr></thead><tbody>
+      <tr><td><code>MAT_SCREEN_GLASS</code></td><td>Copy</td><td>Black glossy glass, screen off. Base color sRGB 13/13/16, roughness 0.04, metallic 0. No emission.</td><td>Screen</td></tr>
+      <tr><td><code>MAT_PRINT_SILVER</code></td><td>Copy the values, bake new</td><td>Pantone 877 C silver print. Base color about sRGB 155/157/160, roughness 0.30, metallic 0.60. Alpha mask from the EPS.</td><td>Wordmark</td></tr>
+      <tr><td><code>MAT_METAL_CONNECTOR</code></td><td>Copy with the connectors</td><td>Bright silver metal. Roughness 0.32, metallic 1. Repaint the coax from brass to silver.</td><td>Connector shells, mount-hole rings</td></tr>
+      <tr><td><code>MAT_PLASTIC_BLACK_MATTE</code></td><td>Copy</td><td>Near-black plastic. Base color sRGB 53/53/54, roughness 0.55, metallic 0.</td><td>Black connector bodies only</td></tr>
+      <tr><td><code>MAT_BLACK_METAL</code></td><td>Copy</td><td>Black screw metal. Base color sRGB 36/36/38, roughness 1, metallic 1.</td><td>Screws</td></tr>
+      <tr><td><code>MAT_FRAME_DARK_GRAY</code></td><td>New</td><td>Dark gray, satin. Read the tone from Front and Angle: clearly lighter than the screen.</td><td>Frame and bottom strip</td></tr>
+      <tr><td><code>MAT_PANEL_BACK_GRAY</code></td><td>New</td><td>Dark gray, smooth, low gloss. Read the tone from Back.</td><td>Panel back</td></tr>
+      <tr><td><code>MAT_HOUSING_DARK_GRAY</code></td><td>New</td><td>Dark gray plastic, low gloss, a little darker than the panel back. Vent slots baked into this material's maps.</td><td>Rear housing, center tab</td></tr>
+      <tr><td><code>MAT_STAND_DARK_GRAY</code></td><td>New</td><td>Dark gray with a fine grain, satin. Read from Angle and Detail_Foot-Front.</td><td>Both feet</td></tr>
     </tbody></table>
+  </div>
+  <div class="card">
+    <ul class="rules">
+      <li><b>Do not use the 32" black plastic on the housing or the feet.</b> This TV is gray, not black. In Element's renders of the 32" TV the black plastic read about 41 (on a 0 to 255 scale). In these renders the flat parts of the housing read about 83, the bottom strip 89, the panel back 93 and the lit faces of the feet 110.</li>
+      <li><b>The four new grays sit close together.</b> Start them near each other and tune by eye against Back and Angle. The two sets of renders may not share the same lighting, so treat the numbers above as a guide, not a target.</li>
+    </ul>
   </div>
 </section>
 
@@ -201,9 +206,9 @@
       <li>Every object and material named with the <code>EQDX65T165AH_</code> / <code>MAT_</code> names above. Nothing called Cube, Plane or Material.001.</li>
       <li>Nine connectors in the order listed in section 1, on the correct side: the viewer's right when facing the screen, the left when looking at the back.</li>
       <li>Ribs are geometry at a 4 mm pitch, even, with no breaks except at the recesses. They show in the side silhouette.</li>
-      <li>Feet are two separate objects, mirrored, 535 mm either side of the center, and both sit flat on the floor.</li>
-      <li>Wordmark comes from Element's EPS, is centered on the bottom strip, and is sharp when you zoom in.</li>
-      <li>Flat-color materials carry no 2048 px maps.</li>
+      <li>Feet are two separate objects, mirrored, 535 mm either side of the center. Each is a flat 15 mm blade, square to the screen, and sits flat on the floor.</li>
+      <li>Wordmark comes from Element's EPS, is centered on the bottom strip, about 16 mm wide, and is sharp when you zoom in.</li>
+      <li>The five copied materials match their E300AG32PBR values. Flat-color materials carry no texture maps.</li>
       <li>Under 100k triangles; no ngons on curved surfaces; no flipped normals (check with face orientation).</li>
       <li>GLB has no Draco, all textures embedded, and looks the same in a glTF viewer (for example <a href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener">gltf-viewer.donmccurdy.com</a>) as in your 3D package.</li>
       <li>Side-by-side with Front, Back, Side and Top: proportions, frame width, housing position and stand profile match.</li>
