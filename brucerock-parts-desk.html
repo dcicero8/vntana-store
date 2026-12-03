@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts Desk | Bruce Rock Engineering</title>
+<style>
+:root{--navy:#14222e;--steel:#2b3b49;--orange:#e8621d;--light:#f3f6f8;--line:#e4e8ec;--muted:#6b7b88;--header-h:56px;--ctx-h:54px;
+  --exact:#1f8a4c;--rep:#2f6fb5;--none:#9aa8b3;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--light);color:#13212c;}
+button{font-family:inherit;}
+header{height:var(--header-h);background:var(--navy);display:flex;align-items:center;gap:1rem;padding:0 1.2rem;color:#fff;position:sticky;top:0;z-index:20;}
+header .brand{font-weight:800;letter-spacing:.02em;font-size:1rem;cursor:pointer;white-space:nowrap;}
+header .brand span{color:var(--orange);}
+header .sub{font-size:.72rem;color:#9fb0bd;border-left:1px solid #33475a;padding-left:1rem;white-space:nowrap;}
+header .spacer{flex:1;}
+header label{font-size:.62rem;color:#9fb0bd;letter-spacing:.06em;text-transform:uppercase;}
+header select{background:#1e2f3c;color:#fff;border:1px solid #33475a;border-radius:6px;padding:.35rem .5rem;font-size:.76rem;max-width:220px;}
+.cartbtn{background:var(--orange);color:#fff;border:none;border-radius:7px;padding:.45rem .85rem;font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+.cartbtn b{background:#fff;color:var(--orange);border-radius:10px;padding:0 .4rem;margin-left:.35rem;font-size:.7rem;}
+header .vn{font-size:.62rem;color:#7d93a3;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+
+/* ---------- landing ---------- */
+#landing{max-width:980px;margin:0 auto;padding:3.2rem 1.2rem 4rem;}
+#landing .kick{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);}
+#landing h1{font-size:1.9rem;font-weight:800;margin:.4rem 0 .5rem;line-height:1.2;}
+#landing p.lead{color:var(--muted);font-size:.95rem;line-height:1.55;max-width:640px;}
+.vinbox{margin-top:1.6rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;box-shadow:0 4px 20px rgba(16,32,44,.06);}
+.vinbox .row{display:flex;gap:.6rem;}
+.vinbox input{flex:1;font-size:1.05rem;letter-spacing:.06em;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:10px;text-transform:uppercase;font-family:ui-monospace,Menlo,monospace;}
+.vinbox input:focus{outline:none;border-color:var(--orange);}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:.8rem 1.3rem;font-size:.9rem;font-weight:700;cursor:pointer;}
+.btn:hover{background:var(--steel);}
+.btn.o{background:var(--orange);} .btn.o:hover{background:#c9500f;}
+.vinbox .err{color:#b4332a;font-size:.8rem;margin-top:.55rem;display:none;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center;}
+.chips span{font-size:.72rem;color:var(--muted);}
+.chip{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;background:var(--light);border:1px solid var(--line);border-radius:20px;padding:.35rem .75rem;cursor:pointer;}
+.chip:hover{border-color:var(--orange);color:var(--orange);}
+.chip small{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);margin-left:.35rem;}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1rem;}
+.tcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:1rem 1.1rem;cursor:pointer;}
+.tcard:hover{border-color:var(--orange);box-shadow:0 4px 16px rgba(232,98,29,.12);}
+.tcard h3{font-size:.95rem;margin-bottom:.3rem;}
+.tcard p{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.sect{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9aa8b3;margin-top:2.2rem;}
+.demo-note{margin-top:2rem;font-size:.72rem;color:#8a97a2;line-height:1.5;border-top:1px solid var(--line);padding-top:1rem;}
+
+/* ---------- desk ---------- */
+#desk{display:none;}
+.ctx{min-height:var(--ctx-h);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1.4rem;padding:.5rem 1.2rem;flex-wrap:wrap;position:sticky;top:var(--header-h);z-index:15;}
+.ctx .f{display:flex;flex-direction:column;}
+.ctx .f i{font-style:normal;font-size:.56rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9aa8b3;}
+.ctx .f b{font-size:.84rem;}
+.ctx .f b.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em;}
+.ctx .spacer{flex:1;}
+.ctx .newbtn{background:none;border:1px solid var(--line);border-radius:7px;padding:.4rem .75rem;font-size:.74rem;cursor:pointer;color:var(--steel);}
+.ctx .newbtn:hover{border-color:var(--steel);}
+.grid{display:grid;grid-template-columns:1fr 470px;height:calc(100vh - var(--header-h) - var(--ctx-h));}
+.viewer-col{position:relative;background:linear-gradient(180deg,#dfe6eb,#cdd7de);}
+vntana-viewer{display:block;width:100%;height:100%;--vntana-viewer-background-color:transparent;}
+vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;}
+.legend{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;font-size:.68rem;color:var(--steel);z-index:2;}
+.legend div{display:flex;align-items:center;gap:.4rem;margin:.15rem 0;}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;}
+.dot.exact{background:var(--exact);} .dot.representative{background:var(--rep);} .dot.not_modelled{background:transparent;border:1.5px dashed var(--none);}
+.hint{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.5);color:rgba(255,255,255,.85);font-size:.72rem;padding:.4rem .9rem;border-radius:20px;pointer-events:none;white-space:nowrap;}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--steel);pointer-events:none;}
+
+/* detail card over the viewer */
+#detail{position:absolute;left:1rem;bottom:3.4rem;width:min(430px,calc(100% - 2rem));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,32,44,.18);padding:1rem 1.1rem;z-index:4;display:none;}
+#detail.on{display:block;}
+#detail .x{position:absolute;right:.6rem;top:.5rem;background:none;border:none;font-size:1.1rem;color:#9aa8b3;cursor:pointer;}
+#detail .pn{font-size:.62rem;font-weight:800;letter-spacing:.06em;color:#9aa8b3;text-transform:uppercase;}
+#detail h2{font-size:1rem;margin:.2rem 1.4rem .35rem 0;line-height:1.3;}
+#detail .meta{font-size:.74rem;color:var(--muted);line-height:1.5;}
+#detail .meta a{color:var(--orange);cursor:pointer;font-weight:700;text-decoration:none;}
+.mstate{display:flex;gap:.5rem;align-items:flex-start;background:var(--light);border-radius:8px;padding:.5rem .6rem;margin:.6rem 0;font-size:.72rem;color:var(--steel);line-height:1.4;}
+.mstate .dot{margin-top:.25rem;}
+.mstate.not_modelled{align-items:center;}
+.ph{width:54px;height:54px;flex:none;border:1.5px dashed #c5cfd6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#9aa8b3;font-size:.55rem;text-align:center;background:#fff;}
+.same{font-size:.72rem;color:var(--steel);background:#fff7f2;border:1px solid #f7d7c4;border-radius:8px;padding:.45rem .6rem;margin:.5rem 0;line-height:1.4;}
+.buy{display:flex;align-items:center;gap:.55rem;margin-top:.6rem;flex-wrap:wrap;}
+.price{font-size:1.15rem;font-weight:800;color:var(--navy);}
+.price small{display:block;font-size:.56rem;font-weight:700;color:#9aa8b3;letter-spacing:.04em;text-transform:uppercase;}
+.qty{width:58px;padding:.4rem .4rem;border:1.5px solid var(--line);border-radius:7px;font-size:.85rem;text-align:center;}
+.add{font-size:.76rem;font-weight:700;background:var(--orange);color:#fff;border:none;border-radius:7px;padding:.5rem .9rem;cursor:pointer;white-space:nowrap;}
+.add:hover{background:#c9500f;}
+.add.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
+.add.ghost:hover{background:var(--navy);color:#fff;}
+.kitbtn{width:100%;margin-top:.7rem;font-size:.82rem;font-weight:800;background:var(--navy);color:#fff;border:none;border-radius:9px;padding:.65rem;cursor:pointer;}
+.kitbtn:hover{background:var(--steel);}
+
+/* BOM tree */
+.bom-col{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;}
+.bc-head{padding:.9rem 1rem .7rem;border-bottom:1px solid var(--line);}
+.bc-head .kick{font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);}
+.bc-head h1{font-size:1rem;font-weight:800;margin:.2rem 0 .1rem;}
+.bc-head p{font-size:.72rem;color:var(--muted);line-height:1.45;}
+.bc-tools{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;}
+.search{flex:1;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:8px;font-size:.8rem;}
+.toggle{font-size:.66rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;white-space:nowrap;cursor:pointer;}
+.tree{flex:1;overflow-y:auto;padding:.3rem .6rem 2rem;}
+.grp{margin-top:.35rem;}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:.55rem .5rem;border-radius:8px;font-size:.74rem;font-weight:800;color:var(--steel);text-transform:uppercase;letter-spacing:.06em;}
+.grp>summary::-webkit-details-marker{display:none;}
+.grp>summary:hover{background:var(--light);}
+.grp>summary .c{font-weight:600;color:#9aa8b3;letter-spacing:0;}
+.grp>summary::before{content:"\25B8";margin-right:.45rem;color:#9aa8b3;font-size:.7rem;}
+.grp[open]>summary::before{content:"\25BE";}
+.grp>summary .t{flex:1;}
+.r{display:grid;grid-template-columns:auto 1fr auto;gap:.15rem .55rem;align-items:center;padding:.42rem .5rem;border-radius:7px;cursor:pointer;border:1.5px solid transparent;}
+.r:hover{background:var(--light);}
+.r.sel{border-color:var(--orange);background:#fff7f2;}
+.r .d,.r .s{grid-column:2;}
+.r .ln{grid-column:1;grid-row:1/3;font-size:.6rem;color:#9aa8b3;font-family:ui-monospace,Menlo,monospace;min-width:3.6rem;}
+.r .d{font-size:.78rem;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.r .s{font-size:.64rem;color:var(--muted);display:flex;gap:.4rem;align-items:center;}
+.r .p{grid-column:3;grid-row:1/3;font-size:.76rem;font-weight:800;color:var(--navy);text-align:right;}
+.tag{font-size:.54rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.08rem .35rem;border-radius:4px;background:var(--navy);color:#fff;}
+.empty{font-size:.78rem;color:var(--muted);padding:1rem .5rem;}
+
+/* kit drawer */
+#kit{position:fixed;inset:var(--header-h) 0 0 0;background:rgba(16,32,44,.55);z-index:30;display:none;}
+#kit.on{display:flex;}
+.kit-in{margin:auto;width:min(1280px,96vw);height:min(860px,calc(100vh - var(--header-h) - 2rem));background:#fff;border-radius:16px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.kit-hd{grid-column:1/3;padding:.9rem 1.2rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1rem;}
+.kit-hd .kick{font-size:.58rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);}
+.kit-hd h2{font-size:1.05rem;}
+.kit-hd p{font-size:.72rem;color:var(--muted);}
+.kit-hd .x{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;cursor:pointer;font-size:.78rem;}
+.kit-img{position:relative;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;}
+.kit-tabs{display:flex;gap:.3rem;padding:.5rem .7rem;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+.kit-tabs button{font-size:.66rem;border:1px solid var(--line);background:#fff;border-radius:14px;padding:.25rem .6rem;cursor:pointer;color:var(--steel);}
+.kit-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.kit-pic{flex:1;overflow:auto;background:#f7f9fa;min-height:0;}
+.kit-pic img{width:100%;display:block;cursor:zoom-in;}
+.kit-pic img.zoom{width:200%;cursor:zoom-out;}
+.kit-tbl{display:flex;flex-direction:column;min-height:0;}
+.kit-tbl .tools{padding:.6rem .8rem;border-bottom:1px solid var(--line);display:flex;gap:.5rem;align-items:center;}
+.kit-rows{flex:1;overflow-y:auto;}
+.kr{display:grid;grid-template-columns:3rem 1fr auto;gap:.2rem .6rem;padding:.6rem .8rem;border-bottom:1px solid #f0f3f5;align-items:center;}
+.kr:hover{background:#fafbfc;}
+.kr.pick{background:#fff7f2;}
+.kr.na{opacity:.5;}
+.kr .dd,.kr .oo{grid-column:2;}
+.kr .it{grid-column:1;grid-row:1/3;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;color:#9aa8b3;}
+.kr .dd{font-size:.8rem;font-weight:700;line-height:1.3;}
+.kr .oo{font-size:.68rem;color:var(--muted);font-family:ui-monospace,Menlo,monospace;}
+.kr .oo em{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-style:normal;}
+.kr .bb{grid-column:3;grid-row:1/3;display:flex;align-items:center;gap:.4rem;}
+.kr .pp{font-size:.8rem;font-weight:800;color:var(--navy);min-width:4.6rem;text-align:right;}
+.kr .nt{grid-column:2/4;font-size:.66rem;color:#8a97a2;line-height:1.35;}
+.kit-ft{grid-column:1/3;padding:.55rem 1.2rem;border-top:1px solid var(--line);font-size:.68rem;color:#8a97a2;display:flex;justify-content:space-between;gap:1rem;}
+
+/* cart drawer */
+#cart{position:fixed;top:var(--header-h);right:0;bottom:0;width:min(520px,100vw);background:#fff;z-index:40;box-shadow:-10px 0 40px rgba(16,32,44,.2);transform:translateX(105%);transition:transform .22s;display:flex;flex-direction:column;}
+#cart.on{transform:none;}
+.ch{padding:1rem 1.1rem;border-bottom:1px solid var(--line);display:flex;align-items:center;}
+.ch h2{font-size:1rem;} .ch p{font-size:.7rem;color:var(--muted);}
+.ch .x{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:.35rem .7rem;cursor:pointer;}
+.cl{flex:1;overflow-y:auto;padding:.4rem 1.1rem;}
+.ci{display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;padding:.7rem 0;border-bottom:1px solid #f0f3f5;}
+.ci .a{font-size:.8rem;font-weight:700;line-height:1.3;}
+.ci .b{font-size:.66rem;color:var(--muted);line-height:1.45;}
+.ci .c{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;}
+.ci .c .lt{font-weight:800;font-size:.85rem;}
+.ci .rm{background:none;border:none;color:#b4332a;font-size:.66rem;cursor:pointer;}
+.cf{border-top:1px solid var(--line);padding:1rem 1.1rem;}
+.cf .tot{display:flex;justify-content:space-between;font-size:.95rem;font-weight:800;margin-bottom:.2rem;}
+.cf .lbl{font-size:.64rem;color:#9aa8b3;margin-bottom:.7rem;}
+.cf .row{display:flex;gap:.5rem;}
+.cf .row .btn{flex:1;font-size:.82rem;padding:.7rem;}
+.cf .note{font-size:.66rem;color:#8a97a2;margin-top:.6rem;line-height:1.45;}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:.8rem;padding:.6rem 1rem;border-radius:10px;opacity:0;transition:all .2s;z-index:60;pointer-events:none;}
+.toast.on{opacity:1;transform:translateX(-50%);}
+.lightbox{position:fixed;inset:0;background:rgba(16,32,44,.9);display:none;align-items:center;justify-content:center;z-index:70;cursor:zoom-out;}
+.lightbox.on{display:flex;} .lightbox img{max-width:96vw;max-height:94vh;background:#fff;border-radius:6px;}
+
+@media(max-width:980px){.grid{grid-template-columns:1fr;height:auto;}.viewer-col{height:62vw;min-height:320px;}.bom-col{height:auto;max-height:none;}.tree{max-height:none;}
+  .kit-in{grid-template-columns:1fr;grid-template-rows:auto 45% 1fr auto;}.kit-hd,.kit-ft{grid-column:1;}.kit-img{border-right:none;border-bottom:1px solid var(--line);}}
+@media(max-width:700px){header{gap:.5rem;padding:0 .75rem;}header .sub,header .vn,header label,header .brand span{display:none;}header .brand{font-size:.85rem;}header select{max-width:120px;min-width:0;flex:1;}.legend{display:none;}
+  #landing h1{font-size:1.45rem;}.vinbox .row{flex-direction:column;}.ctx{gap:.8rem;}#detail{bottom:.8rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="home">BRUCE ROCK <span>ENGINEERING</span></div>
+  <div class="sub">Spare Parts Desk</div>
+  <div class="spacer"></div>
+  <label for="cust">Customer</label>
+  <select id="cust" aria-label="Customer on the call"></select>
+  <button class="cartbtn" id="cartbtn">Cart<b id="cartn">0</b></button>
+  <div class="vn">Powered by VNTANA 3D</div>
+</header>
+
+<section id="landing">
+  <div class="kick">Spare parts lookup</div>
+  <h1>Find every part on a customer's trailer</h1>
+  <p class="lead">Enter the VIN to load that trailer's own bill of materials on a 3D model. Click a part, drill into the OEM kit, add it to the order and export it for Epicor.</p>
+  <div class="vinbox">
+    <div class="row">
+      <input id="vin" placeholder="Enter VIN, e.g. 6RFBRE025RB102414" maxlength="17" autocomplete="off" spellcheck="false">
+      <button class="btn o" id="go">Look up VIN</button>
+    </div>
+    <div class="err" id="vinerr">No trailer found for that VIN. Try one of the VINs below.</div>
+    <div class="chips" id="chips"><span>Demo VINs:</span></div>
+  </div>
+  <div class="sect">No VIN? Browse by trailer type</div>
+  <div class="types" id="types"></div>
+  <div class="demo-note" id="demonote"></div>
+</section>
+
+<section id="desk">
+  <div class="ctx" id="ctx"></div>
+  <div class="grid">
+    <div class="viewer-col">
+      <script type="module" src="https://cdn.jsdelivr.net/npm/@vntana/viewer@3.0.0/dist/bundle.js"></script>
+      <vntana-viewer id="viewer" loading="eager" picking="true" shadow-intensity="0.35" shadow-radius="6" exposure="1.0"
+        environment-src="https://storage.googleapis.com/static-prd-mul-reg-stn-unif-vntana-com/assets/environment_maps/Studio_A_dim.hdr"
+        camera-rotation="-15deg -40deg 0deg"
+        highlight-color="#e8621d" outline-color="#e8621d" outline-width="4" dim-opacity="0.15"
+        aria-label="Trailer 3D model, click a part to find it in the bill of materials">
+        <vntana-center-button></vntana-center-button>
+      </vntana-viewer>
+      <div class="loading" id="loading">Loading 3D model...</div>
+      <div class="legend" id="legend">
+        <div><span class="dot exact"></span>Exact: part number 1:1 with CAD</div>
+        <div><span class="dot representative"></span>Representative position</div>
+        <div><span class="dot not_modelled"></span>Not modelled</div>
+      </div>
+      <div id="detail"></div>
+      <div class="hint">Click a part on the model &nbsp;·&nbsp; Drag to rotate &nbsp;·&nbsp; Scroll to zoom</div>
+    </div>
+    <div class="bom-col">
+      <div class="bc-head">
+        <div class="kick" id="bc-kick">Bill of materials</div>
+        <h1 id="bc-title"></h1>
+        <p id="bc-desc"></p>
+        <div class="bc-tools">
+          <input class="search" id="search" placeholder="Search part number or description">
+          <label class="toggle" id="alltoggle"><input type="checkbox" id="showall"> Fasteners and consumables</label>
+        </div>
+      </div>
+      <div class="tree" id="tree"></div>
+    </div>
+  </div>
+</section>
+
+<div id="kit"><div class="kit-in">
+  <div class="kit-hd"><div><div class="kick">OEM kit breakdown</div><h2 id="kit-title"></h2><p id="kit-sub"></p></div><button class="x" id="kit-x">Close</button></div>
+  <div class="kit-img"><div class="kit-tabs" id="kit-tabs"></div><div class="kit-pic"><img id="kit-pic" alt="OEM exploded diagram"></div></div>
+  <div class="kit-tbl"><div class="tools"><input class="search" id="kit-q" placeholder="Search this kit, e.g. airbag, bush, spring"></div><div class="kit-rows" id="kit-rows"></div></div>
+  <div class="kit-ft"><span id="kit-src"></span><span>Bruce Rock part numbers for OEM components: cross-reference pending</span></div>
+</div></div>
+
+<aside id="cart">
+  <div class="ch"><div><h2>Order</h2><p id="cart-cust"></p></div><button class="x" id="cart-x">Close</button></div>
+  <div class="cl" id="cart-list"></div>
+  <div class="cf">
+    <div class="tot"><span>Total (ex GST)</span><span id="cart-tot">$0.00</span></div>
+    <div class="lbl" id="cart-lbl"></div>
+    <div class="row"><button class="btn" id="cart-clear">Clear</button><button class="btn o" id="cart-xls">Export to Excel</button></div>
+    <div class="note">In production this order goes straight to Epicor as a sales order, priced from the customer's Epicor price list.</div>
+  </div>
+</aside>
+<div class="lightbox" id="lightbox"><img id="lightbox-img" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+/* ---------------------------------------------------------------------------
+   Bruce Rock Spare Parts Desk (Demo 2).
+   Data: assets/brucerock/demo2/demo2.json (built in Code Projects/brucerock/demo2).
+   VIN -> top-level part -> BOM lines. Each BOM line has match exact /
+   representative / not_modelled / raw and `nodes` (n#### ids in the GLB).
+   A line owns every mesh under its nodes. Click picks the most specific line.
+   Kits hold OEM components (diagram page + parts table). Prices are mock.
+--------------------------------------------------------------------------- */
+const DATA_URL="assets/brucerock/demo2/demo2.json";
+const IMG_BASE="assets/brucerock/demo2/";
+const $=id=>document.getElementById(id);
+const viewer=$("viewer");
+viewer.enableAutoRotate=false;
+let D=null, CUST=null, MODE=null, VIN=null, TYPE=null, ROWS=[], byLine={}, KITS={}, SAME={};
+let CART=[]; try{ CART=JSON.parse(localStorage.getItem("bre-desk-cart")||"[]"); }catch(_){ CART=[]; }
+
+const money=n=>n==null?"Price on request":"$"+Number(n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const priceFor=base=>base==null?null:Math.round(base*CUST.price_factor*100)/100;
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),1800); }
+const MATCH_TXT={exact:"Exact: Bruce Rock part number matched 1:1 to the CAD model.",
+  representative:"Representative image, part number from your BOM. The 3D shows the standard position for this part on this trailer type.",
+  not_modelled:"Not modelled in 3D. Part shown from this trailer's BOM.", raw:"Raw material or consumable."};
+
+// ---------- scene graph index ----------
+let ready=false, nodeById={}, lineMeshes={}, meshToLines={}, allMeshes=[], meshCount={};
+const nodeId=name=>{ const m=(name||"").match(/^n(\d{4,})/); return m?("n"+m[1]):null; };
+function collect(n,acc){ if(n.type==="mesh"||n.type==="primitive") acc.push(n.uuid); (n.children||[]).forEach(c=>collect(c,acc)); }
+function buildIndex(tries){
+  const sg=viewer.sceneGraph;
+  if(!sg){ if(tries>0) setTimeout(()=>buildIndex(tries-1),400); return; }
+  nodeById={};
+  (function w(n){ const id=n.name?nodeId(n.name):null; if(id) nodeById[id]=n; (n.children||[]).forEach(w); })(sg);
+  if(Object.keys(nodeById).length<10){ if(tries>0) setTimeout(()=>buildIndex(tries-1),400); return; }
+  lineMeshes={}; meshToLines={}; meshCount={}; const seen=new Set(), every=new Set();
+  (function w(n){ if(n.type==="mesh"||n.type==="primitive") every.add(n.uuid); (n.children||[]).forEach(w); })(sg);
+  ROWS.forEach(L=>{
+    const acc=[]; (L.nodes||[]).forEach(id=>{ const n=nodeById[id]; if(n) collect(n,acc); });
+    lineMeshes[L.line]=acc; meshCount[L.line]=acc.length||1e9;
+    if(!L.hidden||$("showall").checked) acc.forEach(u=>{ seen.add(u); (meshToLines[u]=meshToLines[u]||[]).push(L.line); });
+  });
+  allMeshes=[...every]; ready=true;
+  console.log("INDEX demo2:",Object.keys(nodeById).length,"nodes,",ROWS.length,"lines,",seen.size,"clickable meshes");
+  if(SEL) highlight(SEL);
+}
+function clearFx(){ try{["glow","outline","highlight","dim"].forEach(e=>viewer.clearEffect(e));}catch(_){ } }
+function renderNow(){ try{viewer.needsRender=true;}catch(_){ } }
+const trip=s=>(s||"").trim().split(/\s+/).map(x=>parseFloat(x)||0);
+function lineForMesh(u){ const c=meshToLines[u]; if(!c||!c.length) return null; let b=c[0]; c.forEach(l=>{ if(meshCount[l]<meshCount[b]) b=l; }); return b; }
+function highlight(line){
+  clearFx(); if(!ready) return;
+  const hit=new Set(lineMeshes[line]||[]); if(!hit.size){ renderNow(); return; }
+  try{ hit.forEach(u=>viewer.setEffect(u,"highlight","outline")); allMeshes.forEach(u=>{ if(!hit.has(u)) viewer.setEffect(u,"dim"); }); }catch(_){ }
+  try{ if(viewer.focusNodes){ viewer.focusNodes([...hit]);
+      if(viewer.getCameraTarget&&viewer.setCameraRotation){ const t=trip(viewer.getCameraTarget()); viewer.setCameraRotation(`-14deg ${Math.atan2(t[0],t[2])}rad 0rad`); } } }catch(_){ }
+  renderNow();
+}
+function loadModel(url){
+  ready=false; clearFx(); $("loading").style.display="flex";
+  if(!viewer.src||!viewer.src.endsWith(url)){ viewer.src=url; } else { $("loading").style.display="none"; buildIndex(5); }
+  let polls=0; clearInterval(loadModel._t);
+  loadModel._t=setInterval(()=>{ if(ready||polls++>90) clearInterval(loadModel._t); else if(viewer.sceneGraph) buildIndex(2); },500);
+}
+viewer.addEventListener("load",()=>{ $("loading").style.display="none"; buildIndex(30); });
+
+// ---------- landing ----------
+function initLanding(){
+  $("cust").innerHTML=D.customers.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  CUST=D.customers[0];
+  $("chips").insertAdjacentHTML("beforeend",D.vins.map(v=>`<span class="chip" data-vin="${v.vin}">${v.vin}<small>${esc(typeName(v.type))}</small></span>`).join(""));
+  $("chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ $("vin").value=c.dataset.vin; lookup(); });
+  $("types").innerHTML=D.trailer_types.map(t=>`<div class="tcard" data-t="${t.id}"><h3>${esc(t.name)}</h3><p>Generic model for this trailer type, with the common spares that fit every build: lights, reflectors, mudflaps, spring brakes and wheels.</p></div>`).join("");
+  $("types").querySelectorAll(".tcard").forEach(c=>c.onclick=()=>openType(c.dataset.t));
+  $("demonote").textContent="Demo: customers, prices and trailer type names are illustrative. VINs, BOMs, 3D models and OEM documents are Bruce Rock's own.";
+}
+const typeName=id=>(D.trailer_types.find(t=>t.id===id)||{}).name||id;
+function lookup(){
+  const v=$("vin").value.trim().toUpperCase().replace(/\s+/g,"");
+  const hit=D.vins.find(x=>x.vin===v);
+  if(!hit){ $("vinerr").style.display="block"; return; }
+  $("vinerr").style.display="none"; openVin(hit);
+}
+$("go").onclick=lookup; $("vin").addEventListener("keydown",e=>{ if(e.key==="Enter") lookup(); });
+$("home").onclick=()=>showLanding();
+function showLanding(){ $("desk").style.display="none"; $("landing").style.display="block"; closeDetail(); $("vin").focus(); }
+
+// ---------- desk ----------
+function openVin(v){
+  MODE="vin"; VIN=v; TYPE=D.trailer_types.find(t=>t.id===v.type);
+  setCustomer(v.customer);
+  const b=D.boms[v.bom]; ROWS=b.lines; byLine={}; ROWS.forEach(r=>byLine[r.line]=r);
+  $("ctx").innerHTML=ctxField("VIN",v.vin,true)+ctxField("Top-level part",b.top.pn,true)+ctxField("BOM",v.bom+" rev "+b.top.rev,true)
+    +ctxField("Trailer type",TYPE.name)+ctxField("Customer",CUST.name,false,"ctx-cust")+`<div class="spacer"></div><button class="newbtn" id="newlook">New lookup</button>`;
+  $("bc-kick").textContent="Bill of materials for this VIN";
+  $("bc-title").textContent=b.top.desc.replace(/Assembl$/,"Assembly");
+  $("bc-desc").textContent=v.build;
+  $("alltoggle").style.display="";
+  enterDesk();
+}
+function openType(tid){
+  MODE="type"; VIN=null; TYPE=D.trailer_types.find(t=>t.id===tid);
+  const v=D.vins.find(x=>x.type===tid); const b=D.boms[v.bom];
+  const spares=D.common_spares[tid]||[];
+  ROWS=spares.map(s=>{ const r=b.lines.find(x=>x.line===s.line); return {...r, parent:null, lvl:1}; });
+  byLine={}; ROWS.forEach(r=>byLine[r.line]=r);
+  $("ctx").innerHTML=ctxField("Browsing by","Trailer type")+ctxField("Trailer type",TYPE.name)+ctxField("Customer",CUST.name,false,"ctx-cust")
+    +`<div class="spacer"></div><button class="newbtn" id="newlook">New lookup</button>`;
+  $("bc-kick").textContent="Common spares, no VIN needed";
+  $("bc-title").textContent=TYPE.name;
+  $("bc-desc").textContent="Parts that are the same across builds of this trailer type. Enter a VIN for the full, build-specific BOM.";
+  $("alltoggle").style.display="none";
+  enterDesk();
+}
+const ctxField=(k,v,mono,id)=>`<div class="f"><i>${k}</i><b class="${mono?'mono':''}" ${id?`id="${id}"`:''}>${esc(v)}</b></div>`;
+function enterDesk(){
+  $("landing").style.display="none"; $("desk").style.display="block";
+  $("newlook").onclick=showLanding; $("search").value=""; closeDetail(); SEL=null;
+  renderTree(); loadModel(TYPE.glb);
+}
+
+// ---------- BOM tree ----------
+const GROUP_ORDER=["Suspension","Axles and wheels","Brakes","Air and electrical","Lights","Guards and mudflaps","Hydraulics","Landing legs and coupling","Body and tank","Chassis and frame","Fit-out kits","Other"];
+function visible(r){ return r.match!=="raw" && (!r.hidden || $("showall").checked); }
+function renderTree(){
+  const q=$("search").value.trim().toUpperCase();
+  const rows=ROWS.filter(visible).filter(r=>!q||r.pn.includes(q)||r.desc.toUpperCase().includes(q)||r.line.startsWith(q));
+  const set=new Set(rows.map(r=>r.line));
+  const dispParent=r=>{ let p=r.parent; while(p){ const pr=byLine[p]; if(set.has(p)&&pr&&pr.group===r.group) return p; p=pr?pr.parent:null; } return null; };
+  const kids={}; rows.forEach(r=>{ const p=dispParent(r); (kids[p||"_"+r.group]=kids[p||"_"+r.group]||[]).push(r); });
+  let html="";
+  for(const g of GROUP_ORDER){
+    const roots=kids["_"+g]; if(!roots) continue;
+    const n=rows.filter(r=>r.group===g).length;
+    let body=""; const emit=(r,d)=>{ body+=rowHTML(r,d); (kids[r.line]||[]).forEach(c=>emit(c,d+1)); };
+    roots.forEach(r=>emit(r,0));
+    const open=q||MODE==="type"||g==="Suspension"||(SEL&&byLine[SEL]&&byLine[SEL].group===g);
+    html+=`<details class="grp" data-g="${g}" ${open?"open":""}><summary><span class="t">${g}</span><span class="c">${n}</span></summary>${body}</details>`;
+  }
+  $("tree").innerHTML=html||`<div class="empty">No BOM lines match "${esc(q)}".</div>`;
+  $("tree").querySelectorAll(".r").forEach(el=>el.onclick=()=>select(el.dataset.l,true));
+}
+function rowHTML(r,d){
+  const kit=r.kits&&r.kits.length?'<span class="tag">Kit</span>':"";
+  const ln=MODE==="type"?"":r.line;
+  return `<div class="r${SEL===r.line?" sel":""}" data-l="${r.line}" style="margin-left:${d*14}px">
+    <span class="ln">${ln}</span><span class="d" title="${esc(r.desc)}">${esc(r.desc)}</span>
+    <span class="p">${money(priceFor(r.price))}</span>
+    <span class="s"><span class="dot ${r.match}" title="${esc(MATCH_TXT[r.match])}"></span>${r.pn} · ${r.type==="Asm"?"Assembly":"Part"} · qty ${fmtQty(r.req)} ${r.uom}${kit}</span></div>`;
+}
+const fmtQty=q=>{ const n=parseFloat(q); return isNaN(n)?q:(Math.round(n*100)/100).toString(); };
+$("search").addEventListener("input",renderTree);
+$("showall").addEventListener("change",()=>{ renderTree(); if(viewer.sceneGraph) buildIndex(1); });
+
+// ---------- selection + detail card ----------
+let SEL=null, lastSel=0;
+function sameText(r){
+  for(const s of D.same_visual_different_part){
+    const mine=TYPE.id==="sthd"?s.sthd:s.tco, other=TYPE.id==="sthd"?s.tco:s.sthd;
+    if(mine.split(/[ /]+/).includes(r.pn)) return `<b>Same visual, different part:</b> the ${esc(s.position.toLowerCase())} sits in the same spot on the ${esc(typeName(TYPE.id==="sthd"?"tco":"sthd"))}, but that VIN's BOM returns <b>${esc(other)}</b>.`;
+  }
+  return "";
+}
+function select(line,fromTree){
+  const r=byLine[line]; if(!r) return;
+  SEL=line; lastSel=performance.now();
+  document.querySelectorAll(".r").forEach(e=>e.classList.toggle("sel",e.dataset.l===line));
+  const grp=document.querySelector(`.grp[data-g="${CSS.escape(r.group)}"]`); if(grp&&!grp.open) grp.open=true;
+  const el=document.querySelector(`.r[data-l="${CSS.escape(line)}"]`); el&&el.scrollIntoView({block:fromTree?"nearest":"center",behavior:"smooth"});
+  const parent=r.parent&&byLine[r.parent]&&MODE==="vin"?byLine[r.parent]:null;
+  const kit=(r.kits||[])[0]?KITS[r.kits[0]]:null;
+  const ms=r.match==="not_modelled"?`<div class="mstate not_modelled"><div class="ph">No 3D<br>image</div><span>${MATCH_TXT.not_modelled} An OEM drawing or photo can be attached here.</span></div>`
+          :`<div class="mstate"><span class="dot ${r.match}"></span><span>${MATCH_TXT[r.match]}</span></div>`;
+  $("detail").innerHTML=`<button class="x" id="dx" aria-label="Close">&times;</button>
+    <div class="pn">Bruce Rock part ${r.pn}${MODE==="vin"?" · BOM line "+r.line:""}</div>
+    <h2>${esc(r.desc)}</h2>
+    <div class="meta">${r.type==="Asm"?"Assembly":"Part"} · qty ${fmtQty(r.req)} ${r.uom} on this ${MODE==="vin"?"trailer":"trailer type"}${parent?` · <a id="up">Part of ${esc(parent.desc)}</a>`:""}</div>
+    ${ms}${sameText(r)?`<div class="same">${sameText(r)}</div>`:""}
+    <div class="buy"><div class="price">${money(priceFor(r.price))}<small>${esc(D.price_label)}</small></div><div style="flex:1"></div>
+      <input class="qty" id="dq" type="number" min="1" value="1" aria-label="Quantity"><button class="add" id="dadd">Add to order</button></div>
+    ${kit?`<button class="kitbtn" id="dkit">Open kit: ${esc(kit.title)} (${kit.components.length} parts) &rsaquo;</button>`:""}`;
+  $("detail").classList.add("on");
+  $("dx").onclick=()=>{ closeDetail(); clearFx(); renderNow(); };
+  if(parent) $("up").onclick=()=>select(parent.line,false);
+  $("dadd").onclick=()=>addToCart({bomLine:MODE==="vin"?r.line:"",bre:r.pn,oem:"",desc:r.desc,base:r.price,qty:+$("dq").value||1});
+  if(kit) $("dkit").onclick=()=>openKit(kit.id,r.line);
+  highlight(line);
+}
+function closeDetail(){ SEL=null; $("detail").classList.remove("on"); document.querySelectorAll(".r.sel").forEach(e=>e.classList.remove("sel")); }
+viewer.addEventListener("object-select",e=>{
+  const hit=((e.detail&&e.detail.intersections)||[])[0]; if(!hit) return;
+  const l=lineForMesh(hit.uuid); if(l) select(l,false);
+});
+viewer.addEventListener("object-hover",e=>{ const h=((e.detail&&e.detail.intersections)||[])[0]; viewer.style.cursor=h&&meshToLines[h.uuid]?"pointer":""; });
+let pdx=0,pdy=0,pdown=false;
+viewer.addEventListener("pointerdown",e=>{ pdown=true; pdx=e.clientX; pdy=e.clientY; },true);
+viewer.addEventListener("pointerup",e=>{ if(!pdown) return; pdown=false; if(Math.hypot(e.clientX-pdx,e.clientY-pdy)>6) return;
+  setTimeout(()=>{ if(SEL&&performance.now()-lastSel>150){ closeDetail(); clearFx(); renderNow(); } },90); },true);
+
+// ---------- kit drawer ----------
+let KIT=null, KIT_FROM=null;
+function openKit(id,fromLine){
+  KIT=KITS[id]; KIT_FROM=fromLine||null; $("kit-q").value="";
+  $("kit-title").textContent=KIT.title;
+  const lines=KIT.bom_lines.filter(l=>byLine[l]).map(l=>`${l} (${byLine[l].pn})`).join(", ");
+  $("kit-sub").textContent=`${KIT.oem}${KIT.oem_model?" "+KIT.oem_model:""} · On this trailer's BOM as line ${lines} · ${VIN?VIN.vin:""}`;
+  $("kit-tabs").innerHTML=KIT.diagrams.map((d,i)=>`<button data-i="${i}" class="${i?"":"on"}">${esc(d.caption)}${d.page?" · p"+d.page:""}</button>`).join("");
+  $("kit-tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>showDiagram(+b.dataset.i));
+  showDiagram(0); renderKitRows();
+  $("kit-src").textContent=`Source: ${KIT.oem} documentation, ${KIT.source_pdf}. Page numbers shown per part.`;
+  $("kit").classList.add("on"); setTimeout(()=>$("kit-q").focus(),50);
+}
+function showDiagram(i){
+  const d=KIT.diagrams[i]; const img=$("kit-pic"); img.classList.remove("zoom"); img.src=IMG_BASE+d.file;
+  $("kit-tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+}
+$("kit-pic").onclick=function(){ this.classList.toggle("zoom"); };
+function renderKitRows(){
+  const q=$("kit-q").value.trim().toUpperCase();
+  const rows=KIT.components.filter(c=>!q||(c.description||"").toUpperCase().includes(q)||(c.oem_part||"").toUpperCase().includes(q)||String(c.item).toUpperCase()===q);
+  $("kit-rows").innerHTML=rows.map(c=>{ const i=KIT.components.indexOf(c);
+    return `<div class="kr${c.demo_pick?" pick":""}${c.applies?"":" na"}">
+      <span class="it">${esc(c.item)}</span>
+      <span class="dd">${esc(c.description)}</span>
+      <span class="bb"><span class="pp">${money(priceFor(c.price))}</span><input class="qty" type="number" min="1" value="1" data-q="${i}" aria-label="Quantity"><button class="add ghost" data-a="${i}">Add</button></span>
+      <span class="oo">OEM ${esc(c.oem_part||"-")}${c.qty?` <em>· qty in kit ${esc(c.qty)}</em>`:""}${c.page?` <em>· p${c.page}</em>`:""}${c.group?` <em>· ${esc(c.group)}</em>`:""}</span>
+      ${c.notes||!c.applies?`<span class="nt">${c.applies?"":"Not this build (other axle spread). "}${esc(c.notes)}</span>`:""}</div>`; }).join("")
+    || `<div class="empty">Nothing in this kit matches "${esc(q)}".</div>`;
+  $("kit-rows").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+    const c=KIT.components[+b.dataset.a]; const q=+$("kit-rows").querySelector(`[data-q="${b.dataset.a}"]`).value||1;
+    const kl=KIT_FROM||KIT.bom_lines.find(l=>byLine[l]);
+    if(c.diagram){ const di=KIT.diagrams.findIndex(d=>d.file===c.diagram); if(di>=0) showDiagram(di); }
+    addToCart({bomLine:kl||"",bre:"",oem:c.oem_part||"",desc:`${c.description} (${KIT.oem} kit item ${c.item})`,base:c.price,qty:q});
+  });
+}
+$("kit-q").addEventListener("input",renderKitRows);
+$("kit-x").onclick=()=>$("kit").classList.remove("on");
+$("kit").addEventListener("click",e=>{ if(e.target.id==="kit") $("kit").classList.remove("on"); });
+
+// ---------- cart ----------
+function saveCart(){ try{ localStorage.setItem("bre-desk-cart",JSON.stringify(CART)); }catch(_){ } }
+function addToCart(it){
+  const vin=VIN?VIN.vin:"No VIN, "+TYPE.name;
+  const ex=CART.find(c=>c.vin===vin&&c.bre===it.bre&&c.oem===it.oem&&c.desc===it.desc);
+  if(ex) ex.qty+=it.qty; else CART.push({...it,vin});
+  saveCart(); renderCart(); toast(`Added ${it.qty} x ${it.desc.slice(0,48)}`);
+}
+function renderCart(){
+  $("cartn").textContent=CART.reduce((a,c)=>a+c.qty,0);
+  $("cart-cust").textContent=`Customer: ${CUST.name} · ${CUST.terms}`;
+  $("cart-lbl").textContent=D.price_label+". Prices follow the selected customer.";
+  let tot=0;
+  $("cart-list").innerHTML=CART.map((c,i)=>{ const u=priceFor(c.base); const lt=u==null?null:u*c.qty; tot+=lt||0;
+    return `<div class="ci"><div class="a">${esc(c.desc)}</div>
+      <div class="b">${c.bre?"Bruce Rock "+c.bre:""}${c.bre&&c.oem?" · ":""}${c.oem?"OEM "+esc(c.oem):""}<br>${c.vin.startsWith("No VIN")?"":"VIN "}${esc(c.vin)}${c.bomLine?" · BOM line "+c.bomLine:""} · ${money(u)} each</div>
+      <div class="c"><input class="qty" type="number" min="1" value="${c.qty}" data-ci="${i}"><span class="lt">${money(lt)}</span><button class="rm" data-rm="${i}">Remove</button></div></div>`; }).join("")
+    || `<div class="empty">No parts yet. Click a part on the model or open a kit to add parts.</div>`;
+  $("cart-tot").textContent=money(tot);
+  $("cart-list").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ CART.splice(+b.dataset.rm,1); saveCart(); renderCart(); });
+  $("cart-list").querySelectorAll("[data-ci]").forEach(inp=>inp.onchange=()=>{ CART[+inp.dataset.ci].qty=Math.max(1,+inp.value||1); saveCart(); renderCart(); });
+}
+$("cartbtn").onclick=()=>{ renderCart(); $("cart").classList.toggle("on"); };
+$("cart-x").onclick=()=>$("cart").classList.remove("on");
+$("cart-clear").onclick=()=>{ CART=[]; saveCart(); renderCart(); };
+$("cart-xls").onclick=exportXlsx;
+function exportXlsx(){
+  if(!CART.length){ toast("The order is empty"); return; }
+  const head=["Customer","VIN","BOM line","Bruce Rock part number","OEM part number","Description","Qty","Unit price (AUD, mock)","Line total (AUD, mock)"];
+  const rows=CART.map(c=>{ const u=priceFor(c.base); return [CUST.name,c.vin,c.bomLine,c.bre,c.oem,c.desc,c.qty,u,u==null?null:Math.round(u*c.qty*100)/100]; });
+  const total=rows.reduce((a,r)=>a+(r[8]||0),0);
+  const stamp=new Date().toISOString().slice(0,10);
+  const name=`BRE-order-${CUST.id}-${stamp}`;
+  if(window.XLSX){
+    const ws=XLSX.utils.aoa_to_sheet([["Bruce Rock Engineering spare parts order (demo, mock prices)"],[`Customer: ${CUST.name}`,`Date: ${stamp}`],[],head,...rows,[],["","","","","","Total","","",Math.round(total*100)/100]]);
+    ws["!cols"]=[{wch:26},{wch:20},{wch:10},{wch:14},{wch:16},{wch:48},{wch:6},{wch:14},{wch:14}];
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Order"); XLSX.writeFile(wb,name+".xlsx");
+  } else {
+    const csv=[head,...rows].map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=name+".csv"; a.click();
+  }
+  toast("Order exported for Epicor");
+}
+function setCustomer(id){ CUST=D.customers.find(c=>c.id===id)||D.customers[0]; $("cust").value=CUST.id; }
+$("cust").onchange=()=>{ setCustomer($("cust").value); const cc=$("ctx-cust"); if(cc) cc.textContent=CUST.name;
+  if($("desk").style.display==="block"){ renderTree(); if(SEL) select(SEL,true); } if(KIT&&$("kit").classList.contains("on")) renderKitRows(); renderCart(); };
+
+// ---------- lightbox + keys ----------
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("kit").classList.remove("on"); $("cart").classList.remove("on"); $("lightbox").classList.remove("on"); } });
+$("lightbox").onclick=()=>$("lightbox").classList.remove("on");
+
+// ---------- boot ----------
+fetch(DATA_URL).then(r=>r.json()).then(d=>{
+  D=d; D.kits.forEach(k=>KITS[k.id]=k);
+  initLanding(); renderCart();
+  const p=new URLSearchParams(location.search);
+  if(p.get("vin")){ const v=D.vins.find(x=>x.vin===p.get("vin").toUpperCase()); if(v) openVin(v); }
+  else if(p.get("type")) openType(p.get("type"));
+});
+</script>
+</body>
+</html>
