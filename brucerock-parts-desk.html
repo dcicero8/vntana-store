@@ -99,6 +99,14 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
 .bc-head h1{font-size:1rem;font-weight:800;margin:.2rem 0 .1rem;}
 .bc-head p{font-size:.72rem;color:var(--muted);line-height:1.45;}
 .bc-tools{display:flex;gap:.5rem;align-items:center;margin-top:.6rem;}
+/* shortcuts to demo parts (e.g. the airbag) */
+.quick{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.55rem;}
+.quick:empty{display:none;}
+.quick > span{font-size:.64rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.qbtn{display:inline-flex;align-items:center;gap:.4rem;background:#fff4ee;border:1.5px solid var(--orange);color:var(--orange);border-radius:20px;padding:.3rem .75rem;font-size:.74rem;font-weight:700;cursor:pointer;}
+.qbtn small{font-weight:500;color:#b5612f;}
+.qbtn:hover{background:var(--orange);color:#fff;} .qbtn:hover small{color:#fff;}
+.chip.jump{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;background:#fff4ee;border-color:var(--orange);color:var(--orange);}
 .search{flex:1;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:8px;font-size:.8rem;}
 .toggle{font-size:.66rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;white-space:nowrap;cursor:pointer;}
 .tree{flex:1;overflow-y:auto;padding:.3rem .6rem 2rem;}
@@ -261,6 +269,7 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
           <input class="search" id="search" placeholder="Search part number or description">
           <label class="toggle" id="alltoggle"><input type="checkbox" id="showall"> Fasteners and consumables</label>
         </div>
+        <div class="quick" id="quick"></div>
       </div>
       <div class="tree" id="tree"></div>
     </div>
@@ -362,6 +371,11 @@ function initLanding(){
   CUST=D.customers[0];
   $("chips").insertAdjacentHTML("beforeend",D.vins.map(v=>`<span class="chip" data-vin="${v.vin}">${v.vin}<small>${esc(typeName(v.type))}</small></span>`).join(""));
   $("chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ $("vin").value=c.dataset.vin; lookup(); });
+  // landing shortcut: open the tanker VIN and land on the airbag line
+  const ab=D.vins.find(v=>SHORTCUTS[v.bom]);
+  if(ab){ const s=SHORTCUTS[ab.bom][0];
+    $("chips").insertAdjacentHTML("beforeend",`<span class="chip jump" id="jump">Jump to ${esc(s.label.toLowerCase())} &rsaquo;</span>`);
+    $("jump").onclick=()=>{ $("vin").value=ab.vin; openVin(ab); jumpTo(s.line); }; }
   $("types").innerHTML=D.trailer_types.map(t=>`<div class="tcard" data-t="${t.id}"><h3>${esc(t.name)}</h3><p>Generic model for this trailer type, with the common spares that fit every build: lights, reflectors, mudflaps, spring brakes and wheels.</p></div>`).join("");
   $("types").querySelectorAll(".tcard").forEach(c=>c.onclick=()=>openType(c.dataset.t));
   $("demonote").textContent="Demo: customers, prices and trailer type names are illustrative. VINs, BOMs, 3D models and OEM documents are Bruce Rock's own.";
@@ -389,6 +403,15 @@ function openVin(v){
   $("bc-desc").textContent=v.build;
   $("alltoggle").style.display="";
   enterDesk();
+  const qs=SHORTCUTS[v.bom]||[];
+  $("quick").innerHTML=qs.length?`<span>Quick find</span>`+qs.map(s=>`<button class="qbtn" data-l="${s.line}">${esc(s.label)}<small>${esc(s.sub)}</small></button>`).join(""):"";
+  $("quick").querySelectorAll(".qbtn").forEach(b=>b.onclick=()=>jumpTo(b.dataset.l));
+}
+// demo shortcuts per BOM: the BPW airbag sits under the tanker, hidden from the default camera
+const SHORTCUTS={"165584":[{line:"970",label:"Airbag",sub:"BPW Airlight II, 05.429.43.69.0"}]};
+function jumpTo(line){
+  if($("search").value){ $("search").value=""; renderTree(); }
+  select(line);
 }
 function openType(tid){
   MODE="type"; VIN=null; TYPE=D.trailer_types.find(t=>t.id===tid);
@@ -401,7 +424,7 @@ function openType(tid){
   $("bc-kick").textContent="Common spares, no VIN needed";
   $("bc-title").textContent=TYPE.name;
   $("bc-desc").textContent="Parts that are the same across builds of this trailer type. Enter a VIN for the full, build-specific BOM.";
-  $("alltoggle").style.display="none";
+  $("alltoggle").style.display="none"; $("quick").innerHTML="";
   enterDesk();
 }
 const ctxField=(k,v,mono,id)=>`<div class="f"><i>${k}</i><b class="${mono?'mono':''}" ${id?`id="${id}"`:''}>${esc(v)}</b></div>`;
@@ -596,7 +619,7 @@ fetch(DATA_URL).then(r=>r.json()).then(d=>{
   D=d; D.kits.forEach(k=>KITS[k.id]=k);
   initLanding(); renderCart();
   const p=new URLSearchParams(location.search);
-  if(p.get("vin")){ const v=D.vins.find(x=>x.vin===p.get("vin").toUpperCase()); if(v) openVin(v); }
+  if(p.get("vin")){ const v=D.vins.find(x=>x.vin===p.get("vin").toUpperCase()); if(v){ openVin(v); if(p.get("line")) jumpTo(p.get("line")); } }
   else if(p.get("type")) openType(p.get("type"));
 });
 </script>
