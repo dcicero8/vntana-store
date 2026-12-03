@@ -118,6 +118,14 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
 .r .d{font-size:.78rem;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .r .s{font-size:.64rem;color:var(--muted);display:flex;gap:.4rem;align-items:center;}
 .r .p{grid-column:3;grid-row:1/3;font-size:.76rem;font-weight:800;color:var(--navy);text-align:right;}
+/* not modelled: no 3D geometry, so grey the row out (still clickable and orderable) */
+.r.nm{background:repeating-linear-gradient(135deg,#fafbfc 0 6px,#f3f5f7 6px 12px);}
+.r.nm .d{color:#98a5b0;font-weight:500;font-style:italic;}
+.r.nm .p,.r.nm .s{color:#a9b4bd;}
+.r.nm.sel{background:#f6f7f8;border-color:#b9c3cb;}
+.tag.no3d{background:#e4e8ec;color:#7d8b97;}
+#detail.nm h2{color:#7d8b97;}
+#detail.nm{border-color:#d6dce1;}
 .tag{font-size:.54rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.08rem .35rem;border-radius:4px;background:var(--navy);color:#fff;}
 .empty{font-size:.78rem;color:var(--muted);padding:1rem .5rem;}
 
@@ -414,10 +422,11 @@ function renderTree(){
 function rowHTML(r,d){
   const kit=r.kits&&r.kits.length?'<span class="tag">Kit</span>':"";
   const ln=MODE==="type"?"":r.line;
-  return `<div class="r${SEL===r.line?" sel":""}" data-l="${r.line}" style="margin-left:${d*14}px">
+  const nm=r.match==="not_modelled";
+  return `<div class="r${nm?" nm":""}${SEL===r.line?" sel":""}" data-l="${r.line}" title="${nm?"Not modelled in 3D":""}" style="margin-left:${d*14}px">
     <span class="ln">${ln}</span><span class="d" title="${esc(r.desc)}">${esc(r.desc)}</span>
     <span class="p">${money(priceFor(r.price))}</span>
-    <span class="s"><span class="dot ${r.match}" title="${esc(MATCH_TXT[r.match])}"></span>${r.pn} · ${r.type==="Asm"?"Assembly":"Part"} · qty ${fmtQty(r.req)} ${r.uom}${kit}</span></div>`;
+    <span class="s"><span class="dot ${r.match}" title="${esc(MATCH_TXT[r.match])}"></span>${r.pn} · ${r.type==="Asm"?"Assembly":"Part"} · qty ${fmtQty(r.req)} ${r.uom}${kit}${nm?'<span class="tag no3d">Not in 3D</span>':""}</span></div>`;
 }
 const fmtQty=q=>{ const n=parseFloat(q); return isNaN(n)?q:(Math.round(n*100)/100).toString(); };
 $("search").addEventListener("input",renderTree);
@@ -450,7 +459,7 @@ function select(line,fromTree){
     <div class="buy"><div class="price">${money(priceFor(r.price))}<small>${esc(D.price_label)}</small></div><div style="flex:1"></div>
       <input class="qty" id="dq" type="number" min="1" value="1" aria-label="Quantity"><button class="add" id="dadd">Add to order</button></div>
     ${kit?`<button class="kitbtn" id="dkit">Open kit: ${esc(kit.title)} (${kit.components.length} parts) &rsaquo;</button>`:""}`;
-  $("detail").classList.add("on");
+  $("detail").classList.add("on"); $("detail").classList.toggle("nm",r.match==="not_modelled");
   $("dx").onclick=()=>{ closeDetail(); clearFx(); renderNow(); };
   if(parent) $("up").onclick=()=>select(parent.line,false);
   $("dadd").onclick=()=>addToCart({bomLine:MODE==="vin"?r.line:"",bre:r.pn,oem:"",desc:r.desc,base:r.price,qty:+$("dq").value||1});
