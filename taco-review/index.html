@@ -29,6 +29,14 @@
   .ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:10px}
   .rcard{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .rcard iframe{width:100%;aspect-ratio:4/3;border:0;display:block;background:#eceff3}
+  .rcard .v3d{position:relative;width:100%;aspect-ratio:4/3;background:#eceff3}
+  .rcard .v3d iframe{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  .rcard .load3d{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:12px;cursor:pointer;font-family:inherit;color:var(--brand2);background:linear-gradient(#f5f7fa,#e4e9f0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .rcard .load3d svg{width:54px;height:54px;opacity:.85}
+  .rcard .load3d b{font-size:15px}
+  .rcard .load3d span{font-size:12px;color:var(--muted)}
+  .rcard .load3d:hover,.rcard .load3d:focus-visible{background:linear-gradient(#ffffff,#eaf0f7);outline:none}
+  .rcard .load3d:hover svg,.rcard .load3d:focus-visible svg{opacity:1}
   .rcard .rh{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .rcard .sku{font-weight:800}
   .rcard .meta{font-size:12px;color:var(--muted)}
@@ -451,6 +459,7 @@ var APPROVEDQ = {};
 var FAMSTATUS = {"49-075":"mat","49-100":"mat","49-125":"mat","49-150":"mat","49-200":"mat"};
 /* ============================ */
 
+var CUBE='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 41 14.5v19L24 43 7 33.5v-19z"/><path d="M7 14.5 24 24l17-9.5M24 24v19"/></svg>';
 var EMBED=function(u){return "https://embed.vntana.com/v2?productUuid="+u+"&clientSlug=products&organizationSlug=taco";};
 var PLAT=function(u){return "https://platform.vntana.com/taco/products/products/details/"+u;};
 var LBL={approved:["p-approved","Approved"],ready:["p-ready","Ready for review"],next:["p-next","Next up"],wait:["p-wait","After faceplate art"],mat:["p-wait","After bronze sign-off"],none:["p-none","Not started"]};
@@ -467,11 +476,17 @@ FAMILIES.forEach(function(f){
     var aq=APPROVEDQ[v.sku]?' <span class="pill2 p-approvedq">Approved?</span>':'';
     var eta=ETA[v.sku]?' <span style="font-size:12px;color:var(--muted)">ETA '+esc(ETA[v.sku])+'</span>':'';
     rows+='<tr><td><b>'+esc(v.sku)+'</b>'+newb+aq+'</td><td>'+esc(v.body)+'</td><td>'+esc(v.conn)+'</td><td><span class="pill2 '+l[0]+'">'+l[1]+'</span>'+eta+'</td><td>'+(u?'<a href="'+PLAT(u)+'" target="_blank" rel="noopener">Open &#8599;</a>':'')+'</td></tr>';
-    if(u) cards+='<div class="rcard"><iframe loading="lazy" allow="xr-spatial-tracking; fullscreen" src="'+EMBED(u)+'"></iframe><div class="rh"><div><div class="sku">'+esc(v.sku)+newb+aq+'</div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(u)+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
+    if(u) cards+='<div class="rcard"><div class="v3d"><button type="button" class="load3d" data-u="'+u+'" aria-label="Load the 3D model of '+esc(v.sku)+'">'+CUBE+'<b>View '+esc(v.sku)+' in 3D</b><span>Click to load the model</span></button></div><div class="rh"><div><div class="sku">'+esc(v.sku)+newb+aq+'</div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(u)+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
   });
 });
 document.getElementById("status").innerHTML=rows;
 document.getElementById("ready").innerHTML=cards;
+// 3D loads only when asked for: twenty live viewers at once overloaded the page
+document.getElementById("ready").addEventListener("click",function(e){
+  var b=e.target.closest(".load3d"); if(!b) return;
+  var f=document.createElement("iframe"); f.setAttribute("allow","xr-spatial-tracking; fullscreen"); f.src=EMBED(b.getAttribute("data-u"));
+  b.parentNode.replaceChild(f,b);
+});
 document.getElementById("stats").innerHTML=
   '<div class="stat"><div class="k">Products in this set</div><div class="v">'+total+'</div><div class="s">12 families</div></div>'+
   '<div class="stat"><div class="k">Ready for review</div><div class="v">'+built+'</div><div class="s">on platform, renderable</div></div>'+
