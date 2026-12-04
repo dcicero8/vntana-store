@@ -159,15 +159,25 @@
   <div class="note" style="background:#f0f9f1;border:1px solid #bfe3c5"><b>Want to try a render?</b> One separator is in your <b>Products</b> list for that: <a href="https://platform.vntana.com/taco/products/products/details/53bf2694-9f66-494b-809c-80a659fe7790" target="_blank" rel="noopener">49-075T Air Separator (work in progress, for render testing)</a>. Pick it in <a href="https://cycles.vntana.com" target="_blank" rel="noopener">Advanced Renders</a>, the same way as a circulator. Its render file has the nine standard cameras. It is the same model as the 49-075T shown here, and it is not final.</div>
 
   <h2 style="margin-top:30px"><span class="n">A</span>The bronze, against your physical sample</h2>
-  <p class="lead">We matched the bronze to the separator you sent us, photographed on white paper, at the same scale as the render. The top row is the rough cast skin. The bottom row is the bright machined metal on the port face and threads.</p>
+  <p class="lead">We matched the bronze to the separator you sent us, photographed on white paper. First, four sides of the real part next to the same sides of the model, rendered in your own Advanced Renders. Then a close-up of the cast skin and the machined metal.</p>
   <div class="card" style="padding:16px 18px">
+    <div style="font-weight:800;color:var(--brand2);margin-bottom:8px">The same sides, real part and 3D model</div>
+    <a href="../assets/taco/separators_wip/bronze-v4_real-part-vs-3d-model_matched-views_v1.jpg" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff"><img src="../assets/taco/separators_wip/bronze-v4_real-part-vs-3d-model_matched-views_v1.jpg" alt="Four sides of the real separator sample, each next to the 3D model rendered from the same side" style="display:block;width:100%" loading="lazy"></a>
+    <div style="font-size:12.5px;color:var(--muted);padding:7px 2px">Click the picture to open it full size. Each pair is cropped to the body, the label and the ports.</div>
+    <div style="font-weight:800;color:var(--brand2);margin:16px 0 8px">Close up: cast skin (top) and machined metal (bottom)</div>
     <a href="../assets/taco/separators_wip/bronze-v4_real-part-vs-3d-model_v1.jpg" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff"><img src="../assets/taco/separators_wip/bronze-v4_real-part-vs-3d-model_v1.jpg" alt="Real separator sample next to the 3D model: cast skin and machined faces" style="display:block;width:100%" loading="lazy"></a>
     <div class="note" style="margin-top:14px"><b>What to look at:</b>
       <ul class="clean" style="margin-top:6px">
         <li><b>Cast skin:</b> is the tan gold the right shade, and does the sandy grain read like the real casting?</li>
         <li><b>Machined faces:</b> are the port face and threads the right color and brightness next to the cast skin?</li>
       </ul>
-      <div style="margin-top:6px"><b>Please note:</b> the sample we matched is the 3/4 inch Magnetic Dirt Separator, which is the same casting family. The photos were taken in window light and the renders use your even studio lighting, so the real part shows stronger light and shadow. The outline of the model is as smooth as your CAD; a real casting is slightly uneven.</div>
+      <div style="margin-top:6px"><b>Please note:</b>
+        <ul class="clean" style="margin-top:4px">
+          <li>The sample we matched is the 3/4 inch Magnetic Dirt Separator, which is the same casting family. Its top is different, and its label reads upright with the dome on top, so in the photos the body is above the label. On the air separator the body is below the label.</li>
+          <li>The photos were taken in window light and the renders use your even studio lighting. The real part therefore shows stronger light and shadow, and looks brighter in some photos than in others.</li>
+          <li>The outline of the model is as smooth as your CAD. A real casting is slightly uneven.</li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -572,7 +582,7 @@ var DECISIONS = [
   {id:"bronze", title:"Air separator bronze, matched to your physical sample",
    q:"Is this bronze right: the tan gold cast skin, its sandy grain, and the bright machined faces?",
    unlocks:"All 12 air separators. Nine are built and waiting on this; the three press models follow.", who:"Ken", since:"2026-12-03", needBy:"2026-12-04",
-   img:"bronze-v4_real-part-vs-3d-model_v1.jpg", alt:"Real separator sample next to the 3D model", more:["separators","See all nine separators"], done:"", outcome:""},
+   img:"bronze-v4_real-part-vs-3d-model_v1.jpg", alt:"Real separator sample next to the 3D model", more:["separators","See four sides next to the real part"], done:"", outcome:""},
   {id:"label", title:"Air separator label: which logo?",
    q:"Option A, the logo with the \"Comfort Solutions\" tagline as on your physical sample, or option B, the plain logo as in your label art file?",
    unlocks:"The final label on all 12 air separators.", who:"Liz", since:"2026-12-03", needBy:"2026-12-04",
