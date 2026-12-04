@@ -60,6 +60,45 @@
   table.log th{background:#f0f4f8;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
   table.log td.d{white-space:nowrap;color:var(--muted);width:90px}
   ol.q{margin:6px 0 0;padding-left:22px} ol.q li{margin:9px 0} ol.q .who{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px}
+
+  /* tabs and sign-off (Dec 3 2026) */
+  .signbar{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;background:var(--brand2);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0 0}
+  .signbar .big{font-size:20px;font-weight:800}
+  .signbar .it{font-size:13.5px;color:#c9d6e3} .signbar .it b{color:#fff;font-size:17px;margin-right:5px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;border-bottom:2px solid var(--line)}
+  .tabs button{font:inherit;font-weight:700;font-size:14.5px;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;cursor:pointer}
+  .tabs button:hover{color:var(--brand2)}
+  .tabs button[aria-selected="true"]{color:var(--brand2);border-bottom-color:var(--brand)}
+  .tabs .cnt{display:inline-block;min-width:20px;text-align:center;font-size:11.5px;font-weight:800;background:var(--brand);color:#fff;border-radius:999px;padding:1px 6px;margin-left:6px}
+  .tabpane[hidden]{display:none}
+  .dcard{background:#fff;border:1px solid var(--line);border-left:6px solid #f0a500;border-radius:10px;margin:16px 0;overflow:hidden}
+  .dcard.done{border-left-color:#1f8a4c}
+  .dcard .dh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;padding:14px 18px 0}
+  .dcard .dn{font-weight:800;color:var(--brand);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .dcard h3{margin:0;font-size:18px;color:var(--brand2);flex:1 1 320px}
+  .dcard .db{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:18px;padding:12px 18px 16px;align-items:start}
+  @media (max-width:760px){.dcard .db{grid-template-columns:1fr}}
+  .dcard .dm img{display:block;width:100%;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .dcard .dm .rcard{border-radius:9px}
+  .dcard .q{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 10px}
+  .dcard dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 12px;margin:0 0 12px;font-size:14px}
+  .dcard dt{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  .dcard dd{margin:0}
+  .dcard .wait{font-weight:800;color:#a6620a} .dcard .wait.new{color:#1f5fbf} .dcard .wait.late{color:var(--brand)}
+  .dcard .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .dcard .acts .ok{background:#1f8a4c} .dcard .acts .ok:hover{background:#18723f}
+  .dcard .how{font-size:12.5px;color:var(--muted);margin-top:9px}
+  .sepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+  .sepgrid .rcard img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+  .sepgrid .v3d{aspect-ratio:1/1;background:#fff}
+  .sepgrid .v3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .rcard .load3d.mini{inset:auto 10px 10px auto;width:auto;height:auto;flex-direction:row;gap:7px;padding:7px 13px 7px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(16,32,48,.14)}
+  .rcard .load3d.mini svg{width:20px;height:20px}
+  .rcard .load3d.mini b{font-size:13px}
+  .rcard .load3d.mini:hover,.rcard .load3d.mini:focus-visible{background:#eef4ff}
+  .wip{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fff6e6;color:#a6620a;border:1px solid #f2dfa8;white-space:nowrap}
+  details.old{margin:22px 0 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px 16px}
+  details.old summary{cursor:pointer;font-weight:700;color:var(--brand2);padding:10px 0}
 </style>
 </head>
 <body class="locked">
@@ -76,12 +115,12 @@
 </div>
 
 <div class="site">
-<div class="top"><div class="wrap"><span class="tag">TACO &times; VNTANA</span><span>Weekly Review</span><span class="sub" id="updated">Updated Nov 13, 2026</span></div></div>
+<div class="top"><div class="wrap"><span class="tag">TACO &times; VNTANA</span><span>Weekly Review</span><span class="sub" id="updated">Updated Dec 3, 2026</span></div></div>
 
 <div class="head"><div class="wrap">
   <div class="crumbs">3D assets and Advanced Renders</div>
   <h1>Where we are</h1>
-  <p>What we have received from Taco, what has been built and is on your VNTANA platform, the decisions made so far, and the open questions for this week.</p>
+  <p>The <b>Sign off</b> tab holds the decisions we need from you now. The other tabs hold the models to review and the full record.</p>
   <div class="stats" id="stats"></div>
   <div class="links">
     <a class="btn" href="https://platform.vntana.com/taco/products/products" target="_blank" rel="noopener">Your assets on VNTANA &#8599;</a>
@@ -92,56 +131,56 @@
 
 <div class="wrap">
 
-<!-- 0 FOR APPROVAL TODAY -->
+<div class="signbar" id="signbar"></div>
+<div class="tabs" role="tablist" aria-label="Sections of this review">
+  <button type="button" role="tab" id="tabbtn-signoff" data-tab="signoff" aria-controls="tab-signoff">Sign off<span class="cnt" id="cnt-signoff"></span></button>
+  <button type="button" role="tab" id="tabbtn-separators" data-tab="separators" aria-controls="tab-separators">Separators (work in progress)</button>
+  <button type="button" role="tab" id="tabbtn-circulators" data-tab="circulators" aria-controls="tab-circulators">Circulators</button>
+  <button type="button" role="tab" id="tabbtn-status" data-tab="status" aria-controls="tab-status">Status and log</button>
+</div>
+
+<!-- TAB 1: SIGN OFF -->
+<div class="tabpane" id="tab-signoff" role="tabpanel" aria-labelledby="tabbtn-signoff">
 <section>
-  <h2><span class="n">&#9733;</span>For approval today: 0018e-2F4 with everything applied</h2>
-  <p class="lead">This is one pump with every change from this week on it, live in 3D: your Nov 6 faceplate art, the new cast iron, the deep black side box and the matte rubber cap. If this model is right, the same faceplate and materials go onto every circulator.</p>
-  <div class="note" style="background:#fff3d6;border:1px solid #f0c04a"><b>What we need from you.</b> Spin the model, then open it on the platform to see the five numbered notes pinned on it. <b>Approve it, or tell us which note is not right.</b> You can reply on each note on the platform, or tell us in the meeting.</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">
-    <div class="rcard">
-      <iframe loading="lazy" allow="xr-spatial-tracking; fullscreen" src="https://embed.vntana.com/v2?productUuid=a94a6472-4cc0-4839-be82-e7f9dcbbdbae&clientSlug=products&organizationSlug=taco"></iframe>
-      <div class="rh"><div><div class="sku">0018e-2F4 <span class="pill2 p-new">FOR APPROVAL</span></div><div class="meta">Cast iron, universal 2-way flange. Use the Explode slider to pull the parts apart.</div></div><div style="text-align:right;white-space:nowrap"><a href="https://platform.vntana.com/taco/products/products/details/a94a6472-4cc0-4839-be82-e7f9dcbbdbae" target="_blank" rel="noopener">Open on platform &#8599;</a><br><a href="https://embed.vntana.com/v2?productUuid=a94a6472-4cc0-4839-be82-e7f9dcbbdbae&clientSlug=products&organizationSlug=taco" target="_blank" rel="noopener" style="font-size:12.5px">3D viewer on its own &#8599;</a></div></div>
-    </div>
-    <div class="card" style="padding:16px 18px">
-      <div style="font-weight:800;color:var(--brand2);margin-bottom:8px">The five notes pinned on this model</div>
-      <ol style="margin:0;padding-left:20px;line-height:1.55">
-        <li><b>Side label, model number.</b> The label still reads "MODEL: 007e-2F2". Do you want us to update the model number on each pump? If yes, we need the label text or art for each model. The empty box on the label is a placeholder for the certification marks.</li>
-        <li><b>Casing-to-motor joint.</b> The joint is accurate to your CAD. The real pump has a gasket there, so we need to add one to close the gap. See the picture in section 5.</li>
-        <li><b>Two-tone black.</b> The cast iron is now a slightly grayer black than the plastic box, which matches your reference image (section 1d).</li>
-        <li><b>Round cap.</b> The disc on top of the side box is now a rough, rubberized material and lighter than the box (section 1c).</li>
-        <li><b>Top flange face.</b> On cast iron the flange face is plain cast, not machined. The bright machined face is for the stainless bodies only (section 1e).</li>
-      </ol>
-      <div style="font-size:12.5px;color:var(--muted);padding-top:10px">Also fixed on this model: the side label is now fully readable in the 3D viewer (the first letters were being cut off), and the inside parts are kept, so the exploded view has no gaps.</div>
-    </div>
-  </div>
-  <div class="note" style="margin-top:14px"><b>One optimization setting for all your web models, from now on.</b> We have saved a preset in your account called <b>Taco Default</b>, and Derek will reprocess every live model with it. What it does:
-    <ul class="clean" style="margin-top:6px">
-      <li><b>150,000 polygons</b> per model. In our tests on this pump the shape could not be told apart from the full-detail model.</li>
-      <li><b>Inside parts are kept.</b> Before, surfaces hidden behind other parts were removed to save space, which left gaps in the exploded view.</li>
-      <li><b>Textures up to 2048 pixels</b>, compression level 3.</li>
-      <li><b>Mesh compression on</b> (Draco), with the model centered.</li>
-    </ul>
-    What changes for you: each web model grows from about 0.7 MB to about 1.4 MB, which is still a fast load. Links, embeds and renders stay the same.</div>
-  <div class="note"><b>Please note:</b> the other live models below still carry the earlier faceplate art and materials. They are updated once you approve this one. In your Products list you will also see two items marked as tests (a stainless test and a bronze separator test). They are ours and can be ignored for now.</div>
+  <h2><span class="n">&#10003;</span>Decisions we need from you</h2>
+  <p class="lead">Each card is one decision. It says who decides, when we need it, and what it unlocks. For each one the answer is <b>approve</b>, <b>approve with one change</b>, or <b>not yet</b> (and what is missing). Decisions made are recorded on the Status and log tab with the date.</p>
+  <div id="decisions"></div>
 </section>
+</div>
 
-<!-- 1 READY FOR REVIEW -->
+<!-- TAB 2: SEPARATORS -->
+<div class="tabpane" id="tab-separators" role="tabpanel" aria-labelledby="tabbtn-separators" hidden>
 <section>
-  <h2><span class="n">1</span>Ready for your review</h2>
-  <p class="lead">These products are built, on your platform, and can be rendered in Advanced Renders. Spin them below, or open them on the platform to leave notes (annotations, tag @Derek). Renders you make are saved in each product's Project.</p>
-  <div class="note" style="background:#f0f9f1;border:1px solid #bfe3c5"><b>First, is what you have working for you?</b> These have been on your platform for a while. Before we build more on top of them, we want to confirm they are doing the job:
-    <ul class="clean" style="margin-top:6px">
-      <li>Have you been able to put them into your pages and tools, and how are they performing?</li>
-      <li>Do the materials read right to your eye on screen?</li>
-      <li>Anything failing, slow, or looking off that we should fix first?</li>
-      <li>Where did your testing land, and is anything blocking sign-off on what is live today?</li>
-    </ul>
-  </div>
-  <div class="ready" id="ready"></div>
-  <div class="note" style="background:#f0f9f1;border:1px solid #bfe3c5"><b>New this week, faceplate e-series:</b> the new faceplate assets came in on Nov 6, built on the faceplate design you approved Oct 23. the full <b>0015e3</b> and <b>0018e</b> families (2F2, 2F4, SF4, SU each) are now on your platform and Live Public, marked <span class="pill2 p-new">NEW</span>. That brings this first set to <b>20 products live for review</b> (every one tagged <i>Live Render</i> on the platform). The <b>007e</b> family and both <b>VT2218</b> variants from last week are still live below.</div>
-  <div class="note"><b>Faceplates:</b> the e-series models (007e, 0015e3, 0018e) carry the <b>faceplate design you approved Oct 23</b>, not the earlier placeholder. The art files you sent on Nov 6 are applied first on the for-approval 0018e-2F4 at the top of this page. Once you approve it, the 3D Team applies them to the rest of the e-series next week. The side label uses your new label layout as a sticker.</div>
+  <h2><span class="n">&#9733;</span>Air separators: work in progress, for your review</h2>
+  <p class="lead">Nine of the twelve 4900 Series air separators are built: the five threaded and four sweat sizes. Each one is made from your own CAD file for that size, with the threads, the cage and pall rings inside, the green label for that model, and the new bronze. The three press models follow.</p>
+  <div class="note"><b>These are not final.</b> Two things on them are waiting for your decision on the <a href="#signoff">Sign off</a> tab: the bronze, and which logo goes on the label. They are in your <b>WIP</b> workspace on the platform, not yet in Products.</div>
+  <div class="sepgrid" id="seps"></div>
+  <p id="sepnote" style="font-size:13px;color:var(--muted);margin-top:10px"></p>
+  <div class="note" style="background:#f0f9f1;border:1px solid #bfe3c5"><b>Want to try a render?</b> One separator is in your <b>Products</b> list for that: <a href="https://platform.vntana.com/taco/products/products/details/53bf2694-9f66-494b-809c-80a659fe7790" target="_blank" rel="noopener">49-075T Air Separator (work in progress, for render testing)</a>. Pick it in <a href="https://cycles.vntana.com" target="_blank" rel="noopener">Advanced Renders</a>, the same way as a circulator. Its render file has the nine standard cameras. It is the same model as the 49-075T shown here, and it is not final.</div>
 
-  <h2 style="margin-top:26px"><span class="n">1b</span>Bronze material review</h2>
+  <h2 style="margin-top:30px"><span class="n">A</span>The bronze, against your physical sample</h2>
+  <p class="lead">We matched the bronze to the separator you sent us, photographed on white paper, at the same scale as the render. The top row is the rough cast skin. The bottom row is the bright machined metal on the port face and threads.</p>
+  <div class="card" style="padding:16px 18px">
+    <a href="../assets/taco/separators_wip/bronze-v4_real-part-vs-3d-model_v1.jpg" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff"><img src="../assets/taco/separators_wip/bronze-v4_real-part-vs-3d-model_v1.jpg" alt="Real separator sample next to the 3D model: cast skin and machined faces" style="display:block;width:100%" loading="lazy"></a>
+    <div class="note" style="margin-top:14px"><b>What to look at:</b>
+      <ul class="clean" style="margin-top:6px">
+        <li><b>Cast skin:</b> is the tan gold the right shade, and does the sandy grain read like the real casting?</li>
+        <li><b>Machined faces:</b> are the port face and threads the right color and brightness next to the cast skin?</li>
+      </ul>
+      <div style="margin-top:6px"><b>Please note:</b> the sample we matched is the 3/4 inch Magnetic Dirt Separator, which is the same casting family. The photos were taken in window light and the renders use your even studio lighting, so the real part shows stronger light and shadow. The outline of the model is as smooth as your CAD; a real casting is slightly uneven.</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px"><span class="n">B</span>The label: which logo?</h2>
+  <p class="lead">Every model carries its own label: the series name, its size and its model number (for example "4900 Series Air Separator 1", Model 49-100T-2, Max. 150 PSI, Max. 240 &deg;F). One thing is open.</p>
+  <div class="card" style="padding:16px 18px">
+    <a href="../assets/taco/separators_wip/label_logo-options_49-075T_v1.jpg" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff"><img src="../assets/taco/separators_wip/label_logo-options_49-075T_v1.jpg" alt="Two label options: logo with the Comfort Solutions tagline, and the plain logo" style="display:block;width:100%" loading="lazy"></a>
+    <div class="note" style="margin-top:14px"><b>The question:</b> the label on your physical sample has the logo with the "Comfort Solutions" tagline and a deeper green. Your label art file has the plain logo and a lighter green. The models carry option A today. <b>Which one is right for the product images?</b> If it is A, please send the art for that version, because the tagline on ours is redrawn from photos.</div>
+  </div>
+
+  <details class="old">
+    <summary>Earlier bronze options from the Nov 13 review (replaced by the bronze above)</summary>
+  <h3 style="margin-top:6px">Bronze material review, Nov 13 (section 1b)</h3>
   <p class="lead">New for the November 13 review: the bronze is now shown on a real separator (49-075C) instead of a swatch, next to your own photo, in the same studio lighting used for your renders. There are two options. They are identical except for how deep the cast texture is on the main body.</p>
   <div class="note" style="background:#fff3d6;border:1px solid #f0c04a"><b>&#9888; The one decision we need from you.</b> Look at your photo, then at A and B, and tell us: <b>is A accurate, is B accurate, or neither?</b> If neither, tell us what is off (color, shine, texture, or the smooth machined areas). Once you pick, that bronze is locked and applied to all <b>12 air &amp; dirt separators</b> (49-xxx), scheduled <b>Nov 17 &ndash; Dec 8</b>, which keeps all 32 products on track to finish before year-end.</div>
   <div class="card" style="padding:16px 18px">
@@ -183,6 +222,62 @@
     </div>
     <p class="lead" style="margin:10px 0 0">Reference: Taco 4900 Series Air Separator, 1" NPT, model 49-100T-2.</p>
   </div>
+
+  </details>
+</section>
+</div>
+
+<!-- TAB 3: CIRCULATORS -->
+<div class="tabpane" id="tab-circulators" role="tabpanel" aria-labelledby="tabbtn-circulators" hidden>
+<!-- 0 FOR APPROVAL TODAY -->
+<section>
+  <h2><span class="n">&#9733;</span>For approval today: 0018e-2F4 with everything applied</h2>
+  <p class="lead">This is one pump with everything on it, live in 3D: your Nov 6 faceplate art, the approved materials, and every change you asked for in the Nov 13 review. If this model is right, the same faceplate and materials are the standard for every circulator.</p>
+  <div class="note" style="background:#fff3d6;border:1px solid #f0c04a"><b>What we need from you.</b> Spin the model. <b>Approve it, or tell us the one thing that is not right.</b> You can leave a note on the platform, tell us in the meeting, or use the buttons on the Sign off tab.</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start">
+    <div class="rcard">
+      <div class="v3d"><button type="button" class="load3d" data-u="a94a6472-4cc0-4839-be82-e7f9dcbbdbae" data-ws="products" aria-label="Load the 3D model of the 0018e-2F4 for approval"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 41 14.5v19L24 43 7 33.5v-19z"/><path d="M7 14.5 24 24l17-9.5M24 24v19"/></svg><b>View the 0018e-2F4 in 3D</b><span>Click to load the model</span></button></div>
+      <div class="rh"><div><div class="sku">0018e-2F4 <span class="pill2 p-new">FOR APPROVAL</span></div><div class="meta">Cast iron, universal 2-way flange. Use the Explode slider to pull the parts apart.</div></div><div style="text-align:right;white-space:nowrap"><a href="https://platform.vntana.com/taco/products/products/details/a94a6472-4cc0-4839-be82-e7f9dcbbdbae" target="_blank" rel="noopener">Open on platform &#8599;</a><br><a href="https://embed.vntana.com/v2?productUuid=a94a6472-4cc0-4839-be82-e7f9dcbbdbae&clientSlug=products&organizationSlug=taco" target="_blank" rel="noopener" style="font-size:12.5px">3D viewer on its own &#8599;</a></div></div>
+    </div>
+    <div class="card" style="padding:16px 18px;margin:0">
+      <div style="font-weight:800;color:var(--brand2);margin-bottom:8px">What is on this model, from your Nov 13 review</div>
+      <ol style="margin:0;padding-left:20px;line-height:1.55">
+        <li><b>Casing-to-motor joint:</b> closed flush, no gasket modeled, as you decided.</li>
+        <li><b>Side rating sticker:</b> removed, as you decided.</li>
+        <li><b>Round cap on the side box:</b> stippled rubber, lighter than the box (section 1c).</li>
+        <li><b>Dial arrow on the faceplate:</b> Taco green instead of white.</li>
+        <li><b>Two-tone black:</b> the cast iron is a slightly grayer black than the plastic box, as in your reference image (section 1d).</li>
+        <li><b>Top flange face:</b> plain cast on cast iron. The bright machined face is for stainless bodies only (section 1e).</li>
+      </ol>
+      <div style="font-size:12.5px;color:var(--muted);padding-top:10px">Also on this model: your Nov 6 faceplate art, and the inside parts are kept, so the exploded view has no gaps.</div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px"><b>One optimization setting for all your web models, from now on.</b> We have saved a preset in your account called <b>Taco Default</b>, and Derek will reprocess every live model with it. What it does:
+    <ul class="clean" style="margin-top:6px">
+      <li><b>150,000 polygons</b> per model. In our tests on this pump the shape could not be told apart from the full-detail model.</li>
+      <li><b>Inside parts are kept.</b> Before, surfaces hidden behind other parts were removed to save space, which left gaps in the exploded view.</li>
+      <li><b>Textures up to 2048 pixels</b>, compression level 3.</li>
+      <li><b>Mesh compression on</b> (Draco), with the model centered.</li>
+    </ul>
+    What changes for you: each web model grows from about 0.7 MB to about 1.4 MB, which is still a fast load. Links, embeds and renders stay the same.</div>
+  <div class="note"><b>Please note:</b> in your Products list you will also see a few items whose names start with [VNTANA TEST]. They are ours, for render tests, and can be ignored.</div>
+</section>
+
+<!-- 1 READY FOR REVIEW -->
+<section>
+  <h2><span class="n">1</span>Ready for your review</h2>
+  <p class="lead">These products are built, on your platform, and can be rendered in Advanced Renders. Spin them below, or open them on the platform to leave notes (annotations, tag @Derek). Renders you make are saved in each product's Project.</p>
+  <div class="note" style="background:#f0f9f1;border:1px solid #bfe3c5"><b>First, is what you have working for you?</b> These have been on your platform for a while. Before we build more on top of them, we want to confirm they are doing the job:
+    <ul class="clean" style="margin-top:6px">
+      <li>Have you been able to put them into your pages and tools, and how are they performing?</li>
+      <li>Do the materials read right to your eye on screen?</li>
+      <li>Anything failing, slow, or looking off that we should fix first?</li>
+      <li>Where did your testing land, and is anything blocking sign-off on what is live today?</li>
+    </ul>
+  </div>
+  <div class="ready" id="ready"></div>
+  <div class="note" style="background:#f0f9f1;border:1px solid #bfe3c5"><b>New this week, faceplate e-series:</b> the new faceplate assets came in on Nov 6, built on the faceplate design you approved Oct 23. the full <b>0015e3</b> and <b>0018e</b> families (2F2, 2F4, SF4, SU each) are now on your platform and Live Public, marked <span class="pill2 p-new">NEW</span>. That brings this first set to <b>20 products live for review</b> (every one tagged <i>Live Render</i> on the platform). The <b>007e</b> family and both <b>VT2218</b> variants from last week are still live below.</div>
+  <div class="note"><b>Faceplates:</b> the art files you sent on Nov 6 are on the for-approval 0018e-2F4 at the top of this tab. Once you approve it, that faceplate art and those materials are the standard for the whole e-series (007e, 0015e3, 0018e).</div>
 
   <h2 style="margin-top:26px"><span class="n">1c</span>Black plastic and round cap</h2>
   <p class="lead">You pointed out that the black plastic box on the side and the round cap on top of it looked like the same material. They were: both parts shared one gray plastic. We have split them into two materials, matched to your existing 0015e3 image.</p>
@@ -284,6 +379,10 @@
   </div>
 </section>
 
+</div>
+
+<!-- TAB 4: STATUS AND LOG -->
+<div class="tabpane" id="tab-status" role="tabpanel" aria-labelledby="tabbtn-status" hidden>
 <!-- 2 STATUS -->
 <section>
   <h2><span class="n">2</span>Status of all 32 products</h2>
@@ -295,6 +394,7 @@
     <span class="pill2 p-ready">Ready for review</span> built and on platform &nbsp;
     <span class="pill2 p-next">Next up</span> in production now &nbsp;
     <span class="pill2 p-wait">After faceplate art</span> waiting on final faceplate design &nbsp;
+    <span class="pill2 p-next">Work in progress, in review</span> built, waiting on your sign-off &nbsp;
     <span class="pill2 p-wait">After bronze sign-off</span> waiting on material approval &nbsp;
     <span class="pill2 p-none">Not started</span>
   </p>
@@ -315,7 +415,7 @@
       <tr><td class="d">Oct 9</td><td>Parts photos (bronze, stainless, cast iron, composite casings)</td><td>Material reference; saved in your account with tags</td></tr>
       <tr><td class="d">Oct 9</td><td>Stainless sample photos (Ken)</td><td>Stainless material check</td></tr>
       <tr><td class="d">Oct 16</td><td>File naming proposal (Excel, Jess and Jai)</td><td>Render file names in Advanced Renders</td></tr>
-      <tr><td class="d">Oct 21</td><td>Separator reference photos (bronze, 5 angles, 49-100T-2)</td><td>Matching the bronze material (section 1b)</td></tr>
+      <tr><td class="d">Oct 21</td><td>Separator reference photos (bronze, 5 angles, 49-100T-2)</td><td>Matching the bronze material (Separators tab)</td></tr>
       <tr><td class="d">Oct 23</td><td>Faceplate design approved (internal)</td><td>Building the 007e / 0015e3 / 0018e faceplate assets</td></tr>
         <tr><td class="d">Nov 10</td><td>Existing product images of the 0015e3 (2F4 and SF4, two views each)</td><td>Target for cast iron, black plastic and the round cap (sections 1c and 1d)</td></tr>
         <tr><td class="d">Nov 10</td><td>Stainless flange photo (machined edge)</td><td>Machined flange face on stainless bodies (section 1e)</td></tr>
@@ -351,36 +451,38 @@
       <tr><td class="d">Oct 23</td><td><b>Digital readout</b> ("34" on the 0034e+, and the VT2218 screen): added by VNTANA. Pick a hero number/state with Nate. A true per-number chooser would need a configurator (later phase); separate on/off display variants are easy if wanted.</td></tr>
       <tr><td class="d">Oct 23</td><td><b>0026e-SF2 "Approved" was set by accident</b> on the platform, not a real sign-off. Badge cleared.</td></tr>
       <tr><td class="d">Oct 23</td><td><b>Timeline:</b> targeting late November / early December. Final production schedule once the bronze is moving.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Casing-to-motor joint:</b> close it flush. No gasket is modeled.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Side rating sticker on the circulators:</b> remove it.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Flange face:</b> plain cast on cast iron (not machined). The machined face is for stainless only, as its own material.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Round cap on the side box:</b> stippled rubber, not flat.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Dial arrow on the faceplate:</b> Taco green, not white.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Web models:</b> the Taco Default optimization setting and the exploded view were shown and accepted. Full internals (electronics) are a later phase.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Separators:</b> something must be visible inside (the pall rings). Threads are modeled.</td></tr>
+      <tr><td class="d">Nov 13</td><td><b>Render file naming:</b> accepted as it is. View names for Europe are still being considered.</td></tr>
     </tbody></table>
   </div>
 </section>
 
 <!-- 5 OPEN QUESTIONS -->
 <section>
-  <h2><span class="n">5</span>Open questions for the November 13 review</h2>
-  <p class="lead">We will go through these on Friday, November 13. Anything left open, please send by the following review on Friday, November 20. <b>Top priority: the material decisions</b> in sections 1b to 1e (bronze first, since it unblocks the separators and keeps the full set on track for year-end).</p>
+  <h2><span class="n">5</span>Open questions</h2>
+  <p class="lead">Carried over from earlier reviews. The decisions we need now are on the <a href="#signoff">Sign off</a> tab. Questions settled on Nov 13 (the casing joint, the side sticker) have moved to the decisions list above.</p>
   <div class="card">
     <ol class="q">
-      <li><b>Textures sign-off:</b> take a closer look at the materials on the ready products and send any feedback. Taco green had a good early read. Bronze, black plastic, cast iron and stainless each have a specific question in sections 1b to 1e above.<span class="who">Ken</span></li>
-      <li><b>Bronze sign-off: needed this week.</b> Pick option A or B in the Bronze material review above (or tell us what is off). Approving it unblocks all 12 separators (49-xxx, scheduled Nov 17&ndash;Dec 8) and keeps the full 32 on track to finish before year-end.<span class="who">Ken</span></li>
-      <li><b>Black plastic and round cap:</b> confirm the two new materials in section 1c above (deep black side box, matte rubber cap), or tell us what is off.<span class="who">Ken</span></li>
-      <li><b>Stainless steel:</b> confirm the silver of the cast body and the machined flange face (section 1e above).<span class="who">Ken</span></li>
+      <li><b>Textures sign-off:</b> take a closer look at the materials on the ready products and send any feedback. Taco green had a good early read. Black plastic, cast iron and stainless each have a specific question on the Circulators tab (sections 1c to 1e).<span class="who">Ken</span></li>
+      <li><b>Black plastic and round cap:</b> confirm the two new materials in section 1c (Circulators tab) (deep black side box, matte rubber cap), or tell us what is off.<span class="who">Ken</span></li>
+      <li><b>Stainless steel:</b> confirm the silver of the cast body and the machined flange face (section 1e, Circulators tab).<span class="who">Ken</span></li>
       <li><b>Geometry check:</b> Derek to book a ~1-hour visual review with Nate on the 3 unique geometries (0026e, 0034e, 0034e+). Trusting the geometry in the meantime.<span class="who">Derek, Nate</span></li>
       <li><b>Separator labels:</b> send the updated hi-res label art (Illustrator or PNG) to the 3D Toolkit, and confirm a consistent start/end placement around the band.<span class="who">Liz</span></li>
       <li><b>Digital readout:</b> pick the hero number/state for the "34" readout (and the VT2218 screen) with Nate; decide whether you also want a display-off variant.<span class="who">Nate, Ken</span></li>
-      <li><b>Side label content (circulators):</b> the current 0034e/0026e side label was built for another circulator, and the e-series label reads "MODEL: 007e-2F2" on every model, with an empty box where the certification marks go. Correct label per model, one generic placeholder, or none? If per model, please send the label text or art for each one.<span class="who">Liz, sales</span></li>
       <li><b>File naming:</b> Taco's simplified naming from the Oct 16 sheet. VNTANA is checking with the dev team how to build it from the product name.<span class="who">Jess, Jai, VNTANA</span></li>
       <li><b>Composite union:</b> the part number for the black composite union casing.<span class="who">Liz</span></li>
       <li><b>007e cover:</b> smooth cover (007e-2F2) or the cover with the raised knob (other 007e variants)?<span class="who">Ken</span></li>
       <li><b>Separators:</b> are 49-150 Press and 49-200 Sweat/Press missing from the list, or not made?<span class="who">Liz</span></li>
       <li><b>Render outputs:</b> what "EPS vector" means, the file prefix for commercial products, and the list of optional shots.<span class="who">Jess, Jai</span></li>
       <li>
-        <img src="2_gasket_decision_for_taco.png?v=1" alt="Casing-to-motor joint, CAD gap vs added gasket" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 10px">
-        <b>Casing-to-motor joint: keep as the CAD, or add the gasket?</b> Our models match your CAD exactly. Your CAD leaves 0.6 mm of space where the gasket sits and does not include the gasket, so the joint shows as a thin groove, with light coming through at the top and bottom. On the real pump the joint is closed. We can leave it as the CAD, or add a thin black gasket so it matches the real product. The same joint is on every circulator, so one answer covers all of them.<span class="who">Ken, Nate</span>
-      </li>
-      <li>
         <img src="5_cast_iron_question_for_taco.png?v=1" alt="Cast iron, existing product image vs Advanced Renders output" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 10px">
-        <b>Cast iron: match your existing images, or keep the approved look?</b> The cast iron Ken approved in October renders with the same tone and matte finish as your existing product images. The difference is the grain: your images show a coarser, lumpier casting, and ours is finer and more even. Which should we treat as the target? If you want the coarser grain, we update the cast iron once in the material library and it applies to every cast-iron pump. <b>Section 1d above shows the coarser grain already applied</b>, with a small black level adjustment next to the plastic box, so you can judge it directly.<span class="who">Ken</span>
+        <b>Cast iron: match your existing images, or keep the approved look?</b> The cast iron Ken approved in October renders with the same tone and matte finish as your existing product images. The difference is the grain: your images show a coarser, lumpier casting, and ours is finer and more even. Which should we treat as the target? If you want the coarser grain, we update the cast iron once in the material library and it applies to every cast-iron pump. <b>Section 1d on the Circulators tab shows the coarser grain already applied</b>, with a small black level adjustment next to the plastic box, so you can judge it directly.<span class="who">Ken</span>
       </li>
     </ol>
   </div>
@@ -391,19 +493,16 @@
   <h2><span class="n">6</span>Next steps</h2>
   <div class="card">
     <ul class="clean">
-      <li><b>VNTANA:</b> 20 products in this first set are now Live Public (0026e, 0034e, 0034e+, 007e, VT2218, 0015e3, 0018e). The remaining 12 SKUs are the <b>49-xxx separators</b>, scheduled Nov 17&ndash;Dec 8 (these follow bronze sign-off).</li>
-      <li><b>VNTANA:</b> the updated bronze is ready as two options (section 1b). The separators follow as soon as Ken picks one.</li>
-      <li><b>VNTANA:</b> proposed material updates are ready for your review: black plastic and round cap (1c), cast iron (1d), stainless machined flange (1e). Each is applied to every affected product once you confirm it.</li>
-      <li><b>VNTANA:</b> the 0018e-2F4 at the top of this page carries all of these changes for approval. Once approved, the 3D Team applies the Nov 6 faceplate art and the approved materials to every circulator.</li>
-      <li><b>VNTANA:</b> Derek reprocesses all live web models with the new Taco Default optimization setting (150,000 polygons, inside parts kept).</li>
-      <li><b>VNTANA:</b> faceplate assets complete and live: the full 007e, 0015e3, and 0018e families are on your platform and Live Public.</li>
-      <li><b>Derek:</b> book a ~1-hour visual geometry review with Nate (0026e, 0034e, 0034e+).</li>
-      <li><b>Taco:</b> Ken to decide the materials in sections 1b to 1e and the casing-to-motor joint question; send updated hi-res label art to the 3D Toolkit; remove the accidental "Approved" status on 0026e-SF2.</li>
+      <li><b>Taco:</b> the decisions on the <a href="#signoff">Sign off</a> tab. Each one names who decides and what it unlocks.</li>
+      <li><b>VNTANA:</b> 20 circulators are Live Public. Once the 0018e-2F4 is approved, its faceplate art and materials are the standard for all of them.</li>
+      <li><b>VNTANA:</b> 9 of the 12 air separators are built and shown on the <a href="#separators">Separators</a> tab as work in progress. The 3 press models follow.</li>
+      <li><b>VNTANA:</b> once the separator bronze and the label are approved, they are applied to all 12 separators and the models move to your Products list for rendering.</li>
       <li><b>Links:</b> use this page and cycles.vntana.com only. Old links with "railway" in the address are an old demo; please delete those bookmarks.</li>
-      <li><b>Timeline:</b> targeting late November / early December; final production schedule once the bronze is moving.</li>
     </ul>
   </div>
 </section>
+
+</div>
 
 <footer>Taco, LLC &times; VNTANA &middot; Weekly review</footer>
 </div>
@@ -446,13 +545,39 @@ var BUILT = {
 };
 // SKUs to flag with a NEW badge (just published to Live Public this week)
 var NEWSET = {"0015e3-2F2":1,"0015e3-2F4":1,"0015e3-SF4":1,"0015e3-SU":1,"0018e-2F2":1,"0018e-2F4":1,"0018e-SF4":1,"0018e-SU":1};
-// Per-SKU delivery ETA for products still in production (3D Team schedule, Taco ETA sheet)
-var ETA = {
-  "49-075C":"Nov 17","49-075P":"Nov 19","49-075T":"Nov 19",
-  "49-100C":"Nov 23","49-100P":"Nov 25","49-100T":"Nov 25",
-  "49-125C":"Nov 27","49-125P":"Dec 2","49-125T":"Dec 2",
-  "49-150C":"Dec 4","49-150T":"Dec 8","49-200T":"Dec 8"
+// Per-SKU delivery ETA for products still in production. Empty since Dec 3: the old separator dates (Nov 17 to Dec 8) have passed.
+var ETA = {};
+// Air separators built by VNTANA from Taco CAD, work in progress: SKU -> asset uuid in the WIP workspace, and the picture shown on the card
+var SEPS = {
+  "49-075T":{u:"5cf29997-0989-4bef-87b1-2da3c670e139",img:"49-075T_bronze-v4_hero_v7.jpg"},
+  "49-100T":{u:"762b6fbf-046e-4159-b6d5-ff12ef501e3d",img:"49-100T_bronze-v4_hero_v2.jpg"},
+  "49-125T":{u:"d6601bad-80c2-45a3-91e5-94435e77044e",img:"49-125T_bronze-v4_hero_v2.jpg"},
+  "49-150T":{u:"4e6f6f72-c8b9-4fc7-8a4a-40b7a27ef5a9",img:"49-150T_bronze-v4_hero_v2.jpg"},
+  "49-200T":{u:"0fe18542-b682-4a89-9b33-1e6ee633d715",img:"49-200T_bronze-v4_hero_v3.jpg"},
+  "49-075C":{u:"c22aecaa-25e3-4892-b2cd-ed9e2aedf9a0",img:"49-075C_bronze-v4_hero_v2.jpg"},
+  "49-100C":{u:"6ef1be7a-d48d-42d8-97aa-73afa7b7da97",img:"49-100C_bronze-v4_hero_v2.jpg"},
+  "49-125C":{u:"05187665-738b-4eb2-834e-4ff9a0fb5cb4",img:"49-125C_bronze-v4_hero_v2.jpg"},
+  "49-150C":{u:"ad7115d8-e786-4376-a847-90f4000e7018",img:"49-150C_bronze-v4_hero_v2.jpg"}
 };
+// Draft models cannot be embedded. All nine WIP models were set to Live Public on Dec 3 2026, so each card has a "View in 3D" button over its render. Set to false to show renders only.
+var SEPS_LIVE = true;
+// Products Taco has signed off (SKU -> date). Drives the "signed off" count at the top.
+var SIGNED = {};
+// The decisions on the Sign off tab. since / needBy are dates (YYYY-MM-DD). When one is decided, set done to the date and outcome to what was decided, and add it to the decisions table.
+var DECISIONS = [
+  {id:"0018e", title:"0018e-2F4 circulator, with every change from your Nov 13 review",
+   q:"Is this pump right? If yes, its faceplate art and materials become the standard for every circulator.",
+   unlocks:"The final look of all 20 circulators.", who:"Ken (materials), Liz", since:"2026-11-13", needBy:"2026-12-04",
+   model:{u:"a94a6472-4cc0-4839-be82-e7f9dcbbdbae",ws:"products",name:"0018e-2F4"}, more:["circulators","See what is on this model"], done:"", outcome:""},
+  {id:"bronze", title:"Air separator bronze, matched to your physical sample",
+   q:"Is this bronze right: the tan gold cast skin, its sandy grain, and the bright machined faces?",
+   unlocks:"All 12 air separators. Nine are built and waiting on this; the three press models follow.", who:"Ken", since:"2026-12-03", needBy:"2026-12-04",
+   img:"bronze-v4_real-part-vs-3d-model_v1.jpg", alt:"Real separator sample next to the 3D model", more:["separators","See all nine separators"], done:"", outcome:""},
+  {id:"label", title:"Air separator label: which logo?",
+   q:"Option A, the logo with the \"Comfort Solutions\" tagline as on your physical sample, or option B, the plain logo as in your label art file?",
+   unlocks:"The final label on all 12 air separators.", who:"Liz", since:"2026-12-03", needBy:"2026-12-04",
+   img:"label_logo-options_49-075T_v1.jpg", alt:"The two label logo options", more:["separators","See the label on the models"], done:"", outcome:""}
+];
 // SKUs provisionally approved (Approved? badge). 0026e-SF2's approval Oct 23 was accidental -> cleared.
 var APPROVEDQ = {};
 // Family status for products not yet built: next | wait | none
@@ -460,39 +585,97 @@ var FAMSTATUS = {"49-075":"mat","49-100":"mat","49-125":"mat","49-150":"mat","49
 /* ============================ */
 
 var CUBE='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 41 14.5v19L24 43 7 33.5v-19z"/><path d="M7 14.5 24 24l17-9.5M24 24v19"/></svg>';
-var EMBED=function(u){return "https://embed.vntana.com/v2?productUuid="+u+"&clientSlug=products&organizationSlug=taco";};
-var PLAT=function(u){return "https://platform.vntana.com/taco/products/products/details/"+u;};
-var LBL={approved:["p-approved","Approved"],ready:["p-ready","Ready for review"],next:["p-next","Next up"],wait:["p-wait","After faceplate art"],mat:["p-wait","After bronze sign-off"],none:["p-none","Not started"]};
+var EMBED=function(u,ws){return "https://embed.vntana.com/v2?productUuid="+u+"&clientSlug="+(ws||"products")+"&organizationSlug=taco";};
+var PLAT=function(u,ws){return "https://platform.vntana.com/taco/"+(ws||"products")+"/products/details/"+u;};
+var SEPIMG="../assets/taco/separators_wip/";
+var LBL={approved:["p-approved","Signed off"],ready:["p-ready","Ready for review"],next:["p-next","Next up"],wait:["p-wait","After faceplate art"],mat:["p-wait","After bronze sign-off"],wip:["p-next","Work in progress, in review"],none:["p-none","Not started"]};
+function load3dBtn(u,ws,name){return '<button type="button" class="load3d" data-u="'+u+'" data-ws="'+(ws||"products")+'" aria-label="Load the 3D model of '+esc(name)+'">'+CUBE+'<b>View '+esc(name)+' in 3D</b><span>Click to load the model</span></button>';}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
-var total=0,built=0,approvedq=0,next=0,wait=0,mat=0,rows="",cards="";
+var total=0,built=0,approvedq=0,next=0,wait=0,mat=0,wip=0,signed=0,rows="",cards="",seps="";
 FAMILIES.forEach(function(f){
   rows+='<tr class="famrow"><td colspan="5">'+esc(f.id)+'</td></tr>';
   f.variants.forEach(function(v){
-    total++; var u=BUILT[v.sku]; var st=u?"ready":(FAMSTATUS[f.id]||"none");
-    if(st==="ready")built++; else if(st==="next")next++; else if(st==="wait")wait++; else if(st==="mat")mat++;
+    total++; var u=BUILT[v.sku]; var sp=SEPS[v.sku]; var st=SIGNED[v.sku]?"approved":u?"ready":sp?"wip":(FAMSTATUS[f.id]||"none");
+    if(SIGNED[v.sku])signed++;
+    if(u)built++; if(st==="next")next++; else if(st==="wait")wait++; else if(st==="mat")mat++; else if(st==="wip")wip++;
     if(APPROVEDQ[v.sku])approvedq++;
     var l=LBL[st];
     var newb=NEWSET[v.sku]?' <span class="pill2 p-new">NEW</span>':'';
     var aq=APPROVEDQ[v.sku]?' <span class="pill2 p-approvedq">Approved?</span>':'';
     var eta=ETA[v.sku]?' <span style="font-size:12px;color:var(--muted)">ETA '+esc(ETA[v.sku])+'</span>':'';
-    rows+='<tr><td><b>'+esc(v.sku)+'</b>'+newb+aq+'</td><td>'+esc(v.body)+'</td><td>'+esc(v.conn)+'</td><td><span class="pill2 '+l[0]+'">'+l[1]+'</span>'+eta+'</td><td>'+(u?'<a href="'+PLAT(u)+'" target="_blank" rel="noopener">Open &#8599;</a>':'')+'</td></tr>';
-    if(u) cards+='<div class="rcard"><div class="v3d"><button type="button" class="load3d" data-u="'+u+'" aria-label="Load the 3D model of '+esc(v.sku)+'">'+CUBE+'<b>View '+esc(v.sku)+' in 3D</b><span>Click to load the model</span></button></div><div class="rh"><div><div class="sku">'+esc(v.sku)+newb+aq+'</div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(u)+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
+    rows+='<tr><td><b>'+esc(v.sku)+'</b>'+newb+aq+'</td><td>'+esc(v.body)+'</td><td>'+esc(v.conn)+'</td><td><span class="pill2 '+l[0]+'">'+l[1]+'</span>'+eta+'</td><td>'+(u?'<a href="'+PLAT(u)+'" target="_blank" rel="noopener">Open &#8599;</a>':sp?'<a href="'+PLAT(sp.u,"wip")+'" target="_blank" rel="noopener">Open (WIP) &#8599;</a>':'')+'</td></tr>';
+    if(sp) seps+='<div class="rcard">'+(SEPS_LIVE?'<div class="v3d"><img src="'+SEPIMG+sp.img+'" alt="'+esc(v.sku)+' air separator, render" loading="lazy"><button type="button" class="load3d mini" data-u="'+sp.u+'" data-ws="wip" aria-label="Load the 3D model of '+esc(v.sku)+'">'+CUBE+'<b>View in 3D</b></button></div>':'<a href="'+SEPIMG+sp.img+'" target="_blank" rel="noopener"><img src="'+SEPIMG+sp.img+'" alt="'+esc(v.sku)+' air separator, render" loading="lazy"></a>')+'<div class="rh"><div><div class="sku">'+esc(v.sku)+' <span class="wip">WORK IN PROGRESS</span></div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(sp.u,"wip")+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
+    if(u) cards+='<div class="rcard"><div class="v3d">'+load3dBtn(u,"products",v.sku)+'</div><div class="rh"><div><div class="sku">'+esc(v.sku)+newb+aq+'</div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(u)+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
   });
 });
 document.getElementById("status").innerHTML=rows;
 document.getElementById("ready").innerHTML=cards;
-// 3D loads only when asked for: twenty live viewers at once overloaded the page
-document.getElementById("ready").addEventListener("click",function(e){
-  var b=e.target.closest(".load3d"); if(!b) return;
-  var f=document.createElement("iframe"); f.setAttribute("allow","xr-spatial-tracking; fullscreen"); f.src=EMBED(b.getAttribute("data-u"));
-  b.parentNode.replaceChild(f,b);
+document.getElementById("seps").innerHTML=seps;
+document.getElementById("sepnote").innerHTML=SEPS_LIVE?"Each card shows a render from the model's own render file. Click View in 3D to spin the model, or open it on the platform to leave a note (your WIP workspace). The render is the better guide to the bronze: the 3D viewer shows it a little darker. Not built yet: 49-075P, 49-100P and 49-125P.":"These are renders from each model's own render file. Open a model on the platform to spin it in 3D and leave a note (your WIP workspace). Not built yet: 49-075P, 49-100P and 49-125P.";
+
+// ---- Sign off tab: one card per decision, with how long it has been waiting
+function day(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmt(s){return day(s).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+var TODAY=new Date(); TODAY.setHours(0,0,0,0);
+function mail(subject,body){return "mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+var open_=0,oldest=0,dhtml="";
+DECISIONS.forEach(function(d,i){
+  var waited=Math.max(0,Math.round((TODAY-day(d.since))/864e5)), left=Math.round((day(d.needBy)-TODAY)/864e5);
+  if(!d.done){open_++; if(waited>oldest)oldest=waited;}
+  var media=d.model?'<div class="rcard"><div class="v3d">'+load3dBtn(d.model.u,d.model.ws,d.model.name)+'</div></div>'
+                   :'<a href="'+SEPIMG+d.img+'" target="_blank" rel="noopener"><img src="'+SEPIMG+d.img+'" alt="'+esc(d.alt)+'" loading="lazy"></a>';
+  var w=d.done?'<span class="wait" style="color:#1f8a4c">Decided '+fmt(d.done)+'</span>'
+       :waited===0?'<span class="wait new">New today</span>'
+       :'<span class="wait'+(waited>=14?' late':'')+'">Waiting '+waited+' day'+(waited===1?'':'s')+'</span> (since '+fmt(d.since)+')';
+  var need=d.done?esc(d.outcome):fmt(d.needBy)+(left<0?' <b style="color:var(--brand)">(overdue)</b>':left===0?' (today)':left===1?' (tomorrow)':'');
+  var subj="Taco sign-off: "+d.title;
+  dhtml+='<div class="dcard'+(d.done?' done':'')+'" id="d-'+d.id+'"><div class="dh"><span class="dn">Decision '+(i+1)+'</span><h3>'+esc(d.title)+'</h3></div><div class="db"><div class="dm">'+media+'</div><div>'+
+    '<p class="q">'+esc(d.q)+'</p><dl>'+
+    '<dt>Unlocks</dt><dd>'+esc(d.unlocks)+'</dd>'+
+    '<dt>Who decides</dt><dd>'+esc(d.who)+'</dd>'+
+    '<dt>'+(d.done?'Outcome':'Needed by')+'</dt><dd>'+need+'</dd>'+
+    '<dt>Status</dt><dd>'+w+'</dd></dl>'+
+    (d.done?'':'<div class="acts"><a class="btn ok" href="'+mail(subj+" (APPROVED)","We approve: "+d.title+".\n\nName:\nDate:\nNotes (optional):\n")+'">Approve by email</a>'+
+      '<a class="btn ghost" href="'+mail(subj+" (CHANGE NEEDED)","Not approved yet: "+d.title+".\n\nThe one thing to change:\n\nName:\nDate:\n")+'">Ask for a change by email</a>'+
+      '<a href="#'+d.more[0]+'">'+esc(d.more[1])+' &rarr;</a></div>'+
+      '<div class="how">The email buttons open a message in your own mail program, addressed by you to Derek at VNTANA, so the decision is on record. You can also decide in the weekly review.</div>')+
+    '</div></div></div>';
 });
+document.getElementById("decisions").innerHTML=dhtml;
+document.getElementById("cnt-signoff").textContent=open_||"";
+document.getElementById("signbar").innerHTML='<span class="big">Sign-off</span>'+
+  '<span class="it"><b>'+signed+' of '+total+'</b>products signed off</span>'+
+  '<span class="it"><b>'+open_+'</b>decision'+(open_===1?'':'s')+' waiting on Taco</span>'+
+  (open_?'<span class="it"><b>'+oldest+' day'+(oldest===1?'':'s')+'</b>the oldest has waited</span>':'');
+
+// ---- 3D loads only when asked for: twenty live viewers at once overloaded the page
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".load3d"); if(!b) return;
+  var f=document.createElement("iframe"); f.setAttribute("allow","xr-spatial-tracking; fullscreen"); f.src=EMBED(b.getAttribute("data-u"),b.getAttribute("data-ws"));
+  var box=b.closest(".v3d"); box.innerHTML=""; box.appendChild(f);
+});
+
+// ---- tabs: one pane at a time; the address (#signoff, #separators, #circulators, #status) remembers which
+var TABS=["signoff","separators","circulators","status"];
+function showTab(t,push){
+  if(TABS.indexOf(t)<0)t="signoff";
+  TABS.forEach(function(k){var on=k===t; document.getElementById("tab-"+k).hidden=!on; var b=document.getElementById("tabbtn-"+k); b.setAttribute("aria-selected",on?"true":"false"); b.tabIndex=on?0:-1;});
+  if(push){try{history.replaceState(null,"","#"+t);}catch(e){location.hash=t;}}
+}
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]"); if(b){showTab(b.getAttribute("data-tab"),true);}});
+document.querySelector(".tabs").addEventListener("keydown",function(e){
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return; var cur=TABS.indexOf((document.querySelector('.tabs button[aria-selected="true"]')||{}).getAttribute("data-tab"));
+  var nx=TABS[(cur+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length]; showTab(nx,true); document.getElementById("tabbtn-"+nx).focus();
+});
+window.addEventListener("hashchange",function(){showTab(location.hash.slice(1),false); window.scrollTo(0,document.querySelector(".tabs").offsetTop-10);});
+showTab(location.hash.slice(1),false);
 document.getElementById("stats").innerHTML=
   '<div class="stat"><div class="k">Products in this set</div><div class="v">'+total+'</div><div class="s">12 families</div></div>'+
   '<div class="stat"><div class="k">Ready for review</div><div class="v">'+built+'</div><div class="s">on platform, renderable</div></div>'+
   (approvedq?'<div class="stat"><div class="k">Approved?</div><div class="v">'+approvedq+'</div><div class="s">to confirm in review</div></div>':'')+
   (next?'<div class="stat"><div class="k">Next up</div><div class="v">'+next+'</div><div class="s">in production</div></div>':'')+
-  '<div class="stat"><div class="k">After bronze sign-off</div><div class="v">'+mat+'</div><div class="s">air &amp; dirt separators</div></div>'+
+  (wip?'<div class="stat"><div class="k">Work in progress</div><div class="v">'+wip+'</div><div class="s">air separators, in review</div></div>':'')+
+  (mat?'<div class="stat"><div class="k">After bronze sign-off</div><div class="v">'+mat+'</div><div class="s">press separators</div></div>':'')+
   (wait?'<div class="stat"><div class="k">After faceplate art</div><div class="v">'+wait+'</div><div class="s">e-series faceplates</div></div>':'');
 </script>
 </body>
