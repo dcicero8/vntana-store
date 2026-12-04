@@ -64,8 +64,9 @@ header .vn{font-size:.62rem;color:#7d93a3;letter-spacing:.08em;text-transform:up
 .ctx .f b{font-size:.84rem;}
 .ctx .f b.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em;}
 .ctx .spacer{flex:1;}
-.ctx .newbtn{background:none;border:1px solid var(--line);border-radius:7px;padding:.4rem .75rem;font-size:.74rem;cursor:pointer;color:var(--steel);}
-.ctx .newbtn:hover{border-color:var(--steel);}
+.ctx .newbtn{background:var(--orange);border:none;border-radius:10px;padding:.7rem 1.2rem;font-size:.9rem;font-weight:700;cursor:pointer;color:#fff;box-shadow:0 2px 10px rgba(232,98,29,.25);white-space:nowrap;}
+.ctx .newbtn:hover{background:#c9500f;}
+.ctx .newbtn:focus-visible{outline:3px solid rgba(232,98,29,.35);outline-offset:2px;}
 .grid{display:grid;grid-template-columns:1fr 470px;height:calc(100vh - var(--header-h) - var(--ctx-h));}
 .viewer-col{position:relative;background:linear-gradient(180deg,#dfe6eb,#cdd7de);}
 vntana-viewer{display:block;width:100%;height:100%;--vntana-viewer-background-color:transparent;}
@@ -414,7 +415,7 @@ function openVin(v){
   setCustomer(v.customer);
   const b=D.boms[v.bom]; ROWS=b.lines; byLine={}; ROWS.forEach(r=>byLine[r.line]=r);
   $("ctx").innerHTML=ctxField("VIN",v.vin,true)+ctxField("Top-level part",b.top.pn,true)+ctxField("BOM",v.bom+" rev "+b.top.rev,true)
-    +ctxField("Trailer type",TYPE.name)+ctxField("Customer",CUST.name,false,"ctx-cust")+`<div class="spacer"></div><button class="newbtn" id="newlook">New lookup</button>`;
+    +ctxField("Trailer type",TYPE.name)+ctxField("Customer",CUST.name,false,"ctx-cust")+`<div class="spacer"></div><button class="newbtn" id="newlook">&lsaquo; New lookup</button>`;
   $("bc-kick").textContent="Bill of materials for this VIN";
   $("bc-title").textContent=b.top.desc.replace(/Assembl$/,"Assembly");
   $("bc-desc").textContent=v.build;
@@ -437,7 +438,7 @@ function openType(tid){
   ROWS=spares.map(s=>{ const r=b.lines.find(x=>x.line===s.line); return {...r, parent:null, lvl:1}; });
   byLine={}; ROWS.forEach(r=>byLine[r.line]=r);
   $("ctx").innerHTML=ctxField("Browsing by","Trailer type")+ctxField("Trailer type",TYPE.name)+ctxField("Customer",CUST.name,false,"ctx-cust")
-    +`<div class="spacer"></div><button class="newbtn" id="newlook">New lookup</button>`;
+    +`<div class="spacer"></div><button class="newbtn" id="newlook">&lsaquo; New lookup</button>`;
   $("bc-kick").textContent="Common spares, no VIN needed";
   $("bc-title").textContent=TYPE.name;
   $("bc-desc").textContent="Parts that are the same across builds of this trailer type. Enter a VIN for the full, build-specific BOM.";
