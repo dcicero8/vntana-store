@@ -169,9 +169,14 @@
       <tr><td><b>Label logo</b></td><td>With the "Comfort Solutions" tagline, as on your physical sample</td><td>Plain logo, as in your 2 inch label art file</td></tr>
       <tr><td><b>Label green</b></td><td>Deeper green, matched to the physical sample</td><td>Lighter green, as in the art file</td></tr>
       <tr><td><b>Machined faces</b> (port faces, threads, vent cap)</td><td>Fine turning lines</td><td>Smooth</td></tr>
+      <tr><td><b>Cage inside</b> (seen through the ports)</td><td>Fine lattice of thin strips, about 79 mm across and 87 mm tall, fills the chamber</td><td>Wide flat strips with flat end plates and mounting tabs, about 62 mm across and 57 mm tall</td></tr>
     </tbody></table>
   </div>
-  <div class="note"><b>The same in both:</b> the shape, the size and the bronze. The label is decision 3 on the <a href="#signoff">Sign off</a> tab. For the machined faces, tell us which one looks right to you.</div>
+  <div class="card" style="padding:10px">
+    <a href="../assets/taco/separators_wip/49-200T_cage_build-1-vs-build-2_v1.jpg" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff"><img src="../assets/taco/separators_wip/49-200T_cage_build-1-vs-build-2_v1.jpg" alt="The cage from build 1 and from build 2, shown on its own in plain grey" style="display:block;width:100%" loading="lazy"></a>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:7px">The two cages on their own, in plain grey so the shape is easy to compare. Click to enlarge.</div>
+  </div>
+  <div class="note"><b>The same in both:</b> the shape, the size and the bronze. The label is decision 3 on the <a href="#signoff">Sign off</a> tab. For the machined faces and the cage, tell us which one looks right to you. We have no drawing of the cage, so both are built from pictures.</div>
 
   <h2 style="margin-top:30px"><span class="n">A</span>The bronze, against your physical sample</h2>
   <p class="lead">We matched the bronze to the separator you sent us, photographed on white paper. First, four sides of the real part next to the same sides of the model, rendered in your own Advanced Renders. Then a close-up of the cast skin and the machined metal.</p>
@@ -672,8 +677,7 @@ document.getElementById("decisions").innerHTML=dhtml;
 document.getElementById("cnt-signoff").textContent=open_||"";
 document.getElementById("signbar").innerHTML='<span class="big">Sign-off</span>'+
   '<span class="it"><b>'+signed+' of '+total+'</b>products signed off</span>'+
-  '<span class="it"><b>'+open_+'</b>decision'+(open_===1?'':'s')+' waiting on Taco</span>'+
-  (open_?'<span class="it"><b>'+oldest+' day'+(oldest===1?'':'s')+'</b>the oldest has waited</span>':'');
+  '<span class="it"><b>'+open_+'</b>decision'+(open_===1?'':'s')+' waiting on Taco</span>';
 
 // ---- 3D loads only when asked for: twenty live viewers at once overloaded the page
 document.addEventListener("click",function(e){
