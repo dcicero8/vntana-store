@@ -120,7 +120,7 @@
 <div class="head"><div class="wrap">
   <div class="crumbs">3D assets and Advanced Renders</div>
   <h1>Where we are</h1>
-  <p><b>The modeling is nearly done:</b> 29 of the 32 products are built, and the last 3 are in production. What we need now is your sign-off on the materials and the label. Those decisions are on the <b>Sign off</b> tab.</p>
+  <p><b>All 32 products are modeled.</b> What we need now is your sign-off on the materials and the label. Those decisions are on the <b>Sign off</b> tab.</p>
   <div class="stats" id="stats"></div>
   <div class="links">
     <a class="btn" href="https://platform.vntana.com/taco/products/products" target="_blank" rel="noopener">Your assets on VNTANA &#8599;</a>
@@ -152,7 +152,7 @@
 <div class="tabpane" id="tab-separators" role="tabpanel" aria-labelledby="tabbtn-separators" hidden>
 <section>
   <h2><span class="n">&#9733;</span>Air separators: work in progress, for your review</h2>
-  <p class="lead">Nine of the twelve 4900 Series air separators are built: the five threaded and four sweat sizes. Each one is made from your own CAD file for that size, with the threads, the cage and pall rings inside, the green label for that model, and the new bronze. The three press models follow.</p>
+  <p class="lead">All twelve 4900 Series air separators are built: five threaded, four sweat and three press. Each one is made from your own CAD file for that size, with the threads, the cage and pall rings inside, the green label for that model, and the new bronze. The press models are the threaded body with your two press fittings in place.</p>
   <div class="note"><b>These are not final.</b> Two things on them are waiting for your decision on the <a href="#signoff">Sign off</a> tab: the bronze, and which logo goes on the label. They are in your <b>WIP</b> workspace on the platform, not yet in Products.</div>
   <div class="sepgrid" id="seps"></div>
   <p id="sepnote" style="font-size:13px;color:var(--muted);margin-top:10px"></p>
@@ -504,7 +504,7 @@
     <ul class="clean">
       <li><b>Taco:</b> the decisions on the <a href="#signoff">Sign off</a> tab. Each one names who decides and what it unlocks.</li>
       <li><b>VNTANA:</b> 20 circulators are Live Public. Once the 0018e-2F4 is approved, its faceplate art and materials are the standard for all of them.</li>
-      <li><b>VNTANA:</b> 9 of the 12 air separators are built and shown on the <a href="#separators">Separators</a> tab as work in progress. The 3 press models follow.</li>
+      <li><b>VNTANA:</b> all 12 air separators are built and shown on the <a href="#separators">Separators</a> tab as work in progress.</li>
       <li><b>VNTANA:</b> once the separator bronze and the label are approved, they are applied to all 12 separators and the models move to your Products list for rendering.</li>
       <li><b>Links:</b> use this page and cycles.vntana.com only. Old links with "railway" in the address are an old demo; please delete those bookmarks.</li>
     </ul>
@@ -566,9 +566,12 @@ var SEPS = {
   "49-075C":{u:"c22aecaa-25e3-4892-b2cd-ed9e2aedf9a0",img:"49-075C_bronze-v4_hero_v2.jpg"},
   "49-100C":{u:"6ef1be7a-d48d-42d8-97aa-73afa7b7da97",img:"49-100C_bronze-v4_hero_v2.jpg"},
   "49-125C":{u:"05187665-738b-4eb2-834e-4ff9a0fb5cb4",img:"49-125C_bronze-v4_hero_v2.jpg"},
-  "49-150C":{u:"ad7115d8-e786-4376-a847-90f4000e7018",img:"49-150C_bronze-v4_hero_v2.jpg"}
+  "49-150C":{u:"ad7115d8-e786-4376-a847-90f4000e7018",img:"49-150C_bronze-v4_hero_v2.jpg"},
+  "49-075P":{u:"a7bda53c-9a82-4df8-8459-dc3c9ca2e620",img:"49-075P_bronze-v4_hero_v1.jpg"},
+  "49-100P":{u:"dcbda255-2e91-414c-9645-728e8fd9a092",img:"49-100P_bronze-v4_hero_v1.jpg"},
+  "49-125P":{u:"4b862902-2166-4e2e-ba59-68ea0a3d5578",img:"49-125P_bronze-v4_hero_v1.jpg"}
 };
-// Draft models cannot be embedded. All nine WIP models were set to Live Public on Dec 3 2026, so each card has a "View in 3D" button over its render. Set to false to show renders only.
+// Draft models cannot be embedded. All twelve WIP models were set to Live Public on Dec 3 2026, so each card has a "View in 3D" button over its render. Set to false to show renders only.
 var SEPS_LIVE = true;
 // Products Taco has signed off (SKU -> date). Drives the "signed off" count at the top.
 var SIGNED = {};
@@ -580,7 +583,7 @@ var DECISIONS = [
    model:{u:"a94a6472-4cc0-4839-be82-e7f9dcbbdbae",ws:"products",name:"0018e-2F4"}, more:["circulators","See what is on this model"], done:"", outcome:""},
   {id:"bronze", title:"Air separator bronze, matched to your physical sample",
    q:"Is this bronze right: the tan gold cast skin, its sandy grain, and the bright machined faces?",
-   unlocks:"All 12 air separators. Nine are built and waiting on this; the three press models follow.", who:"Ken", since:"2026-12-03", needBy:"2026-12-04",
+   unlocks:"All 12 air separators. They are built and waiting on this.", who:"Ken", since:"2026-12-03", needBy:"2026-12-04",
    img:"bronze-v4_real-part-vs-3d-model_v1.jpg", alt:"Real separator sample next to the 3D model", more:["separators","See four sides next to the real part"], done:"", outcome:""},
   {id:"label", title:"Air separator label: which logo?",
    q:"Option A, the logo with the \"Comfort Solutions\" tagline as on your physical sample, or option B, the plain logo as in your label art file?",
@@ -620,7 +623,7 @@ FAMILIES.forEach(function(f){
 document.getElementById("status").innerHTML=rows;
 document.getElementById("ready").innerHTML=cards;
 document.getElementById("seps").innerHTML=seps;
-document.getElementById("sepnote").innerHTML=SEPS_LIVE?"Each card shows a render from the model's own render file. Click View in 3D to spin the model, or open it on the platform to leave a note (your WIP workspace). The render is the better guide to the bronze: the 3D viewer shows it a little darker. Not built yet: 49-075P, 49-100P and 49-125P.":"These are renders from each model's own render file. Open a model on the platform to spin it in 3D and leave a note (your WIP workspace). Not built yet: 49-075P, 49-100P and 49-125P.";
+document.getElementById("sepnote").innerHTML=SEPS_LIVE?"Each card shows a render from the model's own render file. Click View in 3D to spin the model, or open it on the platform to leave a note (your WIP workspace). The render is the better guide to the bronze: the 3D viewer shows it a little darker.":"These are renders from each model's own render file. Open a model on the platform to spin it in 3D and leave a note (your WIP workspace).";
 
 // ---- Sign off tab: one card per decision, with how long it has been waiting
 function day(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
@@ -682,7 +685,7 @@ var modeled=built+wip, tobuild=total-modeled;
 document.getElementById("stats").innerHTML=
   '<div class="stat"><div class="k">Products in this set</div><div class="v">'+total+'</div><div class="s">12 families</div></div>'+
   '<div class="stat"><div class="k">Models built</div><div class="v">'+modeled+'</div><div class="s">'+built+' circulators, '+wip+' air separators</div></div>'+
-  (tobuild?'<div class="stat"><div class="k">Still to build</div><div class="v">'+tobuild+'</div><div class="s">press air separators, in production</div></div>':'')+
+  (tobuild>0?'<div class="stat"><div class="k">Still to build</div><div class="v">'+tobuild+'</div><div class="s">press air separators, in production</div></div>':'')+
   '<div class="stat"><div class="k">Waiting on your sign-off</div><div class="v">'+open_+'</div><div class="s">decision'+(open_===1?'':'s')+': materials and label</div></div>';
 </script>
 </body>
