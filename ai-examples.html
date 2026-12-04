@@ -31,6 +31,19 @@ section>p{color:var(--mute);margin:0 0 16px}
 .pw{display:inline-block;margin-top:8px;font-size:13px;background:#fff4d6;border:1px solid #f0d78a;border-radius:6px;padding:2px 8px}
 .pw code{font-weight:700}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.mcp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.mcp table{width:100%;border-collapse:collapse;font-size:14px}
+.mcp th,.mcp td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line);width:33%}
+.mcp th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-top:0}
+@media (max-width:720px){
+  .mcp thead{display:none}
+  .mcp tr,.mcp td{display:block;width:auto}
+  .mcp tr{border-top:1px solid var(--line);padding:8px 0}
+  .mcp td{border:0;padding:4px 0}
+  .mcp td:nth-child(2)::before{content:"With the MCP: ";font-weight:700}
+  .mcp td:nth-child(3)::before{content:"Skill: ";font-weight:700}
+}
+.mcp .sum{margin:14px 0 0;color:var(--ink)}
 footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
@@ -49,6 +62,25 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
       <li><b>Check and ship.</b> The AI tests the page in a browser, fixes what it finds, and deploys to try.vntana.com.</li>
     </ol>
   </div>
+
+  <section class="mcp">
+    <h2>Where a VNTANA MCP would help</h2>
+    <p>Today the AI gets to the platform through hand-written scripts against the admin and public APIs. Most of the time went into that plumbing, not the page itself. An MCP removes it, and the repeatable parts become skills anyone can run.</p>
+    <table>
+      <thead><tr><th>What we did by hand</th><th>With the MCP</th><th>Skill we could ship</th></tr></thead>
+      <tbody>
+        <tr><td><b>Reading the scene tree.</b> Download the GLB and crawl part names before anything else (every example above).</td><td>Model inspection as a tool: list parts, names, hierarchy. <b>This is still an open P1/P2 decision in the PRD; it is the one we'd push for P1.</b></td><td>"Crawl and classify": groups parts and flags what can't be clicked or exploded separately.</td></tr>
+        <tr><td><b>Matching a BOM to the model.</b> Bruce Rock: 88 lines matched from their BOM spreadsheet, with confirm / needs-mapping flags.</td><td>Read part names, then write the result back as tags and attributes in bulk.</td><td>BOM-to-scene-tree matcher: spreadsheet in, mapping table and open questions out.</td></tr>
+        <tr><td><b>Hotspots and camera views.</b> Authored per step / per part, read back through an undocumented endpoint (the admin search missed Cytiva's 2 hotspots).</td><td>Create and edit hotspots with camera and text directly.</td><td>Work-instruction builder: procedure steps in, one hotspot + camera per step, page out.</td></tr>
+        <tr><td><b>Trying processing settings.</b> Fluent conveyor: 6 copies with different pipelines to get parts that explode as components.</td><td>Re-optimize with a chosen pipeline, save as a new version, compare.</td><td>Asset prep check: "will this explode and pick by component?" before upload.</td></tr>
+        <tr><td><b>Renders and attachments.</b> Cytiva: 6 renders uploaded to Renders and Attachments by script, 2-step signed upload each.</td><td>Upload renders, attachments and downloads by name.</td><td>Render-and-publish: studio renders from the model straight onto the asset.</td></tr>
+        <tr><td><b>Look and lighting.</b> Copying a product's viewer settings so polished steel doesn't render black; saving an org preset.</td><td>Read and apply viewer settings and presets.</td><td>House look presets per industry (industrial, consumer).</td></tr>
+        <tr><td><b>Materials.</b> Material library skill matched to customer photos and applied to CAD parts in Blender.</td><td>Needs the Advanced Renders API / material library (P2 in the PRD).</td><td>The material skill already exists; the MCP would let it publish results.</td></tr>
+        <tr><td><b>Configurator variants.</b> Chair: 9 variant models uploaded and wired up as a whole-model swap.</td><td>Bulk upload + variant groups (P1). True part-swap needs the configurator API (P2).</td><td>Variant builder: option grid in, uploaded variants + configurator page out.</td></tr>
+      </tbody>
+    </table>
+    <p class="sum"><b>Bottom line:</b> the 3D and the page logic were quick. The slow parts were finding the right endpoint, account and payload, and getting the part list out of the model. The MCP fixes the first; model inspection in P1 fixes the second, and it underpins all three use cases.</p>
+  </section>
 
   <section>
     <h2>1. Work instructions</h2>
