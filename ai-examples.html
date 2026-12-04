@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI-Built 3D Examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161a;--mute:#5b616b;--line:#e3e6ea;--bg:#f6f7f9;--card:#fff;--acc:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:34px;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:17px;max-width:720px;margin:0 0 28px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:36px}
+.how h2{font-size:16px;margin:0 0 8px}
+.how ol{margin:0;padding-left:20px}
+.how li{margin:4px 0}
+section{margin-bottom:40px}
+section>h2{font-size:24px;font-weight:800;margin:0 0 4px}
+section>p{color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
+.card h3{font-size:16px;margin:0 0 6px}
+.card p{font-size:14px;color:var(--mute);margin:0 0 12px;flex:1}
+.card .b{font-size:13px;margin:0 0 12px;color:var(--ink)}
+.card a.go{font-weight:600;color:var(--acc);text-decoration:none;font-size:14px;word-break:break-all}
+.card a.go:hover{text-decoration:underline}
+.pw{display:inline-block;margin-top:8px;font-size:13px;background:#fff4d6;border:1px solid #f0d78a;border-radius:6px;padding:2px 8px}
+.pw code{font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI-built 3D examples</h1>
+  <p class="lead">Examples for the MCP use cases (work instructions, parts catalogs, configurators). Each one was built with an AI agent (Claude Code) working directly against the VNTANA platform and viewer, starting from a customer's existing CAD or 3D asset. Prices, part numbers and copy on these pages are demo content unless noted.</p>
+
+  <div class="how">
+    <h2>How we built them (same recipe every time)</h2>
+    <ol>
+      <li><b>Start from the asset on VNTANA.</b> The AI reads the product through the VNTANA API (scene tree, hotspots, viewer settings) and crawls the part names in the model.</li>
+      <li><b>Map parts to data.</b> It matches model nodes to a BOM, part list or option list (for example a customer's BOM spreadsheet), and flags anything it can't match for a person to confirm.</li>
+      <li><b>Prep the 3D when needed.</b> Headless Blender scripts merge, rename, split or recolor parts, render studio images, then the result is re-uploaded to VNTANA.</li>
+      <li><b>Build the page.</b> A static web page using the VNTANA viewer web component: highlight, ghost, explode, camera moves and hotspots, all from the documented viewer API. No backend.</li>
+      <li><b>Check and ship.</b> The AI tests the page in a browser, fixes what it finds, and deploys to try.vntana.com.</li>
+    </ol>
+  </div>
+
+  <section>
+    <h2>1. Work instructions</h2>
+    <p>Step-by-step procedures where each step highlights and frames the parts involved.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Hydro</span>
+        <h3>OH1 pump disassembly</h3>
+        <p>23 sub-steps for a Goulds 3196 pump, with safety warnings you must accept before moving on, plus a parts explorer and BOM table. Rebuilt from the customer's feedback (sub-steps, sequential removal).</p>
+        <a class="go" href="https://try.vntana.com/oh1-work-instruction.html" target="_blank">try.vntana.com/oh1-work-instruction.html</a>
+      </div>
+      <div class="card">
+        <span class="tag">Bobcat</span>
+        <h3>Wiring harness connector walk</h3>
+        <p>Walks a technician through the harness connector by connector (B307, B204, B104 and more), highlighting each one on the machine.</p>
+        <a class="go" href="https://try.vntana.com/bobcat-harness.html" target="_blank">try.vntana.com/bobcat-harness.html</a>
+        <span class="pw">Password: <code>bobcat2026</code></span>
+      </div>
+      <div class="card">
+        <span class="tag">Trade show demo</span>
+        <h3>Backflow preventer: product, parts and service</h3>
+        <p>One CAD file used three ways: product page, spare parts, and a captioned install and service sequence. Includes a hands-free kiosk version.</p>
+        <a class="go" href="https://try.vntana.com/northline-rpz.html" target="_blank">try.vntana.com/northline-rpz.html</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Parts catalogs</h2>
+    <p>Click a part in the list or on the model: it highlights, the rest ghosts back, and the part card shows number, quantity and an add-to-cart or quote.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Bruce Rock Engineering</span>
+        <h3>Tandem dolly parts catalog</h3>
+        <p>88 part lines mapped from the customer's CAD and BOM, grouped by function, with a studio render for every part. The AI measured the CAD to catch mapping errors in the BOM.</p>
+        <a class="go" href="https://try.vntana.com/brucerock-dolly-v2.html" target="_blank">try.vntana.com/brucerock-dolly-v2.html</a>
+        <p class="b" style="margin-top:8px">Click-on-the-model version: <a class="go" href="https://try.vntana.com/brucerock-dolly-click-v2.html" target="_blank">brucerock-dolly-click-v2.html</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Cytiva</span>
+        <h3>Bioreactor spare parts</h3>
+        <p>36 spare-part lines on a single-use bioreactor, with search and a quote list. Built in a day alongside a matching product page (renders, CAD downloads, hotspots).</p>
+        <a class="go" href="https://try.vntana.com/cytiva-xdr-parts.html" target="_blank">try.vntana.com/cytiva-xdr-parts.html</a>
+        <p class="b" style="margin-top:8px">Product page: <a class="go" href="https://try.vntana.com/cytiva-xdr.html" target="_blank">cytiva-xdr.html</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Trade show demo</span>
+        <h3>Skid steer component explorer</h3>
+        <p>Click a component on the full machine: it highlights, the camera flies to a saved view, and a product card opens with render and drawing.</p>
+        <a class="go" href="https://try.vntana.com/skid-steer-explorer.html" target="_blank">try.vntana.com/skid-steer-explorer.html</a>
+      </div>
+      <div class="card">
+        <span class="tag">Fluent Conveyors</span>
+        <h3>Conveyor impact bed explorer</h3>
+        <p>Part select, ghost, camera fly and auto-explode driven by the hotspots authored on the VNTANA platform.</p>
+        <a class="go" href="https://try.vntana.com/fluent-impact-bed.html" target="_blank">try.vntana.com/fluent-impact-bed.html</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Configurators</h2>
+    <p>Pick options and the 3D updates, with AR on the configured product.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Industrial</span>
+        <h3>Robot arm tooling</h3>
+        <p>The arm loads once; choosing an end-of-arm tool swaps only the tool, and the camera stays where you left it.</p>
+        <a class="go" href="https://try.vntana.com/robot-configurator.html" target="_blank">try.vntana.com/robot-configurator.html</a>
+      </div>
+      <div class="card">
+        <span class="tag">Wilbert</span>
+        <h3>Burial vault configurator</h3>
+        <p>Live 3D configurator for model, cover design and emblem, running on VNTANA's configurator component.</p>
+        <a class="go" href="https://try.vntana.com/wilbert-vault-config.html" target="_blank">try.vntana.com/wilbert-vault-config.html</a>
+        <span class="pw">Password: <code>burialvault2026</code></span>
+      </div>
+      <div class="card">
+        <span class="tag">Furniture</span>
+        <h3>Task chair</h3>
+        <p>3 arm styles x 3 fabrics = 9 AR-ready models. The extra arm variants were modeled by the AI in Blender from the one source chair.</p>
+        <a class="go" href="https://try.vntana.com/chair-configurator.html" target="_blank">try.vntana.com/chair-configurator.html</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Internal reference page, not linked publicly. Customer-branded pages are demos for those accounts; check with Derek before sharing outside VNTANA.</footer>
+</div>
+</body>
+</html>
