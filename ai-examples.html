@@ -44,6 +44,12 @@ section>p{color:var(--mute);margin:0 0 16px}
   .mcp td:nth-child(3)::before{content:"Skill: ";font-weight:700}
 }
 .mcp .sum{margin:14px 0 0;color:var(--ink)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.lessons h3{font-size:15px;margin:0 0 6px}
+.lessons ul,.ask ul{margin:0;padding-left:18px;font-size:14px}
+.lessons li,.ask li{margin:6px 0}
+code{font-size:12.5px;background:#eef0f3;border-radius:4px;padding:1px 4px}
+.ask{border-color:#f0d78a;background:#fffbef}
 footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
@@ -80,6 +86,50 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
       </tbody>
     </table>
     <p class="sum"><b>Bottom line:</b> the 3D and the page logic were quick. The slow parts were finding the right endpoint, account and payload, and getting the part list out of the model. The MCP fixes the first; model inspection in P1 fixes the second, and it underpins all three use cases.</p>
+  </section>
+
+  <section class="mcp">
+    <h2>What it took: the trial and error</h2>
+    <p>None of this worked first time. The repeatable process came out of a lot of wrong turns, and each one got written down so the AI doesn't repeat it. Today that's a runbook of 50+ numbered facts, the viewer README pinned into every session, and a "read the docs before the first API call" rule. The main ones:</p>
+    <div class="lessons">
+      <div>
+        <h3>Viewer</h3>
+        <ul>
+          <li><b>Two viewer builds.</b> Some pages run an older bundled build that lags npm <code>@vntana/viewer@3.0.0</code> (no <code>focusNodes</code>, highlight colors ignored). You have to check which one a page loads before touching it.</li>
+          <li><b>The README is the contract.</b> We lost days reverse-engineering the minified bundle and three.js internals. That led to wrong conclusions like "only 4 parts can be isolated" (the internal render tree batches by material; the public <code>sceneGraph</code> has every part). The viewer team corrected us.</li>
+          <li><b>Small things that cost whole sessions:</b> effects don't show until <code>needsRender = true</code>; <code>load</code> fires before the scene graph is ready; explode is set on the element, and <code>jumpExplodedStrength()</code> takes no argument (3 dead deploys); authored hotspot cameras aim at the model center, not the part; dimming a part hides its hotspot label; an empty or wrong environment map renders polished steel black.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Platform and API</h3>
+        <ul>
+          <li><b>Wrong account = 403.</b> The super-admin account hits undocumented restrictions; the org-admin account works.</li>
+          <li><b>Endpoints disagree.</b> The admin hotspot search returned 0 on Cytiva; the public one returned the 2 that exist.</li>
+          <li><b>The web file is not the uploaded file.</b> The optimizer drops flat textures, picks texture sizes itself, and the "Preserve Meshes and UVs" pipeline re-splits repeated parts, which is why Fluent's conveyor exploded into loose screws.</li>
+          <li><b>The viewer preset changes how materials read</b> (new uploads land on the stock preset), and pivot "center" moves the model.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Data and testing</h3>
+        <ul>
+          <li><b>Part names are fragile.</b> Node names change on every re-export. Renaming nodes to catalog labels broke things; keeping CAD names with a stable id prefix worked.</li>
+          <li><b>Match by measuring, not by name.</b> Bruce Rock had 5 wrong name-based part matches, caught by checking size and position against the BOM. A manufacturing BOM is not a spare-parts list (no prices, bought-in parts missing).</li>
+          <li><b>We couldn't see our own work at first.</b> The test browser blocked the model download, so for days we thought the viewer couldn't render and pushed fixes blind. The fix: load a local copy of the model and build a QA harness that checks highlights and camera framing automatically.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcp ask">
+    <h2>Question for Erin: a build-instructions file for the MCP?</h2>
+    <p>Everything above is what an AI needs to know <i>before</i> it starts, and the MCP won't know it on its own. Should we turn it into a markdown file (a build guide or skill) that ships with the MCP? It would cover:</p>
+    <ul>
+      <li>Which viewer to use, and to build only on the documented API (link to the README).</li>
+      <li>Recipes for the three use cases: work instructions, parts catalog, configurator.</li>
+      <li>Asset prep rules: which pipeline keeps parts separate, naming, pivot, viewer preset.</li>
+      <li>The known gotchas above, and how to test a page before calling it done.</li>
+    </ul>
+    <p>Most of it already exists in our runbook; it needs trimming into a customer-safe version.</p>
   </section>
 
   <section>
