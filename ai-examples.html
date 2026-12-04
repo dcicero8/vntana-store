@@ -89,32 +89,32 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding
   </section>
 
   <section class="mcp">
-    <h2>What it took: the trial and error</h2>
-    <p>None of this worked first time. The repeatable process came out of a lot of wrong turns, and each one got written down so the AI doesn't repeat it. Today that's a runbook of 50+ numbered facts, the viewer README pinned into every session, and a "read the docs before the first API call" rule. The main ones:</p>
+    <h2>Lessons learned</h2>
+    <p>Building these taught us what an AI needs to know to do this reliably. We captured each lesson as we went, so every new build starts from them: a runbook of 50+ numbered facts, the viewer README loaded into every session, and a "read the docs before the first API call" rule. The main ones:</p>
     <div class="lessons">
       <div>
         <h3>Viewer</h3>
         <ul>
-          <li><b>Two viewer builds.</b> Some pages run an older bundled build that lags npm <code>@vntana/viewer@3.0.0</code> (no <code>focusNodes</code>, highlight colors ignored). You have to check which one a page loads before touching it.</li>
-          <li><b>The README is the contract.</b> We lost days reverse-engineering the minified bundle and three.js internals. That led to wrong conclusions like "only 4 parts can be isolated" (the internal render tree batches by material; the public <code>sceneGraph</code> has every part). The viewer team corrected us.</li>
-          <li><b>Small things that cost whole sessions:</b> effects don't show until <code>needsRender = true</code>; <code>load</code> fires before the scene graph is ready; explode is set on the element, and <code>jumpExplodedStrength()</code> takes no argument (3 dead deploys); authored hotspot cameras aim at the model center, not the part; dimming a part hides its hotspot label; an empty or wrong environment map renders polished steel black.</li>
+          <li><b>Two viewer builds.</b> Some pages run an older bundled build that lags npm <code>@vntana/viewer@3.0.0</code> (no <code>focusNodes</code>, highlight colors ignored). Check which one a page loads first.</li>
+          <li><b>Build on the README, not the internals.</b> The documented API (<code>sceneGraph</code>, <code>setEffect</code>, camera methods, events) is the reliable path. Digging into the bundle or three.js internals gives misleading results, for example the internal render tree batches parts by material, while the public <code>sceneGraph</code> has every part.</li>
+          <li><b>Details worth knowing up front:</b> call <code>needsRender = true</code> after effects; wait for the scene graph, not just <code>load</code>; set explode on the element (<code>jumpExplodedStrength()</code> takes no argument); authored hotspot cameras aim at the model center, so frame parts yourself; dimming a part hides its hotspot label; use the product's own environment map or polished steel renders black.</li>
         </ul>
       </div>
       <div>
         <h3>Platform and API</h3>
         <ul>
-          <li><b>Wrong account = 403.</b> The super-admin account hits undocumented restrictions; the org-admin account works.</li>
-          <li><b>Endpoints disagree.</b> The admin hotspot search returned 0 on Cytiva; the public one returned the 2 that exist.</li>
-          <li><b>The web file is not the uploaded file.</b> The optimizer drops flat textures, picks texture sizes itself, and the "Preserve Meshes and UVs" pipeline re-splits repeated parts, which is why Fluent's conveyor exploded into loose screws.</li>
+          <li><b>Use an org-admin account.</b> Super-admin accounts hit restrictions (403s); org-admin works cleanly.</li>
+          <li><b>Use the public hotspot endpoint.</b> It returned Cytiva's 2 hotspots where the admin search returned none.</li>
+          <li><b>Check the web file, not just the upload.</b> The optimizer drops flat textures and picks texture sizes itself. Pipeline choice matters: "Preserve Nodes and Materials" keeps components together, which fixed Fluent's conveyor exploding as loose screws.</li>
           <li><b>The viewer preset changes how materials read</b> (new uploads land on the stock preset), and pivot "center" moves the model.</li>
         </ul>
       </div>
       <div>
         <h3>Data and testing</h3>
         <ul>
-          <li><b>Part names are fragile.</b> Node names change on every re-export. Renaming nodes to catalog labels broke things; keeping CAD names with a stable id prefix worked.</li>
-          <li><b>Match by measuring, not by name.</b> Bruce Rock had 5 wrong name-based part matches, caught by checking size and position against the BOM. A manufacturing BOM is not a spare-parts list (no prices, bought-in parts missing).</li>
-          <li><b>We couldn't see our own work at first.</b> The test browser blocked the model download, so for days we thought the viewer couldn't render and pushed fixes blind. The fix: load a local copy of the model and build a QA harness that checks highlights and camera framing automatically.</li>
+          <li><b>Keep CAD names, add a stable id.</b> Node names change on re-export, so prefixing each CAD name with a fixed id keeps the mapping stable.</li>
+          <li><b>Match by measuring, not just by name.</b> Checking size and position against the BOM caught 5 name-based matches on Bruce Rock that would have been wrong. A manufacturing BOM is also not a spare-parts list (no prices, bought-in parts missing), so flag gaps for the customer.</li>
+          <li><b>Let the AI check its own work.</b> Loading a local copy of the model plus a QA harness lets it verify highlights and camera framing in a browser before anyone looks.</li>
         </ul>
       </div>
     </div>
