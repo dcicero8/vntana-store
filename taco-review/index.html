@@ -120,7 +120,7 @@
 <div class="head"><div class="wrap">
   <div class="crumbs">3D assets and Advanced Renders</div>
   <h1>Where we are</h1>
-  <p>The <b>Sign off</b> tab holds the decisions we need from you now. The other tabs hold the models to review and the full record.</p>
+  <p><b>The modeling is nearly done:</b> 29 of the 32 products are built, and the last 3 are in production. What we need now is your sign-off on the materials and the label. Those decisions are on the <b>Sign off</b> tab.</p>
   <div class="stats" id="stats"></div>
   <div class="links">
     <a class="btn" href="https://platform.vntana.com/taco/products/products" target="_blank" rel="noopener">Your assets on VNTANA &#8599;</a>
@@ -405,7 +405,6 @@
     <span class="pill2 p-next">Next up</span> in production now &nbsp;
     <span class="pill2 p-wait">After faceplate art</span> waiting on final faceplate design &nbsp;
     <span class="pill2 p-next">Work in progress, in review</span> built, waiting on your sign-off &nbsp;
-    <span class="pill2 p-wait">After bronze sign-off</span> waiting on material approval &nbsp;
     <span class="pill2 p-none">Not started</span>
   </p>
   <div class="note"><b>A note on statuses:</b> marking an asset <b>Approved</b> is totally fine. Normally Approved is the step just <i>before</i> Live Public. We have these set to <b>Live Public</b> on purpose so they show up and spin on this page. Heads up: if you switch an asset from Live Public to Approved, it will drop off this page (the live preview needs Live Public). Easiest is to leave them Live Public for now so everyone can keep reviewing them here.</div>
@@ -591,7 +590,7 @@ var DECISIONS = [
 // SKUs provisionally approved (Approved? badge). 0026e-SF2's approval Oct 23 was accidental -> cleared.
 var APPROVEDQ = {};
 // Family status for products not yet built: next | wait | none
-var FAMSTATUS = {"49-075":"mat","49-100":"mat","49-125":"mat","49-150":"mat","49-200":"mat"};
+var FAMSTATUS = {"49-075":"next","49-100":"next","49-125":"next","49-150":"next","49-200":"next"};
 /* ============================ */
 
 var CUBE='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 41 14.5v19L24 43 7 33.5v-19z"/><path d="M7 14.5 24 24l17-9.5M24 24v19"/></svg>';
@@ -679,14 +678,12 @@ document.querySelector(".tabs").addEventListener("keydown",function(e){
 });
 window.addEventListener("hashchange",function(){showTab(location.hash.slice(1),false); window.scrollTo(0,document.querySelector(".tabs").offsetTop-10);});
 showTab(location.hash.slice(1),false);
+var modeled=built+wip, tobuild=total-modeled;
 document.getElementById("stats").innerHTML=
   '<div class="stat"><div class="k">Products in this set</div><div class="v">'+total+'</div><div class="s">12 families</div></div>'+
-  '<div class="stat"><div class="k">Ready for review</div><div class="v">'+built+'</div><div class="s">on platform, renderable</div></div>'+
-  (approvedq?'<div class="stat"><div class="k">Approved?</div><div class="v">'+approvedq+'</div><div class="s">to confirm in review</div></div>':'')+
-  (next?'<div class="stat"><div class="k">Next up</div><div class="v">'+next+'</div><div class="s">in production</div></div>':'')+
-  (wip?'<div class="stat"><div class="k">Work in progress</div><div class="v">'+wip+'</div><div class="s">air separators, in review</div></div>':'')+
-  (mat?'<div class="stat"><div class="k">After bronze sign-off</div><div class="v">'+mat+'</div><div class="s">press separators</div></div>':'')+
-  (wait?'<div class="stat"><div class="k">After faceplate art</div><div class="v">'+wait+'</div><div class="s">e-series faceplates</div></div>':'');
+  '<div class="stat"><div class="k">Models built</div><div class="v">'+modeled+'</div><div class="s">'+built+' circulators, '+wip+' air separators</div></div>'+
+  (tobuild?'<div class="stat"><div class="k">Still to build</div><div class="v">'+tobuild+'</div><div class="s">press air separators, in production</div></div>':'')+
+  '<div class="stat"><div class="k">Waiting on your sign-off</div><div class="v">'+open_+'</div><div class="s">decision'+(open_===1?'':'s')+': materials and label</div></div>';
 </script>
 </body>
 </html>
