@@ -44,6 +44,15 @@ header .vn{font-size:.62rem;color:#7d93a3;letter-spacing:.08em;text-transform:up
 .tcard:hover{border-color:var(--orange);box-shadow:0 4px 16px rgba(232,98,29,.12);}
 .tcard h3{font-size:.95rem;margin-bottom:.3rem;}
 .tcard p{font-size:.78rem;color:var(--muted);line-height:1.45;}
+.trailers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:1rem;}
+.trailer{background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;}
+.trailer:hover{border-color:var(--orange);box-shadow:0 6px 22px rgba(232,98,29,.14);}
+.trailer img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#f2f3f4;display:block;}
+.trailer .tb{padding:.9rem 1.1rem 1rem;border-top:1px solid var(--line);}
+.trailer h3{font-size:1rem;margin-bottom:.2rem;}
+.trailer .tv{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--orange);font-weight:700;}
+.trailer p{font-size:.78rem;color:var(--muted);line-height:1.45;margin-top:.35rem;}
+.trailer .open{font-size:.78rem;font-weight:700;color:var(--navy);margin-top:.6rem;}
 .sect{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9aa8b3;margin-top:2.2rem;}
 .demo-note{margin-top:2rem;font-size:.72rem;color:#8a97a2;line-height:1.5;border-top:1px solid var(--line);padding-top:1rem;}
 
@@ -234,6 +243,8 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
     <div class="err" id="vinerr">No trailer found for that VIN. Try one of the VINs below.</div>
     <div class="chips" id="chips"><span>Demo VINs:</span></div>
   </div>
+  <div class="sect">Demo trailers</div>
+  <div class="trailers" id="trailers"></div>
   <div class="sect">No VIN? Browse by trailer type</div>
   <div class="types" id="types"></div>
   <div class="demo-note" id="demonote"></div>
@@ -376,6 +387,12 @@ function initLanding(){
   if(ab){ const s=SHORTCUTS[ab.bom][0];
     $("chips").insertAdjacentHTML("beforeend",`<span class="chip jump" id="jump">Jump to ${esc(s.label.toLowerCase())} &rsaquo;</span>`);
     $("jump").onclick=()=>{ $("vin").value=ab.vin; openVin(ab); jumpTo(s.line); }; }
+  // demo trailer cards: high-res render per VIN, click opens that VIN
+  $("trailers").innerHTML=D.vins.map(v=>{ const c=D.customers.find(x=>x.id===v.customer);
+    return `<div class="trailer" data-vin="${v.vin}" role="button" tabindex="0"><img src="assets/brucerock/demo2/hero_${v.type}.jpg" alt="${esc(typeName(v.type))}, rendered from the 3D model" loading="lazy">`+
+      `<div class="tb"><h3>${esc(typeName(v.type))}</h3><div class="tv">VIN ${v.vin}</div><p>${esc(v.build)}${c?` · ${esc(c.name)}`:""}</p><div class="open">Open this trailer &rsaquo;</div></div></div>`; }).join("");
+  $("trailers").querySelectorAll(".trailer").forEach(c=>{ const go=()=>{ $("vin").value=c.dataset.vin; lookup(); };
+    c.onclick=go; c.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }; });
   $("types").innerHTML=D.trailer_types.map(t=>`<div class="tcard" data-t="${t.id}"><h3>${esc(t.name)}</h3><p>Generic model for this trailer type, with the common spares that fit every build: lights, reflectors, mudflaps, spring brakes and wheels.</p></div>`).join("");
   $("types").querySelectorAll(".tcard").forEach(c=>c.onclick=()=>openType(c.dataset.t));
   $("demonote").textContent="Demo: customers, prices and trailer type names are illustrative. VINs, BOMs, 3D models and OEM documents are Bruce Rock's own.";
