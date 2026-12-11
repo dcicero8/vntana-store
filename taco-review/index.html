@@ -73,6 +73,16 @@
   .tabpane[hidden]{display:none}
   .dcard{background:#fff;border:1px solid var(--line);border-left:6px solid #f0a500;border-radius:10px;margin:16px 0;overflow:hidden}
   .dcard.done{border-left-color:#1f8a4c}
+  .dcard.wide .db{grid-template-columns:1fr}
+  .dcard.wide .dm{max-width:1040px}
+  .dcard .see{font-size:13.5px;margin:0 0 10px;color:var(--muted)} .dcard .see a{font-weight:700;margin-right:12px;white-space:nowrap}
+  .dcard .fine{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .needlist{background:#fff8e6;border:1px solid #f0c04a;border-radius:10px;padding:14px 18px;margin:14px 0 4px}
+  .needlist h3{margin:0 0 6px;font-size:16px;color:var(--brand2)}
+  .needlist ol{margin:0;padding-left:22px} .needlist li{margin:5px 0}
+  .needlist button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand);cursor:pointer;text-align:left;text-decoration:underline}
+  .needlist .w{font-size:12.5px;color:var(--muted);margin-left:6px;white-space:nowrap}
+  .needlist .alldone{font-weight:700;color:#1f8a4c}
   .dcard .dh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;padding:14px 18px 0}
   .dcard .dn{font-weight:800;color:var(--brand);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
   .dcard h3{margin:0;font-size:18px;color:var(--brand2);flex:1 1 320px}
@@ -115,12 +125,12 @@
 </div>
 
 <div class="site">
-<div class="top"><div class="wrap"><span class="tag">TACO &times; VNTANA</span><span>Weekly Review</span><span class="sub" id="updated">Updated Dec 8, 2026</span></div></div>
+<div class="top"><div class="wrap"><span class="tag">TACO &times; VNTANA</span><span>Weekly Review</span><span class="sub" id="updated">Updated Dec 10, 2026</span></div></div>
 
 <div class="head"><div class="wrap">
   <div class="crumbs">3D assets and Advanced Renders</div>
   <h1>Where we are</h1>
-  <p><b>All 32 products are modeled.</b> What we need now is your sign-off on the materials and the label. Those decisions are on the <b>Sign off</b> tab.</p>
+  <p><b>All 32 products are modeled.</b> What we need now is your sign-off. The open decisions are listed, in order, on the <b>Sign off</b> tab.</p>
   <div class="stats" id="stats"></div>
   <div class="links">
     <a class="btn" href="https://platform.vntana.com/taco/products/products" target="_blank" rel="noopener">Your assets on VNTANA &#8599;</a>
@@ -144,6 +154,7 @@
 <section>
   <h2><span class="n">&#10003;</span>Decisions we need from you</h2>
   <p class="lead">Each card is one decision. It says who decides, when we need it, and what it unlocks. For each one the answer is <b>approve</b>, <b>approve with one change</b>, or <b>not yet</b> (and what is missing). Decisions made are recorded on the Status and log tab with the date.</p>
+  <div class="needlist" id="needlist"></div>
   <div id="decisions"></div>
 </section>
 </div>
@@ -558,8 +569,9 @@
       <li><b>VNTANA:</b> 20 circulators are Live Public. Once the 0018e-2F4 is approved, its faceplate art and materials are the standard for all of them.</li>
       <li><b>VNTANA:</b> all 12 air separators are built and shown on the <a href="#separators">Separators</a> tab as work in progress.</li>
       <li><b>Done Dec 8:</b> all 12 separators updated after the Dec 4 review (label, cage, rings, darker steel). They are in WIP for your review.</li>
-      <li><b>VNTANA:</b> once you are happy with them, the 12 separators move to your Products list for rendering, and a separators showroom is added next to the circulators one.</li>
-      <li><b>VNTANA:</b> circulators, from Ken's notes: check the green of the faceplate buttons against the product in the box (003eP-F2), and apply the cast texture to the stainless models.</li>
+      <li><b>VNTANA:</b> once you sign off the 12 separators (Sign off tab), they move to your Products list for rendering, and a separators showroom is added next to the circulators one.</li>
+      <li><b>Done Dec 10:</b> the faceplate buttons on both 0034ePlus models (003eP-F2 and 003eP-SF2) were checked against the pump in the box and updated. They are on the Sign off tab for Ken's check.</li>
+      <li><b>VNTANA:</b> circulators, from Ken's notes: apply the cast texture to the stainless models.</li>
       <li><b>Taco (Ken):</b> go through the models against the products in the box, mark anything that is off as a note tagged @Derek, and tell us which models are approved.</li>
       <li><b>Taco (Jim):</b> send the Revit file for the plate and frame heat exchanger, so the renders can be updated with more plates.</li>
       <li><b>Links:</b> use this page and cycles.vntana.com only. Old links with "railway" in the address are an old demo; please delete those bookmarks.</li>
@@ -637,6 +649,25 @@ var DECISIONS = [
    q:"Is this pump right? If yes, its faceplate art and materials become the standard for every circulator.",
    unlocks:"The final look of all 20 circulators.", who:"Ken (materials), Liz", since:"2026-11-13", needBy:"2026-12-11",
    model:{u:"a94a6472-4cc0-4839-be82-e7f9dcbbdbae",ws:"products",name:"0018e-2F4"}, more:["circulators","See what is on this model"], done:"", outcome:""},
+  {id:"buttons", title:"0034ePlus faceplate buttons, checked against the pump in the box",
+   q:"Is the button color right now, and do SET and the arrows read the way they do on the real pump?",
+   unlocks:"Closes Ken's Dec 4 note on the 003eP-F2. Both 0034ePlus models carry the change: 003eP-F2 and 003eP-SF2.", who:"Ken", since:"2026-12-10", needBy:"2026-12-18",
+   img:"../assets/taco/buttons_review/0034ePlus_buttons_real-vs-before-vs-now_dec10_v1.jpg", alt:"The buttons on the real 0034ePlus, the model before, and the model now", wide:true,
+   models:[{u:"87e9ad07-c815-4a32-9cf1-d934698386d8",name:"003eP-F2"},{u:"a62e0550-7c4d-454c-9a6f-51777502d3d3",name:"003eP-SF2"}],
+   fine:"Only the 0034ePlus has these push buttons. The other circulators have a dial and are not changed.",
+   more:["circulators","See all the circulators"], done:"", outcome:""},
+  {id:"separators", title:"The 12 air separators, with every change from your Dec 4 review",
+   q:"Are the twelve separators right as they are now: the label, the cage and rings inside, and the darker steel?",
+   unlocks:"They move from WIP to your Products list for rendering, and a separators showroom is added next to the circulators one.", who:"Ken, Liz", since:"2026-12-08", needBy:"2026-12-18",
+   img:"49-200T_hero_dec8_v5.jpg", alt:"The 49-200T air separator as updated on Dec 8",
+   fine:"One detail stays open either way: the exact brand green of the label, once we have the PMS number.",
+   more:["separators","See all twelve, in 3D"], done:"", outcome:""},
+  {id:"detailview", title:"Air separators: how close should the Detail view be?",
+   q:"A, keep the close view as it is, or B, pull back a little so there is room above the vent cap?",
+   unlocks:"The Detail view (camera 9) in the render file of all 12 separators. The other eight views stay as they are.", who:"Ken", since:"2026-12-10", needBy:"2026-12-18",
+   img:"separator_detail-view_options_49-200T_dec10_v1.jpg", alt:"The Detail view of the 49-200T as it is now, and pulled back a little", wide:true, choices:["A: keep it as it is","B: pull back a little"],
+   fine:"Shown on the 2 inch model. The same choice applies to every size.",
+   more:["separators","See the separators"], done:"", outcome:""},
   {id:"bronze", title:"Air separator bronze, matched to your physical sample",
    q:"Is this bronze right: the tan gold cast skin, its sandy grain, and the bright machined faces?",
    unlocks:"All 12 air separators. They are built and waiting on this.", who:"Ken", since:"2026-12-03", needBy:"2026-12-11",
@@ -686,30 +717,37 @@ function day(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
 function fmt(s){return day(s).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
 var TODAY=new Date(); TODAY.setHours(0,0,0,0);
 function mail(subject,body){return "mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
-var open_=0,oldest=0,dhtml="";
+var open_=0,oldest=0,dhtml="",need="";
+function src(i){return i.indexOf("/")>=0?i:SEPIMG+i;}
 DECISIONS.forEach(function(d,i){
   var waited=Math.max(0,Math.round((TODAY-day(d.since))/864e5)), left=Math.round((day(d.needBy)-TODAY)/864e5);
   if(!d.done){open_++; if(waited>oldest)oldest=waited;}
   var media=d.model?'<div class="rcard"><div class="v3d">'+load3dBtn(d.model.u,d.model.ws,d.model.name)+'</div></div>'
-                   :'<a href="'+SEPIMG+d.img+'" target="_blank" rel="noopener"><img src="'+SEPIMG+d.img+'" alt="'+esc(d.alt)+'" loading="lazy"></a>';
+                   :'<a href="'+src(d.img)+'" target="_blank" rel="noopener"><img src="'+src(d.img)+'" alt="'+esc(d.alt)+'" loading="lazy"></a>';
   var w=d.done?'<span class="wait" style="color:#1f8a4c">Decided '+fmt(d.done)+'</span>'
        :waited===0?'<span class="wait new">New today</span>'
        :'<span class="wait'+(waited>=14?' late':'')+'">Waiting '+waited+' day'+(waited===1?'':'s')+'</span> (since '+fmt(d.since)+')';
-  var need=d.done?esc(d.outcome):fmt(d.needBy)+(left<0?' <b style="color:var(--brand)">(overdue)</b>':left===0?' (today)':left===1?' (tomorrow)':'');
-  var subj="Taco sign-off: "+d.title;
-  dhtml+='<div class="dcard'+(d.done?' done':'')+'" id="d-'+d.id+'"><div class="dh"><span class="dn">Decision '+(i+1)+'</span><h3>'+esc(d.title)+'</h3></div><div class="db"><div class="dm">'+media+'</div><div>'+
-    '<p class="q">'+esc(d.q)+'</p><dl>'+
+  if(!d.done) need+='<li><button type="button" data-go="d-'+d.id+'">'+esc(d.title)+'</button><span class="w">'+esc(d.who)+', by '+fmt(d.needBy)+'</span></li>';
+  var see=d.models?'<p class="see">Spin it in 3D: '+d.models.map(function(m){return '<a href="'+EMBED(m.u,m.ws)+'" target="_blank" rel="noopener">'+esc(m.name)+' &#8599;</a>';}).join("")+'</p>':'';
+  var acts=d.choices?d.choices.map(function(c,k){return '<a class="btn '+(k?'ghost':'ok')+'" href="'+mail("Taco decision: "+d.title+" ("+c.split(":")[0]+")","Our choice: "+c+"\n\nFor: "+d.title+".\n\nName:\nDate:\nNotes (optional):\n")+'">Choose '+esc(c.split(":")[0])+' by email</a>';}).join("")
+    :'<a class="btn ok" href="'+mail("Taco sign-off: "+d.title+" (APPROVED)","We approve: "+d.title+".\n\nName:\nDate:\nNotes (optional):\n")+'">Approve by email</a>'+
+     '<a class="btn ghost" href="'+mail("Taco sign-off: "+d.title+" (CHANGE NEEDED)","Not approved yet: "+d.title+".\n\nThe one thing to change:\n\nName:\nDate:\n")+'">Ask for a change by email</a>';
+  var need_=d.done?esc(d.outcome):fmt(d.needBy)+(left<0?' <b style="color:var(--brand)">(overdue)</b>':left===0?' (today)':left===1?' (tomorrow)':'');
+  dhtml+='<div class="dcard'+(d.done?' done':'')+(d.wide?' wide':'')+'" id="d-'+d.id+'"><div class="dh"><span class="dn">Decision '+(i+1)+'</span><h3>'+esc(d.title)+'</h3></div><div class="db"><div class="dm">'+media+'</div><div>'+
+    '<p class="q">'+esc(d.q)+'</p>'+see+'<dl>'+
     '<dt>Unlocks</dt><dd>'+esc(d.unlocks)+'</dd>'+
     '<dt>Who decides</dt><dd>'+esc(d.who)+'</dd>'+
-    '<dt>'+(d.done?'Outcome':'Needed by')+'</dt><dd>'+need+'</dd>'+
+    '<dt>'+(d.done?'Outcome':'Needed by')+'</dt><dd>'+need_+'</dd>'+
     '<dt>Status</dt><dd>'+w+'</dd></dl>'+
-    (d.done?'':'<div class="acts"><a class="btn ok" href="'+mail(subj+" (APPROVED)","We approve: "+d.title+".\n\nName:\nDate:\nNotes (optional):\n")+'">Approve by email</a>'+
-      '<a class="btn ghost" href="'+mail(subj+" (CHANGE NEEDED)","Not approved yet: "+d.title+".\n\nThe one thing to change:\n\nName:\nDate:\n")+'">Ask for a change by email</a>'+
+    (d.fine&&!d.done?'<p class="fine">'+esc(d.fine)+'</p>':'')+
+    (d.done?'':'<div class="acts">'+acts+
       '<a href="#'+d.more[0]+'">'+esc(d.more[1])+' &rarr;</a></div>'+
       '<div class="how">The email buttons open a message in your own mail program, addressed by you to Derek at VNTANA, so the decision is on record. You can also decide in the weekly review.</div>')+
     '</div></div></div>';
 });
 document.getElementById("decisions").innerHTML=dhtml;
+document.getElementById("needlist").innerHTML=open_?'<h3>What we need from you now: '+open_+' decision'+(open_===1?'':'s')+'</h3><ol>'+need+'</ol>':'<span class="alldone">Nothing is waiting on you. Thank you.</span>';
+document.getElementById("needlist").addEventListener("click",function(e){var b=e.target.closest("button[data-go]"); if(b){var el=document.getElementById(b.getAttribute("data-go")); if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}});
 document.getElementById("cnt-signoff").textContent=open_||"";
 document.getElementById("signbar").innerHTML='<span class="big">Sign-off</span>'+
   '<span class="it"><b>'+signed+' of '+total+'</b>products signed off</span>'+
