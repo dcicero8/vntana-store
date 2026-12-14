@@ -25,18 +25,51 @@
  .roi{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
  .roi h3{font-size:14px;} .roi .pill{font-size:10px;font-weight:700;text-transform:uppercase;background:#fdecef;color:#b0234a;padding:2px 8px;border-radius:100px;}
  .roi a{color:var(--blue);font-weight:700;text-decoration:none;}
+ /* compact view */
+ .top{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:18px}
+ .pwcard{flex:1 1 520px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+ .pwcard h3,.list h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate2);margin-bottom:10px}
+ .pwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px}
+ .pwrow{display:flex;align-items:center;gap:8px;font-size:12.5px;min-width:0}
+ .pwrow a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pwrow a:hover{color:var(--blue)}
+ .pw{font-family:Menlo,monospace;font-size:11.5px;background:#eef1ff;color:#2a3bc4;border:0;border-radius:6px;padding:3px 7px;cursor:pointer;white-space:nowrap;flex:none}
+ .pw:hover{background:#dfe5ff} .pw.ok{background:#e3f6e8;color:#1e7a3a}
+ .tools{flex:0 1 280px;display:flex;flex-direction:column;gap:8px}
+ .tools input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+ .tools label{font-size:12px;color:var(--slate);display:flex;gap:6px;align-items:center}
+ .tools .count{font-size:12px;color:var(--slate2)}
+ .grpbox{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+ .grpbox>h2{font-size:13px;padding:10px 14px;background:#eef0f6;letter-spacing:.02em}
+ .grpbox>h2 span{color:var(--slate2);font-weight:500;margin-left:6px}
+ .it{display:grid;grid-template-columns:minmax(200px,280px) 1fr auto auto;gap:4px 14px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}
+ .it:first-of-type{border-top:0}
+ .it a.pg{color:var(--blue);font-weight:700;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .it .sum{color:var(--slate);line-height:1.35}
+ .it .dt{color:var(--slate2);font-size:11.5px;white-space:nowrap}
+ .it .tag{font-size:10px;font-weight:700;text-transform:uppercase;padding:1px 6px;border-radius:100px;margin-left:6px;vertical-align:1px}
+ .tag.retire{background:#fdecef;color:#b0234a} .tag.ver{background:#fbf3cf;color:#7a6410}
+ .it details{grid-column:1/-1} .it summary{font-size:11.5px;color:var(--slate2);cursor:pointer;width:max-content}
+ .it .full{font-size:12px;color:var(--slate);background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;line-height:1.5}
+ .it .full b.l{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate2);margin-top:8px}
+ .it .full b.l:first-child{margin-top:0} .it .full code{font-size:10.5px}
+ .nopw{width:1px}
+ #fulltable{display:none} body.showfull #fulltable{display:table} body.showfull #compact{display:none}
+ @media (max-width:760px){.it{grid-template-columns:1fr auto}.it .sum{grid-column:1/-1;order:3}}
 </style></head><body>
 <header><div class="brand">VNTANA · INTERNAL DEMO INDEX</div>
-<div class="sub">Every demo page we have built, what it is, last updated, and the live asset UUIDs it points to. For retire / keep decisions. Links use root paths; every demo is also served under <code style="color:#9aa3b2">/custom/&lt;name&gt;</code> (e.g. /custom/imts).</div></header>
+<div class="sub">Every demo page we have built, grouped by client, with passwords. Click a password to copy it; open "Details" for UUIDs and notes. Links use root paths; every demo is also served under <code style="color:#9aa3b2">/custom/&lt;name&gt;</code> (e.g. /custom/imts).</div></header>
 <div class="warn"><b>Unlisted, not access-controlled.</b> Not linked anywhere and carries noindex, but anyone with the URL can open it. Do not share outside VNTANA.</div>
 <div class="wrap">
- <div class="legend">
-   <span class="key"><span class="sw" style="background:#fff5f5;border:1px solid #f3c0c8"></span> Retire candidate</span>
-   <span class="key"><span class="sw" style="background:#fffdf2;border:1px solid #ece3b0"></span> Version family, pick canonical</span>
-   <span class="key"><span class="sw" style="background:#fff;border:1px solid var(--line)"></span> Keep</span>
-   <span style="margin-left:auto">63 pages</span>
+ <div class="top">
+  <div class="pwcard"><h3>Passwords (click to copy)</h3><div class="pwgrid" id="pwgrid"></div></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search pages, clients, UUIDs..." autofocus>
+   <label><input type="checkbox" id="gatedonly"> Password-protected only</label>
+   <label><input type="checkbox" id="showfull"> Show the old full table</label>
+   <div class="count" id="count"></div></div>
  </div>
- <table><tr><th>Page</th><th>What it is</th><th>Updated</th><th>Live UUIDs</th><th>Note</th></tr>
+ <div id="compact"></div>
+ <table id="fulltable"><tr><th>Page</th><th>What it is</th><th>Updated</th><th>Live UUIDs</th><th>Note</th></tr>
  <tr class="keep">
       <td><a href="/asset-intake-playbook.html" target="_blank">asset-intake-playbook.html</a><div class="grp">Internal</div></td>
       <td><b>3D Asset Intake Playbook (INTERNAL ONLY).</b> Cross-client failure taxonomy distilled from ~60 vendor assets (Costco Mexico POC, Accenture/LEGO, J&amp;J OTTAVA): required glTF extensions (Draco/WebP/KTX2/texture_transform = silent total failure, Convert Only trap), settings inflation, scan-asset recipe, source-defect surgery list (leans, units, viz colors, transmission glass), legacy formats, intake decision table (pipeline by source), platform gotchas incl. the versioning rotation-accumulation bug with repro UUIDs, the QA rig documentation (the full qa-asset.py check battery, staged header/Blender/USDZ, for Jure + team to review), and a docs + platform punch list for the team.</td>
@@ -494,4 +527,51 @@
   <p style="font-size:12.5px;color:var(--slate);margin:6px 0 8px;max-width:80ch">Sales-discovery ROI model (labor / search / vendor savings), seeded from the MillerKnoll review. Contains MillerKnoll references and a sample VNTANA price, so internal use only. Never embed externally.</p>
   <a href="/hub/roi-internal.html" target="_blank">/hub/roi-internal.html ↗</a></div>
  <p style="font-size:11.5px;color:var(--slate2);margin-top:16px">UUIDs are extracted from page HTML; pages that load models via external JS (e.g. helmet.js) or iframes are annotated. This does not yet verify each UUID is still live on the platform. Say the word and I will probe each one and flag dead links.</p>
+<script>
+/* Passwords per page (verified against each page's gate code, Dec 14 2026). Add new gated pages here. */
+var PW={"apex-build/":"apex2026","element-build/":"element2026","element-build/eqdx65t165ah.html":"element2026",
+"bobcat-harness.html":"bobcat2026","bobcat-harness-v2.html":"bobcat2026","bobcat-techpub.html":"bobcat2026",
+"taco-build/":"taco2027","taco-review/":"taco2026","wilbert-vault-config.html":"burialvault2026",
+"wilbert-vault-dashboard.html":"wilbert2027","alaris-configurator.html":"alaris2027",
+"ottava-back-table.html":"JohnsonPOC2027","costco-tracker.html":"costcopoc2026","_templates/cockpit-template.html":"sample2026"};
+var ALIAS={"Fluent Conveyors":"Fluent","WebGPU / internal":"Internal","Internal tool":"Internal"};
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+function copyBtn(pw){return '<button class="pw" data-pw="'+esc(pw)+'" title="Click to copy">'+esc(pw)+'</button>';}
+var rows=[].slice.call(document.querySelectorAll("#fulltable tr")).slice(1).map(function(tr){
+  var td=tr.querySelectorAll("td"); if(td.length<5) return null;
+  var a=td[0].querySelector("a"), path=a.getAttribute("href").replace(/^\//,"");
+  var g=(td[0].querySelector(".grp")||{}).textContent||"Other"; g=ALIAS[g]||g;
+  var b=td[1].querySelector("b"), sum=(b?b.textContent:td[1].textContent.split(". ")[0]).trim().replace(/[.:]$/,"");
+  if(sum.length>140) sum=sum.slice(0,137).replace(/\s\S*$/,"")+"...";
+  return {path:path,href:a.getAttribute("href"),name:a.textContent,grp:g,sum:sum,date:td[2].textContent.trim(),
+    sk:/^\d{4}/.test(td[2].textContent.trim())?td[2].textContent.trim():"0",cls:tr.className,what:td[1].innerHTML,uuids:td[3].innerHTML,note:td[4].innerHTML,pw:PW[path]||"",
+    text:tr.textContent.toLowerCase()};
+}).filter(Boolean);
+/* password card */
+var byPw={}; rows.forEach(function(r){ if(r.pw)(byPw[r.pw]=byPw[r.pw]||[]).push(r); });
+document.getElementById("pwgrid").innerHTML=rows.filter(function(r){return r.pw;})
+ .sort(function(x,y){return x.grp.localeCompare(y.grp)||x.name.localeCompare(y.name);})
+ .map(function(r){return '<div class="pwrow">'+copyBtn(r.pw)+'<a href="'+r.href+'" target="_blank" title="'+esc(r.grp)+'">'+esc(r.grp)+': '+esc(r.name.replace(/\.html$/,""))+'</a></div>';}).join("");
+function render(){
+  var q=document.getElementById("q").value.toLowerCase().trim(), only=document.getElementById("gatedonly").checked;
+  var list=rows.filter(function(r){return (!only||r.pw)&&(!q||r.text.indexOf(q)>-1||r.pw.toLowerCase().indexOf(q)>-1);});
+  var groups={}; list.forEach(function(r){(groups[r.grp]=groups[r.grp]||[]).push(r);});
+  var names=Object.keys(groups).map(function(g){groups[g].sort(function(a,b){return b.sk.localeCompare(a.sk);});return g;})
+    .sort(function(a,b){return groups[b][0].sk.localeCompare(groups[a][0].sk);});
+  document.getElementById("compact").innerHTML=names.map(function(g){
+    return '<div class="grpbox"><h2>'+esc(g)+'<span>'+groups[g].length+'</span></h2>'+groups[g].map(function(r){
+      var tag=r.cls.indexOf("retire")>-1?'<span class="tag retire">retire?</span>':r.cls.indexOf("ver")>-1?'<span class="tag ver">version</span>':'';
+      return '<div class="it"><div><a class="pg" href="'+r.href+'" target="_blank">'+esc(r.name)+'</a>'+tag+'</div>'+
+        '<div class="sum">'+esc(r.sum)+'</div>'+(r.pw?copyBtn(r.pw):'<span class="nopw"></span>')+'<div class="dt">'+esc(r.date)+'</div>'+
+        '<details><summary>Details</summary><div class="full"><b class="l">What it is</b>'+r.what+'<b class="l">Assets / UUIDs</b>'+r.uuids+'<b class="l">Notes</b>'+r.note+'</div></details></div>';
+    }).join("")+'</div>';}).join("");
+  document.getElementById("count").textContent=list.length+" of "+rows.length+" pages, "+Object.keys(byPw).length+" passwords";
+}
+document.addEventListener("click",function(e){var b=e.target.closest(".pw");if(!b)return;
+  navigator.clipboard.writeText(b.dataset.pw).then(function(){var t=b.textContent;b.textContent="copied";b.classList.add("ok");setTimeout(function(){b.textContent=t;b.classList.remove("ok");},900);});});
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("gatedonly").addEventListener("change",render);
+document.getElementById("showfull").addEventListener("change",function(){document.body.classList.toggle("showfull",this.checked);});
+render();
+</script>
 </div></body></html>
