@@ -447,16 +447,31 @@ function selectRow(pn){
   $("partcard").classList.add("show");
   $("pcX").onclick=()=>{ $("partcard").classList.remove("show"); selRow=null; home(); document.querySelectorAll("#bom tr").forEach(tr=>tr.classList.remove("sel")); };
   try{ $("partcard").scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(_){}
-  highlight([pn]); $("hint").textContent=`${r.show} · ${r.qty} in this assembly`;
+  highlight([pn]); $("hint").textContent=`${r.show} · ${r.qty} in this assembly · click anywhere else on the model to clear`;
 }
 $("bom").addEventListener("click",e=>{ const tr=e.target.closest("tr[data-pn]"); if(tr) selectRow(tr.dataset.pn); });
 $("search").addEventListener("input",e=>renderBom(e.target.value));
 
 /* click and hover on the model */
+// a click on empty space (not a drag to orbit) clears the selection and resets the view
+let downAt=null;
+viewer.addEventListener("pointerdown",e=>{ downAt=[e.clientX,e.clientY]; });
+function clearSelection(){
+  if(tab==="parts"){ if(!selRow) return; $("partcard").classList.remove("show"); selRow=null; hoverPn=null;
+    document.querySelectorAll("#bom tr").forEach(tr=>tr.classList.remove("sel")); home(); $("hint").textContent="Click a part on the model or in the list"; }
+  if(tab==="product"){ if(!document.querySelector(".features li.on")) return;
+    document.querySelectorAll(".features li").forEach(x=>x.classList.remove("on")); home(); $("hint").textContent="Drag to orbit · click a feature to see it on the model"; }
+}
 viewer.addEventListener("object-select",e=>{
-  const hit=((e.detail&&e.detail.intersections)||[])[0]; const li=hit&&leafInfo[hit.uuid]; if(!li||!li.top) return;
-  if(tab==="parts") selectRow(li.top);
+  const pe=e.detail&&e.detail.originalEvent;
+  if(pe&&downAt&&Math.hypot(pe.clientX-downAt[0],pe.clientY-downAt[1])>6) return;   // that was a drag, not a click
+  const hit=((e.detail&&e.detail.intersections)||[])[0]; const li=hit&&leafInfo[hit.uuid];
+  if(!li||!li.top){ clearSelection(); return; }
+  if(tab==="parts"){ if(selRow&&li.top!==selRow&&!(ROW[selRow].sub&&li.top===ROW[selRow].show)){ clearSelection(); return; }   // with a part selected, a click anywhere else (ghosted parts too) backs out
+    if(li.top!==selRow) selectRow(li.top); }
+  else if(tab==="product") clearSelection();
 });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") clearSelection(); });
 let lastPtr=null, hoverPn=null;
 viewer.addEventListener("pointermove",e=>{ lastPtr=e; });
 viewer.addEventListener("object-hover",e=>{
