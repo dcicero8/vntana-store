@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>711-58067 Water Pump Assembly | Interactive 3D, Parts &amp; Assembly | Vac-Con demo by VNTANA</title>
+<meta name="robots" content="noindex">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@vntana/viewer@3.0.0/dist/bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--red:#ee3a43;--red-d:#c92a33;--navy:#15295a;--slate:#425b76;--ink:#111;--line:#e3e5e9;--muted:#6b7280;--bg:#f5f6f8;--ok:#1b7f4b;--warn:#b45309}
+  body{font-family:Poppins,Arial,sans-serif;background:#fff;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1260px;margin:0 auto;padding:0 1.6rem}
+  a{color:inherit}button{font-family:inherit}
+  /* header */
+  .site-header{background:#000;color:#fff;height:64px;display:flex;align-items:center;position:sticky;top:0;z-index:100;border-bottom:3px solid var(--red)}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:1rem}
+  .brand{font-weight:700;font-size:1.35rem;letter-spacing:.02em}.brand i{font-style:normal;color:var(--red)}
+  .nav{display:flex;gap:1.5rem;font-size:.82rem;font-weight:500}
+  .nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;color:var(--red)}
+  .powered{font-size:.58rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.6;white-space:nowrap}
+  @media(max-width:900px){.nav{display:none}}
+  /* hero band */
+  .hero{position:relative;color:#fff;background:#0b0f18 url(assets/vaccon/render_hero.jpg) right 8% center/auto 135% no-repeat}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.15) 100%)}
+  .hero .wrap{position:relative;padding-top:2.4rem;padding-bottom:2.4rem}
+  .hero .kick{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .hero h1{font-size:2.4rem;font-weight:600;line-height:1.15;margin:.4rem 0 .6rem;max-width:640px}
+  .hero p{font-size:1rem;max-width:560px;opacity:.9;line-height:1.55}
+  .hero .row{display:flex;gap:.7rem;margin-top:1.3rem;flex-wrap:wrap}
+  @media(max-width:700px){.hero{background-size:auto 90%;background-position:right -40% bottom}.hero h1{font-size:1.7rem}}
+  .crumb{border-bottom:1px solid var(--line);background:#fafbfc;font-size:.74rem;color:var(--muted)}
+  .crumb .wrap{padding-top:.65rem;padding-bottom:.65rem}.crumb b{color:var(--ink);font-weight:600}
+  /* tabs */
+  .tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:99}
+  .tabs .wrap{display:flex;gap:1.8rem;overflow-x:auto}
+  .tab{flex:none;border:0;background:none;cursor:pointer;padding:1rem 0;font-size:.9rem;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+  .tab:hover{color:var(--ink)}.tab.on{color:var(--ink);border-bottom-color:var(--red)}
+  /* layout */
+  .main{display:grid;grid-template-columns:1.3fr .7fr;gap:2.2rem;padding:1.8rem 0 2.2rem;align-items:start}
+  @media(max-width:960px){.main{grid-template-columns:1fr}}
+  .stage-col{position:sticky;top:126px}
+  @media(max-width:960px){.stage-col{position:static}}
+  .card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+  .modes{display:flex;gap:.3rem;padding:.55rem .6rem;border-bottom:1px solid var(--line);background:#fafbfc}
+  .modes button{flex:1;font-size:.74rem;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:4px;padding:.5rem .3rem;cursor:pointer}
+  .modes button:hover{color:var(--ink);border-color:#b9bdc4}
+  .modes button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .stage{position:relative;width:100%;aspect-ratio:4/3;background:#fff}
+  vntana-viewer{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff}
+  vntana-viewer::part(default-progress-bar){display:none}
+  .overlay{position:absolute;inset:0;z-index:5;background:#fff;display:none}
+  .overlay.show{display:block}
+  .overlay img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+  .ovtag{position:absolute;left:.7rem;top:.7rem;z-index:6;background:rgba(21,41,90,.9);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .55rem;border-radius:3px}
+  .thumbs{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;gap:.4rem;justify-content:center;padding:.6rem;background:linear-gradient(transparent,rgba(0,0,0,.2))}
+  .thumbs img{width:66px;height:44px;object-fit:cover;border-radius:3px;border:2px solid #fff;cursor:pointer;opacity:.75}
+  .thumbs img.on{opacity:1;border-color:var(--red)}
+  .ld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:#fff;z-index:4;transition:opacity .4s}
+  .ld.hidden{opacity:0;pointer-events:none}
+  .ld .spin{width:38px;height:38px;border-radius:50%;border:4px solid #eceef1;border-top-color:var(--red);animation:sp 1s linear infinite}
+  .ld p{font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#9aa0a8}
+  .ld .pct{font-size:.8rem;font-weight:600;color:var(--ink);letter-spacing:0}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem .9rem;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted);flex-wrap:wrap}
+  .linkbtn{border:1px solid var(--line);background:#fff;border-radius:4px;padding:.38rem .65rem;font-size:.72rem;font-weight:600;cursor:pointer;color:var(--ink)}
+  .linkbtn:hover{border-color:var(--red);color:var(--red)}
+  .hint{min-height:1.1em}
+  #tip{position:absolute;z-index:7;pointer-events:none;background:var(--navy);color:#fff;border-radius:4px;padding:.4rem .55rem;font-size:.72rem;line-height:1.35;max-width:240px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  #tip small{display:block;color:#c9d6e6;font-size:.64rem;margin-top:.1rem}
+  /* right column */
+  .panel{display:none}.panel.on{display:block}
+  .eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  h2.ttl{font-size:1.55rem;font-weight:600;line-height:1.2;margin:.35rem 0 .5rem}
+  h3.sub{font-size:1.02rem;font-weight:600;margin:0 0 .6rem}
+  .lede{color:#33383f;line-height:1.6;font-size:.88rem}
+  .model{display:inline-flex;gap:.5rem;align-items:center;margin:.9rem 0 .2rem;font-size:.76rem;color:var(--muted)}
+  .model code{font-family:ui-monospace,Menlo,monospace;font-size:.84rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:.18rem .45rem;font-weight:700}
+  .ctas{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1.2rem 0 .4rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:4px;padding:.75rem 1.1rem;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer;border:2px solid var(--red)}
+  .btn.primary{background:var(--red);color:#fff}.btn.primary:hover{background:var(--red-d);border-color:var(--red-d)}
+  .btn.ghost{background:#fff;color:var(--red)}.btn.ghost:hover{background:#fff1f2}
+  .btn.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.btn.light:hover{background:rgba(255,255,255,.1)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .docs{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.6rem 0 0;font-size:.78rem}
+  .docs a{color:var(--navy);font-weight:600;text-decoration:none}.docs a:hover{text-decoration:underline;color:var(--red)}
+  .features{list-style:none;margin:1.3rem 0 0;border-top:1px solid var(--line)}
+  .features li{display:flex;gap:.7rem;align-items:flex-start;padding:.65rem .3rem;border-bottom:1px solid var(--line);font-size:.84rem;line-height:1.45;cursor:pointer}
+  .features li:hover{background:#fafbfc}.features li.on{background:#fff4f4}
+  .features .dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:.66rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .features b{display:block;font-weight:600}.features span{color:var(--muted);font-size:.78rem}
+  table.spec{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.4rem}
+  table.spec td{padding:.45rem .3rem;border-bottom:1px solid var(--line)}
+  table.spec td:first-child{color:var(--muted);width:48%}
+  table.spec td:last-child{font-weight:600;text-align:right}
+  .sec{margin-top:1.6rem}
+  .callout{border-radius:4px;padding:.7rem .85rem;font-size:.8rem;line-height:1.5;margin-top:.8rem}
+  .callout b{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+  .callout.warn{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}
+  .callout.note{background:#f1f4fa;border:1px solid #cdd6e8;color:var(--navy)}
+  .callout.ok{background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d}
+  /* parts */
+  .search{width:100%;border:1px solid var(--line);border-radius:4px;padding:.6rem .75rem;font-size:.82rem;margin:.9rem 0 .5rem;font-family:inherit}
+  .filters{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .75rem;font-size:.74rem;font-weight:600;cursor:pointer;color:var(--ink)}
+  .chip:hover{border-color:#9aa3ad}.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+  .bomwrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+  table.bom{width:100%;border-collapse:collapse;font-size:.78rem}
+  table.bom th{position:sticky;top:0;background:#fff;text-align:left;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.5rem .45rem;border-bottom:2px solid var(--line);z-index:1}
+  table.bom td{padding:.5rem .45rem;border-bottom:1px solid var(--line);vertical-align:top}
+  table.bom td.pn{font-family:ui-monospace,Menlo,monospace;font-weight:700;white-space:nowrap;font-size:.76rem}
+  table.bom td.q{text-align:right;font-weight:600}
+  table.bom td .kind{display:block;font-size:.66rem;color:var(--muted);font-weight:500}
+  table.bom tr{cursor:pointer}table.bom tr:hover td{background:#f7f8fa}table.bom tr.sel td{background:#fff1f2}
+  table.bom tr.sub td.pn{padding-left:1.3rem;color:#3d434b}
+  .partcard{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;padding:.85rem .95rem;margin:.9rem 0;background:#fafbfc;display:none}
+  .partcard.show{display:block}
+  .partcard .pnum{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;font-weight:700;color:var(--red)}
+  .partcard h4{font-size:.98rem;font-weight:600;margin:.2rem 0 .35rem}
+  .partcard .grid{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;font-size:.78rem;margin-top:.45rem}
+  .partcard .grid dt{color:var(--muted);font-weight:600}.partcard .grid dd{color:#2b3036}
+  .partcard .row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+  .partcard .row .btn{padding:.45rem .75rem;font-size:.74rem}
+  .partcard .close{float:right;border:0;background:none;font-size:1.1rem;color:var(--muted);cursor:pointer;line-height:1}
+  .partcard .pnote{font-size:.74rem;color:var(--muted);margin-top:.5rem;line-height:1.45}
+  /* steps */
+  .stepnav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.9rem 0 .9rem}
+  .stepnav .count{font-size:.76rem;color:var(--muted);font-weight:600}
+  .stepnav .btn{padding:.55rem 1.1rem}
+  .progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:.9rem}
+  .progress i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+  ol.steps{list-style:none}
+  ol.steps li{border:1px solid var(--line);border-radius:4px;margin-bottom:.45rem;overflow:hidden}
+  ol.steps .sh{display:flex;gap:.7rem;align-items:center;padding:.6rem .75rem;cursor:pointer}
+  ol.steps .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  ol.steps li.done .num{background:#e7f6ee;border-color:#bbf7d0;color:var(--ok)}
+  ol.steps li.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  ol.steps li.on .num{background:var(--red);border-color:var(--red);color:#fff}
+  ol.steps .tt{font-weight:600;font-size:.84rem}.ol-sub{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+  ol.steps .body{display:none;padding:0 .9rem .85rem 3.1rem;font-size:.82rem;line-height:1.55;color:#2b3036}
+  ol.steps li.on .body{display:block}
+  ol.steps .pns{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+  ol.steps .pns span{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:.12rem .38rem;cursor:pointer}
+  ol.steps .pns span:hover{border-color:var(--red);color:var(--red)}
+  /* bands */
+  .band{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.4rem 0}
+  .band h2,.flowsec h2{font-size:1.35rem;font-weight:600;margin-bottom:.5rem}
+  .band .sublede{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem;max-width:780px;line-height:1.55}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+  @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  .gallery figure{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+  .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+  .gallery figcaption{font-size:.72rem;color:var(--muted);padding:.5rem .65rem;font-weight:500}
+  .flowsec{padding:2.4rem 0 0}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:.8rem}
+  @media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+  .flow div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:.85rem .75rem}
+  .flow b{display:block;font-size:.8rem;font-weight:600;margin-bottom:.2rem}.flow span{font-size:.72rem;color:var(--muted);line-height:1.45}
+  .flow .src{background:var(--navy);border-color:var(--navy);color:#fff}.flow .src span{color:#c9d6e6}
+  footer{margin-top:2.4rem;background:#000;color:#bbb;padding:1.6rem 0 2.2rem;font-size:.72rem;line-height:1.6}
+  footer b{color:#fff;font-weight:600}
+  #arModal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+  #arModal.show{display:flex}
+  #arModal .box{background:#fff;border-radius:6px;padding:1.4rem 1.4rem 1.1rem;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+  #arModal h3{font-size:1.05rem;font-weight:600;margin-bottom:.35rem}#arModal p{font-size:.8rem;color:var(--muted);line-height:1.45}
+  #arQR{display:flex;justify-content:center;margin:1rem 0}#arQR img,#arQR canvas{width:200px;height:200px}
+  #arGo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;display:none}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <span class="brand">VAC<i>&bull;</i>CON</span>
+  <nav class="nav"><a href="#">Sewer Cleaners</a><a href="#">Hydro Excavators</a><a href="#">Jetters</a><a href="#">Parts &amp; Service</a><a href="#">Dealer Network</a></nav>
+  <span class="powered">Demo page &middot; Powered by VNTANA</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="kick">Parts &amp; Service</div>
+  <h1>See it in 3D. Find the part. Order it right the first time.</h1>
+  <p>Every part of the 711-58067 water pump assembly, straight from Vac-Con's own CAD. Spin it, click any part for its number, and see how the assembly goes together.</p>
+  <div class="row"><a class="btn primary" href="#" id="heroParts">Find a part</a><a class="btn light" href="#" onclick="return false">Find a Dealer Near You</a></div>
+</div></section>
+
+<div class="crumb"><div class="wrap">Parts &amp; Service / Water System / Water Pumps / <b>711-58067</b></div></div>
+<div class="tabs"><div class="wrap">
+  <button class="tab on" data-tab="product">Product</button>
+  <button class="tab" data-tab="parts">Replacement Parts</button>
+  <button class="tab" data-tab="service">How It Goes Together</button>
+</div></div>
+
+<div class="wrap">
+ <div class="main">
+  <div class="stage-col">
+   <div class="card">
+    <div class="modes" id="modes">
+      <button class="on" data-mode="3d">Interactive 3D</button>
+      <button data-mode="renders">Renders</button>
+    </div>
+    <div class="stage">
+      <vntana-viewer id="viewer" loading="eager" picking="true"
+        environment-src="https://storage.googleapis.com/static-prd-mul-reg-stn-unif-vntana-com/assets/environment_maps/Indoor_Studio_2.hdr"
+        background="#ffffff" shadow-intensity="0.4" min-camera-distance="0.05m"
+        camera-rotation="-0.4963rad 1.2641rad 0rad"
+        highlight-color="#ee3a43" outline-color="#ee3a43" outline-width="2" dim-opacity="0.55" dim-color="#ffffff"><vntana-ar-button></vntana-ar-button></vntana-viewer>
+      <div class="ld" id="loading"><div class="spin"></div><p>Loading 3D model</p><span class="pct" id="pct"></span></div>
+      <div id="tip"></div>
+      <button class="btn primary" id="arGo">View in your space (AR)</button>
+      <div class="overlay" id="ovRenders"><span class="ovtag">Rendered from the same 3D asset</span><img id="renderImg" alt="711-58067 water pump assembly render"><div class="thumbs" id="thumbs"></div></div>
+    </div>
+    <div class="foot">
+      <span class="hint" id="hint">Drag to orbit &middot; scroll to zoom</span>
+      <button class="linkbtn" id="resetBtn">Reset view</button>
+    </div>
+   </div>
+  </div>
+
+  <div>
+   <!-- PRODUCT -->
+   <section class="panel on" id="p-product">
+    <div class="eyebrow">Water System &middot; Water Pumps</div>
+    <h2 class="ttl">Water Pump Assembly, Giant LP301A</h2>
+    <p class="lede">The complete pump skid: a Giant LP301 pump on a fabricated skid with six vibration isolators, a motor mount with its coupling, and a shaft guard. Built and shown here from Vac-Con's Inventor assembly, every bolt and washer included.</p>
+    <div class="model">Assembly <code>711-58067</code></div>
+    <div class="ctas">
+      <a class="btn primary" href="#" onclick="return false">Find a Dealer</a>
+      <a class="btn ghost" href="#" onclick="return false">Request a Quote</a>
+    </div>
+    <div class="docs">
+      <a href="#" id="glbLink" target="_blank" rel="noopener">Download 3D model (GLB)</a>
+      <a href="#" id="arLink" onclick="return false">View in your space (AR)</a>
+      <a href="#" onclick="return false" title="Demo placeholder">Parts manual (PDF)</a>
+    </div>
+    <ul class="features" id="features"></ul>
+    <div class="sec"><h3 class="sub">Specifications</h3>
+      <table class="spec" id="specTable"></table>
+      <div class="callout note"><b>Demo page</b>Built by VNTANA from the 711-58067 CAD files Vac-Con shared. Part numbers, descriptions and quantities come from that CAD. Colors are estimates, not Vac-Con finishes. No prices are shown.</div>
+    </div>
+   </section>
+
+   <!-- PARTS -->
+   <section class="panel" id="p-parts">
+    <div class="eyebrow">Replacement Parts &middot; 711-58067</div>
+    <h2 class="ttl">Find a part</h2>
+    <p class="lede">Click a part on the model or pick it from the list. It lights up in the 3D view with its Vac-Con part number and quantity.</p>
+    <div class="partcard" id="partcard"></div>
+    <input class="search" id="search" placeholder="Search by part number or description, e.g. 601-0186 or washer">
+    <div class="filters" id="filters"></div>
+    <div class="bomwrap"><table class="bom"><thead><tr><th>Part no.</th><th>Description</th><th style="text-align:right">Qty</th></tr></thead><tbody id="bom"></tbody></table></div>
+    <div class="callout note"><b>About the pump</b>The Giant LP301 pump is one Vac-Con part number (661-1416). The pieces inside it are shown in 3D for reference only and are not listed as separate parts here.</div>
+   </section>
+
+   <!-- ASSEMBLY -->
+   <section class="panel" id="p-service">
+    <div class="eyebrow">How It Goes Together</div>
+    <h2 class="ttl">From bare skid to finished assembly</h2>
+    <p class="lede">Seven steps through the assembly, from the skid up. Each step lights up its parts in the 3D view.</p>
+    <div class="callout warn"><b>Illustrative</b>This order is read from the 3D model. It is not a Vac-Con procedure. Vac-Con has not supplied install steps, torque values or service intervals for this demo.</div>
+    <div class="stepnav"><button class="btn ghost" id="prev">Back</button><span class="count" id="count">Press Start to begin</span><button class="btn primary" id="next">Start</button></div>
+    <div class="progress"><i id="prog"></i></div>
+    <ol class="steps" id="steps"></ol>
+   </section>
+  </div>
+ </div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Renders, made from the same file</h2>
+  <p class="sublede">Studio images made from the same 3D asset that runs the viewer, the parts finder and the assembly walk. No photo shoot needed. Change the model once and every image, page and AR view updates with it.</p>
+  <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section class="wrap flowsec">
+  <h2>One CAD file, the whole parts page</h2>
+  <div class="flow">
+    <div class="src"><b>Vac-Con's CAD</b><span>The Inventor assembly engineering already has.</span></div>
+    <div><b>Interactive 3D + AR</b><span>One optimized asset for the web viewer and AR.</span></div>
+    <div><b>Studio renders</b><span>Catalog images with no photo shoot.</span></div>
+    <div><b>Parts finder</b><span>Every part number, clickable on the model.</span></div>
+    <div><b>Assembly walk</b><span>Step-by-step views from the same model.</span></div>
+  </div>
+</section>
+
+<div id="arModal"><div class="box"><h3>See it in your space</h3><p>Scan with your phone's camera to open this page and place the 711-58067 assembly at full size in AR.</p><div id="arQR"></div><button class="btn ghost" id="arClose" style="width:100%">Close</button></div></div>
+<footer><div class="wrap"><b>VNTANA demonstration page, prepared for Vac-Con.</b> Not a Vac-Con website. Part numbers, descriptions and quantities come from the 711-58067 CAD files Vac-Con shared; assembly steps are illustrative; colors are estimates; no prices are shown.</div></footer>
+
+<script>
+const BASE="https://api.vntana.com", ORG="DCicero", WS="vac-con";
+const UUID="3706edb6-0c8e-4705-b0f1-2d985ffc2b6e";   // 711-58067 Water Pump Assembly, Giant LP301A (DCicero / vac-con), Live Public, version 4
+const $=id=>document.getElementById(id);
+const viewer=$("viewer");
+
+/* ---------------- parts list: from Vac-Con's CAD (711-58067_bom_from_model_v1.csv) ---------------- */
+// kind = plain-English category (ours); desc = the description stored in Vac-Con's CAD file
+const BOM=[
+  {pn:"810-69405",kind:"Skid",desc:"WATER PUMP SKID",qty:1,cat:"Structure"},
+  {pn:"810-53295",kind:"Plate",desc:"PUMP BOX INTERNAL REINFORCEMENT PLATE",qty:1,cat:"Structure"},
+  {pn:"810-53293",kind:"Plate",desc:"EXTERNAL PUMP BOX REINFORCEMENT PLATE",qty:1,cat:"Structure"},
+  {pn:"810-53292",kind:"Plate",desc:"PUMP BOX EXTERNAL REINFORCEMENT SMALL PLATE",qty:1,cat:"Structure"},
+  {pn:"690-2068",kind:"Sub-assembly",desc:"VIBRATION ISOLATOR - WATER PUMP SKID",qty:6,cat:"Mounting"},
+  {pn:"690-2068_STUD SIDE",show:"690-2068",sub:1,kind:"Isolator part",desc:"Stud side",qty:6,cat:"Mounting"},
+  {pn:"690-2068_RUBBER BODY",show:"690-2068",sub:1,kind:"Isolator part",desc:"Rubber body",qty:6,cat:"Mounting"},
+  {pn:"690-2068_TAPPED SIDE",show:"690-2068",sub:1,kind:"Isolator part",desc:"Tapped side",qty:6,cat:"Mounting"},
+  {pn:"800-55878",kind:"Sub-assembly",desc:"WATER PUMP MOTOR MOUNT",qty:1,cat:"Mounting"},
+  {pn:"810-73744",sub:1,kind:"Plate",desc:"MOTOR MOUNT PLATE",qty:1,cat:"Mounting"},
+  {pn:"810-73752",sub:1,kind:"Bracket",desc:"WATER PUMP MOTOR BRACKET",qty:1,cat:"Mounting"},
+  {pn:"810-69431",kind:"Spacer",desc:"SPACER TUBE",qty:4,cat:"Mounting"},
+  {pn:"661-1416",kind:"Pump",desc:"WATER PUMP LP301-4000",qty:1,cat:"Pump & drive"},
+  {pn:"644-0273",kind:"Coupling",desc:"COUPLING 35mm BORE X 10mm KEY #14 SPLINE",qty:1,cat:"Pump & drive"},
+  {pn:"810-32987",kind:"Guard",desc:"GUARD",qty:1,cat:"Pump & drive"},
+  {pn:"601-0046",kind:"Bolt",desc:"HHCS 3/8-16 UNC X 1 GR 8 PLTD",qty:6,cat:"Hardware"},
+  {pn:"601-0103",kind:"Bolt",desc:"HHCS M12-1.75-25MM GR8.8-PLTD",qty:4,cat:"Hardware"},
+  {pn:"601-0186",kind:"Bolt",desc:"HHCS 1/2-13 UNC X 1.75 GR 8 PLTD",qty:8,cat:"Hardware"},
+  {pn:"601-0565",kind:"Bolt",desc:"HHCS 1/4-20 UNC X 1.25 GR 8 PLTD",qty:3,cat:"Hardware"},
+  {pn:"602-0006",kind:"Locknut",desc:"LOCKNUT 3/8-16 UNC CRIMP GR C PLTD",qty:6,cat:"Hardware"},
+  {pn:"602-0007",kind:"Locknut",desc:"LOCKNUT 1/2-13 UNC CRIMP GR C PLTD",qty:8,cat:"Hardware"},
+  {pn:"602-0017",kind:"Locknut",desc:"LOCKNUT 1/4-20 UNC",qty:3,cat:"Hardware"},
+  {pn:"603-0001",kind:"Lock washer",desc:"LOCK WASHER 3/8 PLTD",qty:6,cat:"Hardware"},
+  {pn:"603-0003",kind:"Lock washer",desc:"LOCK WASHER 1/2 PLTD",qty:4,cat:"Hardware"},
+  {pn:"603-0058",kind:"Lock washer",desc:"WASHER LOCK M12",qty:4,cat:"Hardware"},
+  {pn:"603-0006",kind:"Flat washer",desc:"FLAT WASHER 1/2 USS PLTD",qty:24,cat:"Hardware"},
+  {pn:"603-0007",kind:"Flat washer",desc:"FLAT WASHER 3/8 USS PLTD",qty:24,cat:"Hardware"},
+  {pn:"603-0012",kind:"Flat washer",desc:"FLAT WASHER 1/4 USS PLTD",qty:6,cat:"Hardware"},
+  {pn:"603-0057",kind:"Flat washer",desc:"FLATWASHER - M12",qty:8,cat:"Hardware"},
+];
+BOM.forEach(r=>{ if(!r.show) r.show=r.pn; });
+const ROW=Object.fromEntries(BOM.map(r=>[r.pn,r]));
+const HW=BOM.filter(r=>r.cat==="Hardware").map(r=>r.pn);
+
+/* features on the Product tab, each tied to parts */
+const FEATURES=[
+  {t:"Giant LP301 pump",d:"Vac-Con part 661-1416, mounted as one unit on the skid.",parts:["661-1416"]},
+  {t:"Vibration-isolated skid",d:"Six 690-2068 isolators (stud side, rubber body, tapped side) between the skid and the pump box.",parts:["690-2068"]},
+  {t:"Reinforced pump box mounting",d:"Internal and external reinforcement plates where the skid mounts.",parts:["810-53295","810-53293","810-53292"]},
+  {t:"Motor mount and coupling",d:"Mount plate, bracket and spacer tubes, with a 35 mm bore spline coupling to the pump shaft.",parts:["800-55878","810-69431","644-0273"]},
+  {t:"Shaft guard",d:"Guard 810-32987 covers the coupling.",parts:["810-32987"]},
+];
+$("features").innerHTML=FEATURES.map((f,i)=>`<li data-i="${i}"><span class="dot">${i+1}</span><div><b>${f.t}</b><span>${f.d}</span></div></li>`).join("");
+const SPECS=[["Assembly","711-58067 Water Pump Assembly"],["Pump","Giant LP301 (Vac-Con 661-1416, WATER PUMP LP301-4000)"],["Coupling","35 mm bore, 10 mm key, #14 spline (644-0273)"],
+  ["Vibration isolators","6 (690-2068)"],["Line items in the parts list","29"],["Parts placed in the assembly","152"],["Approx. size (W x L x H)","21 x 32 x 13 in (0.53 x 0.82 x 0.34 m)"]];
+$("specTable").innerHTML=SPECS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+
+/* ---------------- assembly walk (illustrative, read from the model) ---------------- */
+const STEPS=[
+  {t:"Start with the skid",s:"810-69405",parts:["810-69405"],b:"The fabricated water pump skid is the base everything else bolts to."},
+  {t:"Reinforce the pump box",s:"Three plates",parts:["810-53295","810-53293","810-53292"],b:"Internal and external reinforcement plates sit where the skid mounts to the pump box."},
+  {t:"Set the vibration isolators",s:"6 x 690-2068",parts:["690-2068"],b:"Six isolators carry the skid. Each one is a stud side, a rubber body and a tapped side."},
+  {t:"Build the motor mount",s:"800-55878 + spacer tubes",parts:["800-55878","810-69431"],b:"The motor mount plate and bracket, set off by four spacer tubes."},
+  {t:"Mount the pump",s:"661-1416",parts:["661-1416"],b:"The Giant LP301 pump goes on the skid as one unit."},
+  {t:"Fit the coupling and guard",s:"644-0273, 810-32987",parts:["644-0273","810-32987"],b:"The spline coupling connects to the pump shaft, and the guard covers it."},
+  {t:"Hardware",s:"14 part numbers, 114 pieces",parts:HW,b:"Grade 8 and metric cap screws, crimp locknuts, and lock and flat washers hold it all together. Click a part number to find it in the parts list."},
+];
+let cur=-1;
+function renderSteps(){
+  $("steps").innerHTML=STEPS.map((s,i)=>{ const st=i===cur?"on":(i<cur?"done":"");
+    return `<li class="${st}" data-i="${i}"><div class="sh"><span class="num">${i+1}</span><span class="tt">${s.t}<span class="ol-sub">${s.s}</span></span></div>
+      <div class="body">${s.b}<div class="pns">${s.parts.map(p=>`<span data-pn="${p}">${p}</span>`).join("")}</div></div></li>`; }).join("");
+  $("count").textContent=cur<0?"Press Start to begin":`Step ${cur+1} of ${STEPS.length}`;
+  $("prog").style.width=cur<0?"0":`${((cur+1)/STEPS.length)*100}%`;
+  $("prev").disabled=cur<=0;
+  $("next").textContent=cur<0?"Start":(cur>=STEPS.length-1?"Done":"Next");
+  const on=$("steps").querySelector("li.on"); if(on) try{on.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(_){}
+}
+renderSteps();
+
+/* ---------------- viewer glue: find parts by name in the public sceneGraph ---------------- */
+// node names are "<part number>:<instance>"; strip the instance, the CAD suffixes and Blender ".001" copies
+const pnOf=s=>s.replace(/\.\d+$/,"").replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim();
+let ready=false, leaves=[], byPn={}, leafInfo={};
+function walkSG(){ const sg=viewer.sceneGraph, out=[];
+  if(sg)(function w(n,path){ const p=n.name?[...path,n.name]:path;
+    if((n.type==="mesh"||n.type==="primitive")&&!(n.children||[]).some(c=>c.type==="primitive")) out.push({uuid:n.uuid,segs:p});
+    (n.children||[]).forEach(c=>w(c,p)); })(sg,[]);
+  return out; }
+function buildIndex(tries){
+  const f=walkSG();
+  if(!f.length){ if(tries>0) setTimeout(()=>buildIndex(tries-1),400); return; }
+  leaves=f; byPn={}; leafInfo={};
+  f.forEach(l=>{ const pns=[...new Set(l.segs.map(pnOf))].filter(p=>ROW[p]);
+    pns.forEach(p=>(byPn[p]=byPn[p]||[]).push(l.uuid));
+    const top=pns.find(p=>!ROW[p].sub)||pns[0];
+    const inner=l.segs.find(s=>/^PUMP_/.test(s));
+    leafInfo[l.uuid]={top,inner}; });
+  ready=true; window.__vc={byPn,leaves,leafInfo};
+  applyTabState();
+}
+const uuidsFor=pns=>[...new Set(pns.flatMap(p=>byPn[p]||[]))];
+function clearFx(){ try{["glow","outline","highlight","dim"].forEach(e=>viewer.clearEffect(e));}catch(_){} }
+function highlight(pns,{dim=true,focus=true}={}){
+  clearFx(); if(!ready||!pns||!pns.length) return;
+  const hit=new Set(uuidsFor(pns));
+  try{ hit.forEach(u=>viewer.setEffect(u,"highlight","outline"));
+       if(dim) leaves.forEach(l=>{ if(!hit.has(l.uuid)) viewer.setEffect(l.uuid,"dim"); }); }catch(_){}
+  if(focus) try{ viewer.focusNodes&&viewer.focusNodes([...hit]); }catch(_){}
+}
+function home(){ clearFx(); try{ viewer.centerCamera(); }catch(_){} }
+
+/* ---------------- tabs ---------------- */
+let tab="product";
+function setTab(t){
+  tab=t;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+  if(t!=="product") setMode("3d");
+  try{ const sp=new URLSearchParams(location.search); if(t==="product") sp.delete("tab"); else sp.set("tab",t);
+       const qs=sp.toString(); history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")); }catch(_){}
+  applyTabState();
+}
+function applyTabState(){
+  document.querySelectorAll(".features li,#bom tr").forEach(e=>e.classList.remove("on","sel"));
+  $("partcard").classList.remove("show"); selRow=null;
+  if(!ready) return;
+  if(tab==="product"){ home(); $("hint").textContent="Drag to orbit · click a feature to see it on the model"; }
+  if(tab==="parts"){ home(); $("hint").textContent="Click a part on the model or in the list"; }
+  if(tab==="service") goStep(cur);
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$("heroParts").onclick=e=>{ e.preventDefault(); setTab("parts"); document.querySelector(".tabs").scrollIntoView({behavior:"smooth"}); };
+
+$("features").addEventListener("click",e=>{ const li=e.target.closest("li"); if(!li) return;
+  const on=li.classList.contains("on"); document.querySelectorAll(".features li").forEach(x=>x.classList.remove("on"));
+  if(on){ home(); return; } li.classList.add("on"); const f=FEATURES[+li.dataset.i];
+  setMode("3d"); highlight(f.parts); $("hint").textContent=f.t; });
+
+/* ---------------- parts tab ---------------- */
+let selRow=null, cat="All";
+const CATS=["All","Structure","Mounting","Pump & drive","Hardware"];
+function renderFilters(){ $("filters").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${c}</button>`).join(""); }
+$("filters").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; cat=b.dataset.c; renderFilters(); renderBom($("search").value); });
+function renderBom(f){ f=(f||"").toLowerCase();
+  $("bom").innerHTML=BOM.filter(r=>(cat==="All"||r.cat===cat)&&(!f||r.show.toLowerCase().includes(f)||r.desc.toLowerCase().includes(f)||r.kind.toLowerCase().includes(f)))
+    .map(r=>`<tr class="${r.sub?"sub":""}${r.pn===selRow?" sel":""}" data-pn="${r.pn}"><td class="pn">${r.show}</td><td>${r.desc}<span class="kind">${r.kind}</span></td><td class="q">${r.qty}</td></tr>`).join("")
+    || `<tr><td colspan="3" style="color:var(--muted)">No parts match.</td></tr>`; }
+renderFilters(); renderBom("");
+function selectRow(pn){
+  const r=ROW[pn]; if(!r) return;
+  if(tab!=="parts") setTab("parts");
+  selRow=pn;
+  document.querySelectorAll("#bom tr").forEach(tr=>tr.classList.toggle("sel",tr.dataset.pn===pn));
+  const parent=r.sub?BOM.find(b=>!b.sub&&BOM.indexOf(b)<BOM.indexOf(r)&&b.kind==="Sub-assembly"&&BOM.slice(BOM.indexOf(b)+1,BOM.indexOf(r)+1).every(x=>x.sub)):null;
+  const pumpNote=pn==="661-1416"?`<div class="pnote">Sold as one assembly. The pieces you see inside it in 3D are for reference only.</div>`:"";
+  $("partcard").innerHTML=`<button class="close" id="pcX" aria-label="Close">&times;</button><div class="pnum">${r.show}</div><h4>${r.desc}</h4>
+    <dl class="grid"><dt>Type</dt><dd>${r.kind}${parent?` (part of ${parent.pn})`:""}</dd><dt>Qty</dt><dd>${r.qty} in this assembly</dd><dt>Used in</dt><dd>711-58067 Water Pump Assembly</dd></dl>${pumpNote}
+    <div class="row"><a class="btn primary" href="#" onclick="return false">Request a Quote</a><a class="btn ghost" href="#" onclick="return false">Find a Dealer</a></div>`;
+  $("partcard").classList.add("show");
+  $("pcX").onclick=()=>{ $("partcard").classList.remove("show"); selRow=null; home(); document.querySelectorAll("#bom tr").forEach(tr=>tr.classList.remove("sel")); };
+  try{ $("partcard").scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(_){}
+  highlight([pn]); $("hint").textContent=`${r.show} · ${r.qty} in this assembly`;
+}
+$("bom").addEventListener("click",e=>{ const tr=e.target.closest("tr[data-pn]"); if(tr) selectRow(tr.dataset.pn); });
+$("search").addEventListener("input",e=>renderBom(e.target.value));
+
+/* click and hover on the model */
+viewer.addEventListener("object-select",e=>{
+  const hit=((e.detail&&e.detail.intersections)||[])[0]; const li=hit&&leafInfo[hit.uuid]; if(!li||!li.top) return;
+  if(tab==="parts") selectRow(li.top);
+});
+let lastPtr=null, hoverPn=null;
+viewer.addEventListener("pointermove",e=>{ lastPtr=e; });
+viewer.addEventListener("object-hover",e=>{
+  const tip=$("tip"); const hit=((e.detail&&e.detail.intersections)||[])[0];
+  const li=hit&&leafInfo[hit.uuid]; const r=li&&li.top&&ROW[li.top];
+  if(tab!=="parts"||!r){ tip.style.display="none"; viewer.style.cursor=""; if(hoverPn&&!selRow){ hoverPn=null; clearFx(); } return; }
+  viewer.style.cursor="pointer";
+  if(!selRow&&hoverPn!==r.pn){ hoverPn=r.pn; highlight([r.pn],{dim:false,focus:false}); }
+  const inner=li.inner?`<small>Inside the pump: ${li.inner.replace(/^PUMP_/,"").replace(/_\d+$/,"").replace(/_/g," ").toLowerCase()} (reference only)</small>`:"";
+  tip.innerHTML=`<b>${r.show}</b> ${r.kind}<small>${r.desc} · qty ${r.qty} · click for details</small>${inner}`;
+  const pe=(e.detail&&e.detail.originalEvent)||lastPtr; if(!pe) return;
+  const box=viewer.getBoundingClientRect(); const x=pe.clientX-box.left, y=pe.clientY-box.top;
+  tip.style.display="block"; tip.style.left=Math.min(x+14,box.width-250)+"px"; tip.style.top=Math.max(y-52,6)+"px";
+});
+viewer.addEventListener("pointerleave",()=>{ $("tip").style.display="none"; if(hoverPn&&!selRow){ hoverPn=null; clearFx(); } });
+
+/* ---------------- assembly walk ---------------- */
+function goStep(i){
+  cur=Math.max(-1,Math.min(STEPS.length-1,i));
+  if(cur<0){ home(); $("hint").textContent="Press Start to walk through the assembly"; renderSteps(); return; }
+  highlight(STEPS[cur].parts); $("hint").textContent=`Step ${cur+1}: ${STEPS[cur].t}`; renderSteps();
+}
+$("next").onclick=()=>goStep(cur>=STEPS.length-1?-1:cur+1);
+$("prev").onclick=()=>goStep(cur-1);
+$("steps").addEventListener("click",e=>{
+  const p=e.target.closest(".pns span"); if(p){ selectRow(p.dataset.pn); return; }
+  const sh=e.target.closest(".sh"); if(sh) goStep(+sh.parentElement.dataset.i); });
+$("resetBtn").onclick=()=>{ if(tab==="service"){ goStep(-1); } else applyTabState(); };
+
+/* ---------------- renders ---------------- */
+const RENDERS=[["hero","Hero, three-quarter"],["shaft-side","Shaft side"],["motor-mount","Motor mount and coupling"],["pump-closeup","Giant LP301 pump close-up"]];
+$("gallery").innerHTML=RENDERS.map(([k,c],i)=>`<figure data-i="${i}"><img src="assets/vaccon/render_${k}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("");
+$("thumbs").innerHTML=RENDERS.map(([k,c],i)=>`<img data-i="${i}" src="assets/vaccon/render_${k}.jpg" alt="${c}">`).join("");
+function showRender(i){ $("renderImg").src=`assets/vaccon/render_${RENDERS[i][0]}.jpg`; $("thumbs").querySelectorAll("img").forEach(t=>t.classList.toggle("on",+t.dataset.i===i)); }
+$("thumbs").addEventListener("click",e=>{ const t=e.target.closest("img"); if(t) showRender(+t.dataset.i); });
+$("gallery").addEventListener("click",e=>{ const f=e.target.closest("figure"); if(!f) return; setTab("product"); setMode("renders"); showRender(+f.dataset.i); window.scrollTo({top:0,behavior:"smooth"}); });
+function setMode(m){
+  document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));
+  $("ovRenders").classList.toggle("show",m==="renders");
+  if(m==="renders"&&!$("renderImg").src) showRender(0);
+}
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+/* ---------------- AR ---------------- */
+$("arLink").onclick=()=>{ setMode("3d");
+  const mobile=matchMedia("(pointer:coarse)").matches;
+  try{ if(mobile&&viewer.startAR){ viewer.startAR(); return false; } }catch(_){}
+  const url=location.origin+location.pathname+"?ar=1";
+  $("arQR").innerHTML=""; try{ new QRCode($("arQR"),{text:url,width:200,height:200,correctLevel:QRCode.CorrectLevel.M}); }catch(_){ $("arQR").textContent=url; }
+  $("arModal").classList.add("show"); return false; };
+$("arClose").onclick=()=>$("arModal").classList.remove("show");
+$("arModal").onclick=e=>{ if(e.target.id==="arModal") $("arModal").classList.remove("show"); };
+if(new URLSearchParams(location.search).get("ar")==="1"&&matchMedia("(pointer:coarse)").matches){
+  $("arGo").style.display="flex"; $("arGo").onclick=()=>{ try{ viewer.startAR(); }catch(_){}; $("arGo").style.display="none"; }; }
+
+/* ---------------- load the model from the VNTANA public API ---------------- */
+let inited=false;
+function initViewer(){ if(inited||!viewer.sceneGraph) return; inited=true; $("loading").classList.add("hidden"); buildIndex(150); }
+viewer.addEventListener("progress",e=>{ const p=e.detail&&e.detail.progress; if(e.detail&&e.detail.source!=="environment"&&p!=null) $("pct").textContent=Math.round(p*100)+"%"; });
+viewer.addEventListener("load",initViewer);
+fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.ok?r.json():null).then(p=>{
+  const m=((p&&p.response&&p.response.asset)||{}).models||[];
+  const g=m.find(x=>(x.conversionFormat??x.type)==="GLB"), z=m.find(x=>(x.conversionFormat??x.type)==="USDZ");
+  if(!g){ $("loading").querySelector("p").textContent="Model is not available"; return; }
+  const url=b=>`${BASE}/assets/products/${UUID}/organizations/${ORG}/clients/${WS}/${b}`;
+  if(z) try{ viewer.usdzSrc=url(z.modelBlobId); }catch(_){}
+  viewer.src=url(g.modelBlobId); $("glbLink").href=url(g.modelBlobId);
+  let polls=0; const t=setInterval(()=>{ if(inited||polls++>240) clearInterval(t); else if(viewer.sceneGraph&&viewer.sceneGraph.children&&viewer.sceneGraph.children.length) initViewer(); },500);
+}).catch(e=>{ $("loading").querySelector("p").textContent="Could not load the model"; console.error(e); });
+
+const q=new URLSearchParams(location.search).get("tab"); if(q&&["parts","service"].includes(q)) setTab(q);
+</script>
+</body>
+</html>
