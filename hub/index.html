@@ -71,6 +71,12 @@
  <div id="compact"></div>
  <table id="fulltable"><tr><th>Page</th><th>What it is</th><th>Updated</th><th>Live UUIDs</th><th>Note</th></tr>
  <tr class="keep">
+      <td><a href="/cad-story.html" target="_blank">cad-story.html</a><div class="grp">Sales story</div></td>
+      <td><b>Interactive story: "From CAD to everything" (replaces jumping between demos/PowerPoint).</b> 14 click-through steps in 4 chapters (Design / The CAD hub / Sell / Support) around ONE live viewer of the Vac-Con pump. Design: screenshot-and-email pain, V1 native CAD, example comment pins, approval status flow. Hub: V1/V2/V3 version flips (buttons), formats/APIs. Sell: renders, platform hotspots + AR QR, publish destinations. Support: click a part to get its number, auto-playing assembly steps. Close slide. VNTANA brand (blue #4B61F9, black header, official logo PNG). Presenter notes toggle (N), arrow keys, deep links ?step=N.</td>
+      <td class="d">2026-12-17</td>
+      <td class="u"><code>3706edb6-0c8e-4705-b0f1-2d985ffc2b6e</code> (V3 from the public API). V1 and V2 web GLBs are hosted in assets/vaccon/ (711-58067_version1_web.glb, _version2_web.glb) because only the current version is served publicly. All 3 versions share one scene frame, so hotspot positions work on each.</td>
+      <td class="n">No password. Swap-the-model later: change UUID + VERS + BOM at the top of the script. Example content (email thread, comment pins, assembly steps) is labelled as illustrative on the page.</td></tr>
+ <tr class="keep">
       <td><a href="/vaccon.html" target="_blank">vaccon.html</a><div class="grp">Vac-Con</div></td>
       <td><b>Vac-Con parts page demo: 711-58067 Water Pump Assembly (Giant LP301A).</b> Northline-style page (Product / Replacement Parts / How It Goes Together) in Vac-Con's look (Poppins, red #EE3A43, navy, black header; text wordmark, not their logo). One custom viewer for all tabs, built on the documented API: sceneGraph names to part numbers, setEffect highlight + dim, focusNodes to frame. Parts list = Vac-Con's 29 CAD line items with quantities, searchable and filterable; click a part on the model or in the list. Assembly walk is 7 illustrative steps read from the model (labelled, no Vac-Con procedure). Pump internals show as "reference only" on hover. No prices. Renders band uses the 4 Cycles renders.</td>
       <td class="d">2026-12-17</td>
