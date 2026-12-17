@@ -441,26 +441,34 @@ $("features").addEventListener("click",e=>{ const li=e.target.closest("li"); if(
   if(on){ home(); return; } li.classList.add("on"); const f=FEATURES[+li.dataset.i];
   setMode("3d"); highlight(f.parts); $("hint").textContent=f.t; });
 
-/* ---------------- hotspots (Product tab): one per feature, positions picked on each part's surface in the GLB ---------------- */
-const HOTSPOTS=[   // positions in the served GLB's scene frame (its root carries a -0.0513, -0.1252, 0.0608 m offset)
-  {f:0,pos:"0.1428m 0.16m -0.0924m"},   // pump crankcase
-  {f:1,pos:"0.1995m -0.0732m 0.4098m"},   // vibration isolator 690-2068:6, rubber body
-  {f:2,pos:"0.2067m -0.098m -0.1592m"},   // internal reinforcement plate, front edge
-  {f:3,pos:"0.2028m 0.0239m 0.2637m"},   // motor mount bracket
-  {f:4,pos:"0.1788m 0.1764m 0.1639m"},   // guard
-];
-HOTSPOTS.forEach((h,i)=>{ const f=FEATURES[h.f];
-  const el=document.createElement("vntana-hotspot"); el.setAttribute("position",h.pos);
-  el.innerHTML=`<div class="hs"><div class="pin">${i+1}</div><div class="hcard"><b>${f.t}</b>${f.d}<br><code>${f.parts.join(" · ")}</code></div></div>`;
-  const hs=el.querySelector(".hs");
-  hs.addEventListener("click",e=>{ e.stopPropagation(); const was=hs.classList.contains("open");
-    document.querySelectorAll(".hs.open").forEach(x=>{ x.classList.remove("open"); x.closest("vntana-hotspot").style.zIndex=""; });
-    document.querySelectorAll(".features li").forEach(x=>x.classList.toggle("on",!was&&+x.dataset.i===h.f));
-    if(was){ clearFx(); $("hint").textContent="Drag to orbit · click a feature to see it on the model"; return; }
-    hs.classList.add("open"); el.style.zIndex="50";
-    const r=hs.getBoundingClientRect(), sb=viewer.getBoundingClientRect(); hs.classList.toggle("flip",r.left-sb.left>sb.width*0.55); hs.classList.toggle("up",r.top-sb.top>sb.height*0.55);
-    highlight(f.parts,{dim:false,focus:false}); $("hint").textContent=f.t; });   // no ghosting: the viewer hides pins that sit on dimmed parts
-  viewer.appendChild(el); });
+/* ---------------- hotspots (Product tab): authored on the VNTANA asset, loaded from the public API ----------------
+   Edit or move them on the platform; the page picks up the new position and text on reload.
+   Only hotspots with a bold title are shown (skips stray test pins). A title that matches a feature also lights up its parts. */
+function loadHotspots(){
+  fetch(`${BASE}/hotspots/search/organizations/${ORG}/clients/${WS}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productUuid:UUID,page:1,size:50})})
+   .then(r=>r.json()).then(j=>{
+    const rows=((j.response||{}).grid||[]).map(h=>{ let dims={}; try{ dims=JSON.parse((h.config&&h.config.dimensions)||h.dimensions||"{}"); }catch(_){}
+      const tmp=document.createElement("div"); tmp.innerHTML=h.text||""; const bEl=tmp.querySelector("b,strong"); if(!bEl||!dims.position) return null;
+      const title=bEl.textContent.trim(); bEl.remove(); const body=(tmp.textContent||"").trim();
+      const fi=FEATURES.findIndex(f=>f.t.toLowerCase()===title.toLowerCase());
+      return {title,body,dims,fi}; }).filter(Boolean)
+      .sort((a,b)=>(a.fi<0?99:a.fi)-(b.fi<0?99:b.fi));
+    rows.forEach((h,i)=>{ const f=h.fi>=0?FEATURES[h.fi]:null;
+      const el=document.createElement("vntana-hotspot"); el.setAttribute("position",h.dims.position); if(h.dims.normal) el.setAttribute("normal",h.dims.normal);
+      el.innerHTML=`<div class="hs"><div class="pin">${i+1}</div><div class="hcard"><b>${h.title}</b>${h.body}</div></div>`;
+      const hs=el.querySelector(".hs");
+      hs.addEventListener("click",e=>{ e.stopPropagation(); const was=hs.classList.contains("open");
+        document.querySelectorAll(".hs.open").forEach(x=>{ x.classList.remove("open"); x.closest("vntana-hotspot").style.zIndex=""; });
+        document.querySelectorAll(".features li").forEach(x=>x.classList.toggle("on",!was&&f&&+x.dataset.i===h.fi));
+        if(was){ clearFx(); $("hint").textContent="Drag to orbit · click a feature to see it on the model"; return; }
+        hs.classList.add("open"); el.style.zIndex="50";
+        const r=hs.getBoundingClientRect(), sb=viewer.getBoundingClientRect(); hs.classList.toggle("flip",r.left-sb.left>sb.width*0.55); hs.classList.toggle("up",r.top-sb.top>sb.height*0.55);
+        if(f) highlight(f.parts,{dim:false,focus:false}); else clearFx();   // no ghosting: the viewer hides pins that sit on dimmed parts
+        $("hint").textContent=h.title; });
+      viewer.appendChild(el); });
+  }).catch(()=>{});
+}
+loadHotspots();
 document.addEventListener("click",e=>{ if(!e.target.closest(".hs")) document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open")); });
 
 /* ---------------- parts tab ---------------- */
