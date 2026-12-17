@@ -92,6 +92,14 @@
   .features li:hover{background:#fafbfc}.features li.on{background:#fff4f4}
   .features .dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:.66rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
   .features b{display:block;font-weight:600}.features span{color:var(--muted);font-size:.78rem}
+  table.dl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.2rem}
+  table.dl th{text-align:left;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.4rem .35rem;border-bottom:2px solid var(--line)}
+  table.dl td{padding:.5rem .35rem;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.dl td.f{font-weight:700;white-space:nowrap}table.dl td.f small{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.66rem;color:var(--muted);font-weight:500}
+  table.dl td.u{color:#3d434b;font-size:.76rem}table.dl td.z{color:var(--muted);font-size:.74rem;white-space:nowrap}
+  table.dl td.a{text-align:right}table.dl .btn{padding:.35rem .7rem;font-size:.72rem;white-space:nowrap}
+  table.dl tr.req td.z{font-style:italic}
+  .docs{margin-top:.7rem}
   table.spec{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.4rem}
   table.spec td{padding:.45rem .3rem;border-bottom:1px solid var(--line)}
   table.spec td:first-child{color:var(--muted);width:48%}
@@ -228,10 +236,9 @@
       <a class="btn primary" href="#" onclick="return false">Find a Dealer</a>
       <a class="btn ghost" href="#" onclick="return false">Request a Quote</a>
     </div>
-    <div class="docs">
-      <a href="#" id="glbLink" target="_blank" rel="noopener">Download 3D model (GLB)</a>
-      <a href="#" id="arLink" onclick="return false">View in your space (AR)</a>
-      <a href="#" onclick="return false" title="Demo placeholder">Parts manual (PDF)</a>
+    <div class="sec"><h3 class="sub">Downloads</h3>
+      <table class="dl"><thead><tr><th>Format</th><th>Use it for</th><th>Size</th><th></th></tr></thead><tbody id="dlTable"></tbody></table>
+      <div class="docs"><a href="#" id="arLink" onclick="return false">View in your space (AR)</a><a href="#" onclick="return false" title="Demo placeholder">Parts manual (PDF)</a></div>
     </div>
     <ul class="features" id="features"></ul>
     <div class="sec"><h3 class="sub">Specifications</h3>
@@ -515,6 +522,23 @@ function setMode(m){
 }
 document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 
+/* ---------------- downloads ---------------- */
+// GLB / USDZ / FBX are the platform's own conversions of the asset; the Blender file is the material build (vac-con/blend); STEP and IGES: no file yet, shown as request-only
+const DL=[
+  {f:"GLB",x:".glb",u:"Web, Android AR, most 3D tools",z:"24.3 MB",k:"GLB"},
+  {f:"USDZ",x:".usdz",u:"iPhone and iPad AR",z:"23.1 MB",k:"USDZ"},
+  {f:"FBX",x:".fbx",u:"Animation and game engines",z:"14.1 MB",k:"FBX"},
+  {f:"Blender",x:".blend",u:"Scene with materials, for renders",z:"16.4 MB",href:"assets/vaccon/711-58067_water-pump-assembly.blend"},
+  {f:"STEP",x:".stp",u:"Engineering CAD, any CAD system",z:"On request"},
+  {f:"IGES",x:".igs",u:"Engineering CAD, older systems",z:"On request"},
+];
+function renderDl(models){
+  $("dlTable").innerHTML=DL.map(d=>{ const m=d.k&&(models||[]).find(x=>(x.conversionFormat??x.type)===d.k);
+    const href=d.href||(m?`${BASE}/assets/products/${UUID}/organizations/${ORG}/clients/${WS}/${m.modelBlobId}`:"");
+    const btn=d.z==="On request"?`<a class="btn ghost" href="#" onclick="return false">Request</a>`:(href?`<a class="btn primary" href="${href}" download="711-58067_water-pump-assembly${d.x}" target="_blank" rel="noopener">Download</a>`:`<span class="z">Loading</span>`);
+    return `<tr class="${d.z==="On request"?"req":""}"><td class="f">${d.f}<small>${d.x}</small></td><td class="u">${d.u}</td><td class="z">${d.z}</td><td class="a">${btn}</td></tr>`; }).join(""); }
+renderDl([]);
+
 /* ---------------- AR ---------------- */
 $("arLink").onclick=()=>{ setMode("3d");
   const mobile=matchMedia("(pointer:coarse)").matches;
@@ -538,7 +562,7 @@ fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.o
   if(!g){ $("loading").querySelector("p").textContent="Model is not available"; return; }
   const url=b=>`${BASE}/assets/products/${UUID}/organizations/${ORG}/clients/${WS}/${b}`;
   if(z) try{ viewer.usdzSrc=url(z.modelBlobId); }catch(_){}
-  viewer.src=url(g.modelBlobId); $("glbLink").href=url(g.modelBlobId);
+  viewer.src=url(g.modelBlobId); renderDl(m);
   let polls=0; const t=setInterval(()=>{ if(inited||polls++>240) clearInterval(t); else if(viewer.sceneGraph&&viewer.sceneGraph.children&&viewer.sceneGraph.children.length) initViewer(); },500);
 }).catch(e=>{ $("loading").querySelector("p").textContent="Could not load the model"; console.error(e); });
 
