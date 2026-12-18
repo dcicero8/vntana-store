@@ -145,6 +145,25 @@
   .partcard .row .btn{padding:.45rem .75rem;font-size:.74rem}
   .partcard .close{float:right;border:0;background:none;font-size:1.1rem;color:var(--muted);cursor:pointer;line-height:1}
   .partcard .pnote{font-size:.74rem;color:var(--muted);margin-top:.5rem;line-height:1.45}
+  .partcard .ordr{margin-top:.7rem;border-top:1px dashed var(--line);padding-top:.6rem}
+  .partcard .ordr .ex{float:right;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:3px;padding:.05rem .35rem}
+  .partcard .stock{font-weight:700}.partcard .stock.in{color:var(--ok)}.partcard .stock.lo{color:#b45309}
+  .partcard .bomsrc{font-size:.7rem;color:var(--muted);margin-top:.45rem;font-family:ui-monospace,Menlo,monospace}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+  .qty button{border:0;background:#fff;width:28px;height:30px;cursor:pointer;font-size:.9rem}.qty span{min-width:28px;text-align:center;font-weight:700;font-size:.8rem}
+  .order{display:none;border:1px solid var(--line);border-radius:4px;margin:.2rem 0 .9rem;background:#fff}
+  .order.show{display:block}
+  .order .oh{display:flex;align-items:center;gap:.5rem;padding:.55rem .75rem;background:#f1f4fa;border-bottom:1px solid var(--line);font-size:.8rem}
+  .order .oh b{font-weight:700}.order .oh span{color:var(--muted)}.order .oh .btn{margin-left:auto;padding:.4rem .75rem;font-size:.72rem}
+  .order .ol{display:flex;gap:.6rem;padding:.4rem .75rem;border-bottom:1px solid var(--line);font-size:.76rem;align-items:center}
+  .order .ol:last-child{border-bottom:0}.order .ol code{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--red)}
+  .order .ol .d{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.order .ol .x{border:0;background:none;color:var(--muted);cursor:pointer}
+  .order .sent{padding:.55rem .75rem;font-size:.76rem;color:var(--ok);font-weight:600}
+  .linkflow{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.9rem}
+  .linkflow div{position:relative;border-top:3px solid var(--line);padding:.5rem 1rem 0 0}
+  .linkflow div:not(:last-child)::after{content:"\2192";position:absolute;right:.15rem;top:.4rem;color:#b5bac2}
+  .linkflow .src{border-top-color:var(--red)}.linkflow b{display:block;font-size:.76rem}.linkflow span{font-size:.68rem;color:var(--muted);line-height:1.4}
+  #explBtn.on{color:var(--red);font-weight:700}
   /* steps */
   .stepnav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.9rem 0 .9rem}
   .stepnav .count{font-size:.76rem;color:var(--muted);font-weight:600}
@@ -201,7 +220,7 @@
   /* Product tab = the platform's out-of-the-box embed (hotspots, camera, explode all come from the platform as authored) */
   #embed{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#fff;display:block}
   body.not-product #embed{display:none}
-  body:not(.not-product) #loading,body:not(.not-product) #arGo,body:not(.not-product) #resetBtn{display:none}
+  body:not(.not-product) #explBtn,body:not(.not-product) #loading,body:not(.not-product) #arGo,body:not(.not-product) #resetBtn{display:none}
   .features li{cursor:default}.features li:hover{background:none}
 </style>
 </head>
@@ -255,7 +274,7 @@
     </div>
     <div class="foot">
       <span class="hint" id="hint">Drag to orbit &middot; scroll to zoom</span>
-      <button class="linkbtn" id="resetBtn">Reset view</button>
+      <button class="linkbtn" id="explBtn">Exploded view</button><button class="linkbtn" id="resetBtn">Reset view</button>
     </div>
    </div>
   </div>
@@ -273,7 +292,7 @@
     </div>
     <div class="sec"><h3 class="sub">Downloads</h3>
       <table class="dl"><thead><tr><th>Format</th><th>Use it for</th><th>Size</th><th></th></tr></thead><tbody id="dlTable"></tbody></table>
-      <div class="docs"><a href="#" id="arLink" onclick="return false">View in your space (AR)</a><a href="#" onclick="return false" title="Demo placeholder">Parts manual (PDF)</a></div>
+      <div class="docs"><a href="#" id="arLink" onclick="return false">View in your space (AR)</a><a href="#" onclick="return false" title="Demo placeholder">Parts manual (PDF), replaced by the Replacement Parts tab</a></div>
     </div>
     <ul class="features" id="features"></ul>
     <div class="sec"><h3 class="sub">Specifications</h3>
@@ -287,11 +306,14 @@
    <section class="panel" id="p-parts">
     <div class="eyebrow">Replacement Parts &middot; 711-58067</div>
     <h2 class="ttl">Find a part</h2>
-    <p class="lede">Click a part on the model or pick it from the list. It lights up in the 3D view with its Vac-Con part number and quantity.</p>
+    <p class="lede">Click a part on the model or pick it from the list. It lights up in the 3D view with its Vac-Con part number, stock and dealer. Use <b>Exploded view</b> under the model to pull the assembly apart and reach the inner parts.</p>
     <div class="partcard" id="partcard"></div>
+    <div class="order" id="order"></div>
     <input class="search" id="search" placeholder="Search by part number or description, e.g. 601-0186 or washer">
     <div class="filters" id="filters"></div>
     <div class="bomwrap"><table class="bom"><thead><tr><th>Part no.</th><th>Description</th><th style="text-align:right">Qty</th></tr></thead><tbody id="bom"></tbody></table></div>
+    <div class="linkflow"><div class="src"><b>CAD part</b><span>Part number and name stored in Vac-Con's Inventor file</span></div><div><b>BOM line</b><span>Same number, description and qty in the 711-58067 parts list</span></div><div><b>Dealer order</b><span>The line goes to the dealer or ERP as is, no retyping</span></div></div>
+    <div class="callout warn"><b>Example data</b>Dealer, stock and lead times are made up for this demo. Part numbers, descriptions and quantities are real, from Vac-Con's CAD.</div>
     <div class="callout note"><b>About the pump</b>The Giant LP301 pump is one Vac-Con part number (661-1416). The pieces inside it are shown in 3D for reference only and are not listed as separate parts here.</div>
    </section>
 
@@ -452,7 +474,7 @@ function setTab(t){
   tab=t; document.body.classList.toggle("not-product",t!=="product");
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
-  if(t!=="product") setMode("3d");
+  if(t!=="product") setMode("3d"); else if(exploded) setExpl(false);
   try{ const sp=new URLSearchParams(location.search); if(t==="product") sp.delete("tab"); else sp.set("tab",t);
        const qs=sp.toString(); history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")); }catch(_){}
   applyTabState();
@@ -518,7 +540,11 @@ function selectRow(pn){
   const pumpNote=pn==="661-1416"?`<div class="pnote">Sold as one assembly. The pieces you see inside it in 3D are for reference only.</div>`:"";
   $("partcard").innerHTML=`<button class="close" id="pcX" aria-label="Close">&times;</button><div class="pnum">${r.show}</div><h4>${r.desc}</h4>
     <dl class="grid"><dt>Type</dt><dd>${r.kind}${parent?` (part of ${parent.pn})`:""}</dd><dt>Qty</dt><dd>${r.qty} in this assembly</dd><dt>Used in</dt><dd>711-58067 Water Pump Assembly</dd></dl>${pumpNote}
-    <div class="row"><a class="btn primary" href="#" onclick="return false">Request a Quote</a><a class="btn ghost" href="#" onclick="return false">Find a Dealer</a></div>`;
+    <div class="ordr"><span class="ex">Example data</span><dl class="grid"><dt>Stock</dt><dd>${dealerInfo(r).stock}</dd><dt>Lead time</dt><dd>${dealerInfo(r).lead}</dd><dt>Dealer</dt><dd>${DEALER.name} · ${DEALER.where}<br><span style="color:var(--muted)">${DEALER.phone}</span></dd></dl>
+    <div class="row"><span class="qty"><button type="button" data-q="-1" aria-label="Less">&minus;</button><span id="pcQ">${r.qty}</span><button type="button" data-q="1" aria-label="More">+</button></span><button class="btn primary" type="button" id="pcAdd">${ORDER.has(r.pn)?"Update order":"Add to order"}</button><a class="btn ghost" href="#" onclick="return false">Call dealer</a></div>
+    <div class="bomsrc">BOM 711-58067 · line ${bomLine(r)} · ${r.show} · ${r.desc} · qty ${r.qty}</div></div>`;
+  $("pcAdd").onclick=()=>{ ORDER.set(r.pn,+$("pcQ").textContent); orderSent=false; renderOrder(); $("pcAdd").textContent="Update order"; };
+  $("partcard").querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{ $("pcQ").textContent=Math.max(1,+$("pcQ").textContent+ +b.dataset.q); });
   $("partcard").classList.add("show");
   $("pcX").onclick=()=>{ $("partcard").classList.remove("show"); selRow=null; home(); document.querySelectorAll("#bom tr").forEach(tr=>tr.classList.remove("sel")); };
   try{ $("partcard").scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(_){}
@@ -526,6 +552,29 @@ function selectRow(pn){
 }
 $("bom").addEventListener("click",e=>{ const tr=e.target.closest("tr[data-pn]"); if(tr) selectRow(tr.dataset.pn); });
 $("search").addEventListener("input",e=>renderBom(e.target.value));
+
+/* ordering: example dealer data (made up) + an order list built from BOM lines */
+const DEALER={name:"Example Equipment Co. (demo dealer)",where:"14 mi away",phone:"(555) 010-0142"};
+const bomLine=r=>BOM.filter(b=>!b.sub).indexOf(r)+1||`${BOM.filter(b=>!b.sub).indexOf(ROW[r.show])+1} (sub-part)`;
+function dealerInfo(r){
+  if(r.pn==="661-1416") return {stock:`<span class="stock lo">Ships from Vac-Con</span>`,lead:"5 to 7 business days"};
+  if(r.cat==="Hardware") return {stock:`<span class="stock in">In stock, 50+ at dealer</span>`,lead:"Same day pickup"};
+  const h=[...r.pn].reduce((a,c)=>a+c.charCodeAt(0),0)%3;
+  return h?{stock:`<span class="stock in">In stock, ${h+1} at dealer</span>`,lead:"Next day"}:{stock:`<span class="stock lo">Order from Vac-Con</span>`,lead:"3 to 5 business days"}; }
+const ORDER=new Map(); let orderSent=false;
+function renderOrder(){
+  const o=$("order"); o.classList.toggle("show",ORDER.size>0); if(!ORDER.size){ o.innerHTML=""; return; }
+  const n=[...ORDER.values()].reduce((a,b)=>a+b,0);
+  o.innerHTML=`<div class="oh"><b>Your parts order</b><span>${ORDER.size} line${ORDER.size>1?"s":""} · ${n} pcs</span><button class="btn primary" type="button" id="oSend" ${orderSent?"disabled":""}>${orderSent?"Sent":"Send to dealer"}</button></div>`+
+    [...ORDER].map(([pn,q])=>`<div class="ol" data-pn="${pn}"><code>${ROW[pn].show}</code><span class="d">${ROW[pn].desc}</span><b>×${q}</b><button class="x" type="button" aria-label="Remove">&times;</button></div>`).join("")+
+    (orderSent?`<div class="sent">&#10003; Sent to ${DEALER.name} with the BOM line for each part (demo, nothing was sent)</div>`:""); }
+$("order").addEventListener("click",e=>{ if(e.target.id==="oSend"){ orderSent=true; renderOrder(); return; }
+  const x=e.target.closest(".x"); if(x){ ORDER.delete(x.closest(".ol").dataset.pn); renderOrder(); return; }
+  const l=e.target.closest(".ol"); if(l) selectRow(l.dataset.pn); });
+let exploded=false;
+function setExpl(on){ exploded=on; $("explBtn").classList.toggle("on",on); $("explBtn").textContent=on?"Assemble":"Exploded view";
+  try{ viewer.setExplodedStrength(on?0.45:0); }catch(_){} }
+$("explBtn").onclick=()=>setExpl(!exploded);
 
 /* click and hover on the model */
 // a click on empty space (not a drag to orbit) clears the selection and resets the view
