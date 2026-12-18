@@ -32,8 +32,8 @@
   .split .top{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
   .split::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fff;clip-path:polygon(61.6% 0,62.4% 0,38.4% 100%,37.6% 100%)}
   .split .lbl{position:absolute;z-index:2;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .5rem;border-radius:3px}
-  .split .l1{left:.6rem;top:.6rem;background:rgba(255,255,255,.92);color:#2b3036;border:1px solid #d6d9de}
-  .split .l2{right:.6rem;bottom:.6rem;background:var(--red);color:#fff}
+  .split .l1{left:.6rem;top:.6rem;background:var(--red);color:#fff}
+  .split .l2{right:.6rem;bottom:.6rem;background:rgba(255,255,255,.92);color:#2b3036;border:1px solid #d6d9de}
   @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.split{max-width:420px}}
   .hero .kick{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
   .hero h1{font-size:2.4rem;font-weight:600;line-height:1.15;margin:.4rem 0 .6rem;max-width:640px}
@@ -112,6 +112,7 @@
   table.spec td{padding:.45rem .3rem;border-bottom:1px solid var(--line)}
   table.spec td:first-child{color:var(--muted);width:48%}
   table.spec td:last-child{font-weight:600;text-align:right}
+  .specsrc{font-size:.68rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
   .sec{margin-top:1.6rem}
   .callout{border-radius:4px;padding:.7rem .85rem;font-size:.8rem;line-height:1.5;margin-top:.8rem}
   .callout b{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
@@ -173,9 +174,10 @@
   .flowsec{padding:2.4rem 0 0}
   .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:.8rem}
   @media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
-  .flow div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:.85rem .75rem}
+  .flow div{position:relative;background:none;border:0;border-top:3px solid var(--line);border-radius:0;padding:.7rem 1.2rem 0 0;cursor:default}
+  .flow div:not(:last-child)::after{content:"\2192";position:absolute;right:.2rem;top:.55rem;color:#b5bac2;font-size:.9rem}
   .flow b{display:block;font-size:.8rem;font-weight:600;margin-bottom:.2rem}.flow span{font-size:.72rem;color:var(--muted);line-height:1.45}
-  .flow .src{background:var(--navy);border-color:var(--navy);color:#fff}.flow .src span{color:#c9d6e6}
+  .flow .src{border-top-color:var(--red)}
   footer{margin-top:2.4rem;background:#000;color:#bbb;padding:1.6rem 0 2.2rem;font-size:.72rem;line-height:1.6}
   footer b{color:#fff;font-weight:600}
   #arModal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
@@ -216,9 +218,9 @@
   <div class="row"><a class="btn primary" href="#" id="heroParts">Find a part</a><a class="btn light" href="#" onclick="return false">Find a Dealer Near You</a></div>
   </div>
   <figure class="split" aria-label="The same 3D model: original CAD colors and with VNTANA materials">
-    <img src="assets/vaccon/hero_split_vntana.jpg?v=1" alt="711-58067 with VNTANA materials">
-    <img class="top" src="assets/vaccon/hero_split_cad.jpg?v=1" alt="711-58067 as it comes out of CAD">
-    <span class="lbl l1">Original CAD</span><span class="lbl l2">With VNTANA</span>
+    <img src="assets/vaccon/hero_split_cad.jpg?v=1" alt="711-58067 as it comes out of CAD">
+    <img class="top" src="assets/vaccon/hero_split_vntana.jpg?v=1" alt="711-58067 with VNTANA materials">
+    <span class="lbl l1">With VNTANA</span><span class="lbl l2">Original CAD</span>
   </figure>
 </div></section>
 
@@ -274,6 +276,7 @@
     <ul class="features" id="features"></ul>
     <div class="sec"><h3 class="sub">Specifications</h3>
       <table class="spec" id="specTable"></table>
+      <p class="specsrc">Pulled live from the asset's attributes in VNTANA, the same fields a PLM or ERP sends in through the API.</p>
       <div class="callout note"><b>Demo page</b>Built by VNTANA from the 711-58067 CAD files Vac-Con shared. Part numbers, descriptions and quantities come from that CAD. Colors are estimates, not Vac-Con finishes. No prices are shown.</div>
     </div>
    </section>
@@ -378,6 +381,7 @@ const FEATURES=[
 $("features").innerHTML=FEATURES.map((f,i)=>`<li data-i="${i}"><span class="dot">&#10003;</span><div><b>${f.t}</b><span>${f.d}</span></div></li>`).join("");
 const SPECS=[["Assembly","711-58067 Water Pump Assembly"],["Pump","Giant LP301 (Vac-Con 661-1416, WATER PUMP LP301-4000)"],["Coupling","35 mm bore, 10 mm key, #14 spline (644-0273)"],
   ["Vibration isolators","6 (690-2068)"],["Line items in the parts list","29"],["Parts placed in the assembly","152"],["Approx. size (W x L x H)","21 x 32 x 13 in (0.53 x 0.82 x 0.34 m)"]];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("specTable").innerHTML=SPECS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
 
 /* ---------------- assembly walk (illustrative, read from the model) ---------------- */
@@ -620,6 +624,8 @@ fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.o
   const url=b=>`${BASE}/assets/products/${UUID}/organizations/${ORG}/clients/${WS}/${b}`;
   if(z) try{ viewer.usdzSrc=url(z.modelBlobId); }catch(_){}
   viewer.src=url(g.modelBlobId); renderDl(m);
+  const raw=p.response.attributes||[], at=Array.isArray(raw)?raw.map(x=>[x.key,x.value]):Object.entries(raw);   // public API: [{key,value}]
+  if(at.length) $("specTable").innerHTML=at.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
   let polls=0; const t=setInterval(()=>{ if(inited||polls++>240) clearInterval(t); else if(viewer.sceneGraph&&viewer.sceneGraph.children&&viewer.sceneGraph.children.length) initViewer(); },500);
 }).catch(e=>{ $("loading").querySelector("p").textContent="Could not load the model"; console.error(e); });
 
