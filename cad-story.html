@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Brand: headlines Nimbus Sans Bold (Arial Bold fallback), body Roboto, captions Apercu Mono (Roboto Mono / Courier New fallback) -->
 <style>
-  :root{--blue:#4B61F9;--black:#1A1A1A;--gray:#DBDBDB;--mint:#7FE2AF;--sky:#4FC2F0;--coral:#FF5D35;--ink:#1A1A1A;--mute:#5d6170;--line:#e6e7eb;--bg:#f5f6f8}
+  :root{--blue:#4B61F9;--blue2:#3747B6;--black:#1A1A1A;--gray:#DBDBDB;--mint:#7FE2AF;--sky:#4FC2F0;--coral:#FF5D35;--ink:#1A1A1A;--mute:#5d6170;--line:#e6e7eb;--bg:#f5f6f8}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{font-family:Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
@@ -19,84 +19,159 @@
   .mono{font-family:"Apercu Mono","Roboto Mono","Courier New",monospace}
   button{font:inherit;cursor:pointer}
 
-  /* top bar */
+  /* ---------- top bar ---------- */
   header{height:56px;flex:none;background:var(--black);color:#fff;display:flex;align-items:center;gap:22px;padding:0 20px}
-  header img{height:18px;display:block}
-  .chapters{display:flex;gap:4px;margin:0 auto}
-  .chapters button{background:none;border:0;color:#9a9eaa;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:8px}
-  .chapters button .n{width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:11px}
-  .chapters button.on{color:#fff;background:rgba(75,97,249,.25)}
-  .chapters button.on .n{background:var(--blue);border-color:var(--blue)}
-  .chapters button.done{color:#cfd3dc}
-  .chapters button:hover{color:#fff}
-  .tools{display:flex;gap:8px;align-items:center}
+  header img{height:18px;display:block;cursor:pointer}
+  .secs{display:flex;gap:4px;margin:0 auto}
+  .secs button{background:none;border:0;color:#9a9eaa;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:500}
+  .secs button.on{color:#fff;background:rgba(75,97,249,.3)}
+  .secs button.seen{color:#cfd3dc}
+  .secs button:hover{color:#fff}
+  .tools{display:flex;gap:8px}
   .tools button{background:#2a2a2e;color:#cfd3dc;border:0;border-radius:8px;padding:7px 12px;font-size:12.5px}
   .tools button.on{background:var(--blue);color:#fff}
 
-  /* main */
-  main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 430px}
-  .stage{position:relative;background:#fff;min-height:0;border-right:1px solid var(--line)}
-  vntana-viewer{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .panel{display:flex;flex-direction:column;min-height:0;background:#fff}
-  .story{flex:1;overflow:auto;padding:34px 34px 20px}
-  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:14px}
-  .story h2{font-size:30px;line-height:1.12;margin-bottom:16px}
-  .story .body{font-size:15.5px;line-height:1.6;color:#33363f}
-  .story .body p+p{margin-top:10px}
-  .story .body ul{margin:10px 0 0 0;list-style:none}
-  .story .body li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
-  .story .body li:first-child{border-top:0}
-  .story .body li:before{content:"";position:absolute;left:4px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
-  .story .body li.x:before{background:none;border:2px solid #b5b9c4;width:7px;height:7px}
-  .story .body b{color:var(--ink)}
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  .compare>div{border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.45}
-  .compare .was{background:#f3f3f5;color:#5d6170}
-  .compare .now{background:rgba(75,97,249,.08);color:#24306f}
-  .compare h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;font-weight:500}
-  .stat{margin-top:20px;border-left:3px solid var(--mint);padding:4px 0 4px 14px}
-  .stat b{display:block;font-family:"Nimbus Sans",Arial,sans-serif;font-size:22px;line-height:1.2}
-  .stat span{font-size:12.5px;color:var(--mute)}
-  .try{margin-top:18px;display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--blue);background:rgba(75,97,249,.08);padding:8px 12px;border-radius:8px}
-  .illus{display:inline-block;margin-top:14px;font-size:11.5px;color:var(--mute);background:#f3f3f5;border-radius:6px;padding:4px 8px}
-  .notes{display:none;margin:0 34px 16px;background:#fffbea;border:1px solid #f5e3a1;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#4d4520}
-  .notes h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:#8a7a2c}
-  body.show-notes .notes{display:block}
-  .nav{flex:none;border-top:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:12px}
-  .dots{flex:1;display:flex;gap:5px;flex-wrap:wrap}
-  .dots i{width:8px;height:8px;border-radius:50%;background:#d9dbe1;cursor:pointer}
-  .dots i.on{background:var(--blue);width:22px;border-radius:5px}
-  .dots i.done{background:#a9b3fb}
+  /* ---------- footer nav ---------- */
+  footer{height:62px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px}
+  .where{flex:1;font-size:13px;color:var(--mute)}
+  .where b{color:var(--ink);font-weight:500}
   .btn{border:0;border-radius:10px;padding:11px 18px;font-weight:500;font-size:14px}
   .btn.primary{background:var(--blue);color:#fff}
   .btn.ghost{background:#eef0f4;color:var(--ink)}
   .btn:disabled{opacity:.4;cursor:default}
-  .count{font-size:12px;color:var(--mute)}
+  .notes{display:none;position:fixed;right:20px;bottom:76px;width:380px;z-index:60;background:#fffbea;border:1px solid #f5e3a1;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#4d4520;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .notes h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:#8a7a2c}
+  body.show-notes .notes{display:block}
 
-  /* stage overlays */
-  .badge{position:absolute;left:18px;top:18px;z-index:5;background:rgba(26,26,26,.88);color:#fff;border-radius:12px;padding:10px 14px;max-width:min(520px,70%);font-size:12.5px;line-height:1.45;opacity:0;transform:translateY(-6px);transition:.3s;pointer-events:none}
-  .badge.show{opacity:1;transform:none}
+  main{flex:1;min-height:0;position:relative}
+
+  /* ---------- deck (slides) ---------- */
+  .deck{position:absolute;inset:0;z-index:20;background:#fff;display:none;align-items:center;justify-content:center;padding:18px}
+  body.mode-slide .deck{display:flex}
+  .slide{display:none;position:relative;width:min(100%,calc((100vh - 154px)*16/9));aspect-ratio:16/9;container-type:size}
+  .slide.on{display:block}
+  .slide svg{position:absolute;left:0;right:0;bottom:0;top:9%;width:100%;height:91%}
+  [data-b]{opacity:0;transition:opacity .45s ease,transform .45s ease}
+  [data-b].in{opacity:1}
+  .slide .k{font-size:1.25cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:500}
+  .slide h1{font-size:4.4cqw;line-height:1.06}
+  .slide h2{font-size:2.6cqw;line-height:1.1}
+  .slide p{font-size:1.45cqw;line-height:1.5;color:#3a3d46}
+  .sh{position:absolute;left:3.5%;top:3%;right:3.5%;display:flex;align-items:baseline;gap:1.4cqw}
+  .sh .k{white-space:nowrap}
+
+  /* svg diagram */
+  .nd rect{fill:#fff;stroke:#cfd2da;stroke-width:2}
+  .nd text{font-family:Roboto,Arial,sans-serif;fill:#1A1A1A;font-size:19px;font-weight:500;text-anchor:middle}
+  .nd text.s{font-size:15px;fill:#6b6f7c;font-weight:400}
+  .nd.eng rect{fill:#1A1A1A;stroke:#1A1A1A}.nd.eng text{fill:#fff}.nd.eng text.s{fill:#b7bbc6}
+  .nd.team rect{fill:#f3f4f7}
+  .nd.pain rect{fill:var(--coral);stroke:none}.nd.pain text{fill:#fff;font-size:15px;font-weight:700}
+  .ln{fill:none;stroke:#b9bdc8;stroke-width:2.2}
+  .ln.red{stroke:var(--coral);stroke-dasharray:8 7}
+  .ln.blue{stroke:var(--blue);stroke-width:3.5}
+  .lt{font-family:Roboto,Arial,sans-serif;font-size:16px;fill:var(--mute)}
+  .lt.red{fill:var(--coral);font-weight:700}
+  .lt.blue{fill:var(--blue);font-weight:700;font-size:17px}
+  .hub rect.h{fill:var(--blue);stroke:none}
+  .hub text{font-family:Roboto,Arial,sans-serif;fill:#fff;text-anchor:middle}
+  .hub .row rect{fill:rgba(255,255,255,.14)}
+  .hub .row text{font-size:19px;font-weight:500}
+  .bk rect.f{fill:#fff;stroke:var(--blue);stroke-width:2.5}
+  .bk text{font-family:Roboto,Arial,sans-serif;text-anchor:start}
+  .bk .t{font-size:27px;font-weight:700;fill:var(--ink)}
+  .bk .i{font-size:18px;fill:#3a3d46}
+  .bk circle{fill:var(--blue)}
+  .click{cursor:pointer}
+  .click:hover rect.f{fill:#f2f4ff}
+
+  /* title slide */
+  .ttl{position:absolute;left:6%;top:16%;width:46%}
+  .ttl h1{margin:2.2cqw 0 2cqw}
+  .ttl .who{margin-top:3cqw;font-size:1.2cqw;color:var(--mute)}
+  .ttl .logo{height:2.2cqw;margin-bottom:4cqw}
+  .ttl-img{position:absolute;right:0;top:6%;width:50%;height:88%;object-fit:contain}
+  /* branch slide */
+  .br{position:absolute;left:3.5%;right:3.5%;top:17%;bottom:6%;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+  .bucket{border-radius:1.6cqw;padding:2.2cqw;display:flex;flex-direction:column;gap:1cqw;border:2px solid var(--line)}
+  .bucket.eng{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+  .bucket.mkt{background:#f2f4ff;border-color:#d8ddfe}
+  .bucket h2{display:flex;justify-content:space-between;align-items:baseline}
+  .bucket h2 span{font-size:1.2cqw;font-weight:400;font-family:Roboto,Arial,sans-serif;opacity:.7}
+  .bucket .who{font-size:1.25cqw;opacity:.75;margin-bottom:.6cqw}
+  .tile{display:flex;align-items:center;gap:1.2cqw;text-align:left;border:0;border-radius:1cqw;padding:1.1cqw 1.3cqw;font-size:1.5cqw;transition:.2s}
+  .bucket.eng .tile{background:#2b2b30;color:#fff}
+  .bucket.mkt .tile{background:#fff;color:var(--ink)}
+  .tile:hover{transform:translateX(.4cqw);background:var(--blue)!important;color:#fff!important}
+  .tile b{display:block;font-weight:500}
+  .tile small{display:block;font-size:1.1cqw;opacity:.65}
+  .tile .n{width:2.4cqw;height:2.4cqw;border-radius:50%;display:grid;place-items:center;font-size:1.1cqw;font-weight:700;background:var(--blue);color:#fff;flex:none}
+  .tile.seen .n{background:var(--mint);color:#1A1A1A}
+  .bucket .go{margin-top:auto;align-self:flex-start;border:0;border-radius:999px;padding:.8cqw 1.6cqw;font-size:1.3cqw;font-weight:500;background:var(--blue);color:#fff}
+  /* close slide */
+  .cls{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10%}
+  .cls h1{margin:1.6cqw 0 1.4cqw}
+  .cls .chips{display:flex;flex-wrap:wrap;gap:.7cqw;justify-content:center;margin:2cqw 0 3cqw}
+  .cls .chips span{border:1px solid var(--line);border-radius:999px;padding:.6cqw 1.1cqw;font-size:1.2cqw}
+  .cls .chips span.c{background:var(--blue);border-color:var(--blue);color:#fff}
+  .cls .row{display:flex;gap:1cqw}
+  .cls .row a,.cls .row button{font-size:1.3cqw;padding:1cqw 1.8cqw;text-decoration:none}
+
+  /* ---------- demo (live 3D) ---------- */
+  .demo{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 420px}
+  .stage{position:relative;background:#fff;min-height:0;border-right:1px solid var(--line);overflow:hidden}
+  vntana-viewer{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .panel{overflow:auto;padding:30px 32px;background:#fff}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:14px}
+  .panel h2{font-size:28px;line-height:1.12;margin-bottom:16px}
+  .panel .body{font-size:15.5px;line-height:1.6;color:#33363f}
+  .panel .body p+p{margin-top:10px}
+  .panel .body ul{margin:10px 0 0;list-style:none}
+  .panel .body li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
+  .panel .body li:first-child{border-top:0}
+  .panel .body li:before{content:"";position:absolute;left:4px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+  .panel .body li.x:before{background:none;border:2px solid #b5b9c4;width:7px;height:7px}
+  .panel .body b{color:var(--ink)}
+  .stat{margin-top:20px;border-left:3px solid var(--mint);padding:4px 0 4px 14px}
+  .stat b{display:block;font-family:"Nimbus Sans",Arial,sans-serif;font-size:22px;line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--mute)}
+  .try{margin-top:18px;display:inline-flex;gap:8px;font-size:13px;color:var(--blue);background:rgba(75,97,249,.08);padding:8px 12px;border-radius:8px}
+  .illus{display:inline-block;margin-top:14px;font-size:11.5px;color:var(--mute);background:#f3f3f5;border-radius:6px;padding:4px 8px}
+
+  /* strip: where we are (pipeline boxes or track tabs) */
+  .strip{position:absolute;left:0;right:0;top:0;z-index:9;display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px);overflow-x:auto;scrollbar-width:none}
+  .strip .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:6px;white-space:nowrap}
+  .strip button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-size:12.5px;font-weight:500;color:#3a3d46;white-space:nowrap}
+  .strip button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .strip button.seen{border-color:#b9c2fd;color:var(--blue)}
+  .strip .ar{color:#b5b9c4}
+  .strip .map{margin-left:auto;background:#f3f4f7;border-color:#f3f4f7}
+  .stage .badge{position:absolute;left:18px;top:64px;z-index:5;background:rgba(26,26,26,.88);color:#fff;border-radius:12px;padding:10px 14px;max-width:min(520px,70%);font-size:12.5px;line-height:1.45;opacity:0;transition:.3s;pointer-events:none}
+  .badge.show{opacity:1}
   .badge b{display:block;font-size:14px;margin-bottom:2px}
   .badge .tag{display:inline-block;background:var(--blue);border-radius:5px;padding:1px 7px;margin-right:6px;font-size:11px;font-weight:500}
-  .versions{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:none;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:6px}
+  .versions{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:6px}
   .versions.show{display:flex}
-  .versions button{background:none;border:0;border-radius:10px;padding:8px 16px;text-align:left;min-width:150px}
+  .versions button{background:none;border:0;border-radius:10px;padding:8px 16px;text-align:left;min-width:140px}
   .versions button b{display:block;font-size:13.5px}
   .versions button span{font-size:11.5px;color:var(--mute)}
   .versions button.on{background:var(--blue);color:#fff}
   .versions button.on span{color:#dfe4ff}
-  .versions .arrow{align-self:center;color:#b5b9c4;padding:0 2px}
-  .ld{position:absolute;right:18px;top:18px;z-index:7;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:12px;color:var(--mute);display:none;align-items:center;gap:8px}
+  .versions .arrow{align-self:center;color:#b5b9c4}
+  .ld{position:absolute;right:18px;top:64px;z-index:7;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:12px;color:var(--mute);display:none;align-items:center;gap:8px}
   .ld.show{display:flex}
-  .ld i{width:14px;height:14px;border-radius:50%;border:2px solid #d9dbe1;border-top-color:var(--blue);animation:sp 0.8s linear infinite}
+  .ld i{width:14px;height:14px;border-radius:50%;border:2px solid #d9dbe1;border-top-color:var(--blue);animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
-  .ov{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:30px}
-  .ov.show{display:flex;animation:fade .35s ease}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-  .ov.dim{background:rgba(245,246,248,.86);backdrop-filter:blur(3px)}
+  .ov{position:absolute;inset:0;top:52px;z-index:8;display:none;align-items:center;justify-content:center;padding:30px}
+  .ov.show{display:flex}
+  .ov.dim{background:rgba(245,246,248,.88);backdrop-filter:blur(3px)}
   .ov.solid{background:#fff}
+  .stats{position:absolute;left:18px;bottom:18px;z-index:6;display:none;gap:10px}
+  .stats.show{display:flex}
+  .stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+  .stats b{display:block;font-family:"Nimbus Sans",Arial,sans-serif;font-size:20px}
+  .stats span{font-size:11.5px;color:var(--mute)}
 
-  /* email mock */
   .mail{width:min(620px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.12);overflow:hidden}
   .mail .mh{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.6}
   .mail .mh b{color:var(--ink)}
@@ -106,8 +181,6 @@
   .mail .att span{font-size:12px;color:var(--mute)}
   .mail .reply{border-top:1px dashed var(--line);padding:8px 0 0;margin-top:8px;color:#5d6170;font-size:13px}
   .mail .reply b{color:var(--coral);font-weight:500}
-
-  /* status flow */
   .flow{width:min(760px,100%)}
   .flow h3{font-size:15px;color:var(--mute);font-weight:500;font-family:Roboto,Arial,sans-serif;margin-bottom:14px;text-align:center}
   .flow .row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
@@ -121,8 +194,6 @@
   .flow .side{display:flex;justify-content:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute)}
   .flow .side em{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
   .flow .who{margin-top:18px;text-align:center;font-size:12.5px;color:var(--mute)}
-
-  /* renders */
   .gal{width:100%;height:100%;display:grid;grid-template-rows:1fr auto;gap:12px}
   .gal .big{min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
   .gal .big img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
@@ -130,28 +201,17 @@
   .gal .th{display:flex;gap:10px;justify-content:center}
   .gal .th img{width:110px;height:72px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
   .gal .th img.on{border-color:var(--blue);opacity:1}
-
-  /* destinations */
   .dest{width:min(780px,100%)}
-  .dest .hub{margin:0 auto 18px;width:max-content;background:var(--black);color:#fff;border-radius:14px;padding:12px 20px;text-align:center}
-  .dest .hub b{display:block;font-size:15px}
-  .dest .hub span{font-size:12px;color:#aab}
+  .dest .hub2{margin:0 auto 18px;width:max-content;background:var(--black);color:#fff;border-radius:14px;padding:12px 20px;text-align:center}
+  .dest .hub2 b{display:block;font-size:15px}
+  .dest .hub2 span{font-size:12px;color:#aab}
   .dest .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .dest .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;opacity:0;transform:translateY(8px);transition:.4s}
   .dest .card.in{opacity:1;transform:none}
   .dest .card b{display:block;font-size:14px;margin-bottom:4px}
   .dest .card span{font-size:12px;color:var(--mute);line-height:1.4}
-  .dest .card .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;display:block}
+  .dest .card .k2{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;display:block}
 
-  /* close */
-  .close{text-align:center;max-width:640px}
-  .close h1{font-size:40px;line-height:1.1;margin-bottom:14px}
-  .close p{color:var(--mute);font-size:15px;margin-bottom:22px}
-  .close .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
-  .close .chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px}
-  .close .chips span.c{background:var(--blue);border-color:var(--blue);color:#fff}
-
-  /* hotspots + annotation pins (inside the viewer) */
   vntana-hotspot{display:none}
   body.hs-on vntana-hotspot.phs,body.an-on vntana-hotspot.ann{display:block}
   .hs{position:relative;font-family:Roboto,Arial,sans-serif}
@@ -159,21 +219,19 @@
   .hs .hcard{display:none;position:absolute;left:20px;top:-14px;width:240px;background:#fff;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.18);padding:11px 13px;font-size:12.5px;line-height:1.45;color:#333}
   .hs .hcard b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px}
   .hs.open .hcard{display:block}
-  .hs.flip .hcard{left:auto;right:20px}.ann.flip .hcard{left:auto;right:18px}
+  .hs.flip .hcard{left:auto;right:20px}
   .ann .pin{background:#FFB020;color:#1A1A1A;border-radius:50% 50% 50% 4px}
-  .ann .hcard{display:none;width:210px;left:18px;top:-20px;font-size:12px;padding:8px 11px}
+  .ann .hcard{width:210px;left:18px;top:-20px;font-size:12px;padding:8px 11px}
   .hs.ann:hover .hcard,.hs.ann.open .hcard{display:block}
-  .hs.ann:hover,.hs.ann.open{z-index:5}
+  .ann.flip .hcard{left:auto;right:18px}
   .ann .hcard .who{font-size:11px;color:var(--mute);margin-bottom:3px}
   .ann .hcard .v{display:inline-block;margin-top:5px;font-size:10.5px;background:#f3f3f5;border-radius:4px;padding:1px 6px;color:#5d6170}
-
-  /* pick chip */
   .pick{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;background:var(--black);color:#fff;border-radius:14px;padding:12px 18px;display:none;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .pick.show{display:flex}
   .pick .pn{white-space:nowrap;font-family:"Roboto Mono","Courier New",monospace;font-size:18px;color:var(--mint)}
   .pick .d b{display:block;font-size:13.5px}
   .pick .d span{font-size:12px;color:#aab}
-  .pick .add{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:12.5px}
+  .pick .add{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;white-space:nowrap}
   .steps-ui{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);max-width:92%}
   .steps-ui.show{display:flex}
   .steps-ui .sn{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
@@ -185,99 +243,120 @@
 
   @media (max-width:900px){
     body{overflow:auto}
-    main{grid-template-columns:1fr;grid-template-rows:52vh auto}
-    .chapters button .t{display:none}
+    .demo{grid-template-columns:1fr;grid-template-rows:52vh auto}
+    .secs{display:none}
     .dest .grid{grid-template-columns:repeat(2,1fr)}
-    .versions button{min-width:0;padding:8px 10px}
   }
 </style>
 </head>
 <body>
 <header>
-  <img src="assets/brand/VNTANALogo_White.png" alt="VNTANA">
-  <nav class="chapters" id="chapters"></nav>
-  <div class="tools">
-    <button id="notesBtn" title="Presenter notes (N)">Notes</button>
-  </div>
+  <img src="assets/brand/VNTANALogo_White.png" alt="VNTANA" id="logo" title="Back to the start">
+  <nav class="secs" id="secs"></nav>
+  <div class="tools"><button id="notesBtn" title="Presenter notes (N)">Notes</button></div>
 </header>
 
 <main>
-  <section class="stage" id="stage">
-    <vntana-viewer id="viewer" loading="eager"
-      environment-src="https://storage.googleapis.com/static-prd-mul-reg-stn-unif-vntana-com/assets/environment_maps/Indoor_Studio_2.hdr"
-      background="#ffffff" shadow-intensity="0.4" min-camera-distance="0.05m"
-      camera-rotation="-0.4963rad 1.2641rad 0rad" auto-rotate-delay="2"
-      highlight-color="#4B61F9" outline-color="#4B61F9" outline-width="2" dim-opacity="0.6" dim-color="#ffffff"></vntana-viewer>
-    <div class="badge" id="badge"></div>
-    <div class="ld" id="ld"><i></i><span id="ldTxt">Loading</span></div>
-    <div class="versions" id="versions"></div>
-    <div class="pick" id="pick"></div>
-    <div class="steps-ui" id="stepsUi"></div>
-    <div class="qrbox" id="qrbox"><div id="qr"></div>Scan for AR</div>
+  <!-- ================= LIVE 3D ================= -->
+  <section class="demo" id="demo">
+    <div class="stage" id="stage">
+      <div class="strip" id="strip"></div>
+      <vntana-viewer id="viewer" loading="eager"
+        environment-src="https://storage.googleapis.com/static-prd-mul-reg-stn-unif-vntana-com/assets/environment_maps/Indoor_Studio_2.hdr"
+        background="#ffffff" shadow-intensity="0.4" min-camera-distance="0.05m"
+        camera-rotation="-0.4963rad 1.2641rad 0rad" auto-rotate-delay="2"
+        highlight-color="#4B61F9" outline-color="#4B61F9" outline-width="2" dim-opacity="0.6" dim-color="#ffffff"></vntana-viewer>
+      <div class="badge" id="badge"></div>
+      <div class="ld" id="ld"><i></i><span id="ldTxt">Loading</span></div>
+      <div class="versions" id="versions"></div>
+      <div class="stats" id="stats"></div>
+      <div class="pick" id="pick"></div>
+      <div class="steps-ui" id="stepsUi"></div>
+      <div class="qrbox" id="qrbox"><div id="qr"></div>Scan for AR</div>
 
-    <div class="ov dim" id="ov-email">
-      <div class="mail">
-        <div class="mh"><b>RE: RE: FW: 711-58067 pump skid, updated screenshots</b><br>From: Engineering &nbsp;·&nbsp; To: Sales, Purchasing, Customer &nbsp;·&nbsp; 14 replies</div>
-        <div class="mb">
-          Attached is the latest from Inventor. Let me know if this works.
-          <div class="att"><img src="assets/vaccon/inventor_preview_711-58067.png" alt="Inventor screenshot of the pump assembly"><span>711-58067_screenshot_v7_FINAL.png<br>one angle, one moment in time</span></div>
-          <div class="reply"><b>Sales:</b> Can you send the back side? Customer is asking about the guard.</div>
-          <div class="reply"><b>Purchasing:</b> Which revision is this? I have two that say FINAL.</div>
-          <div class="reply"><b>Customer:</b> Looks good I think? Signing off pending the motor mount.</div>
+      <div class="ov dim" id="ov-email">
+        <div class="mail">
+          <div class="mh"><b>RE: RE: FW: 711-58067 pump skid, updated screenshots</b><br>From: Engineering &nbsp;·&nbsp; To: Sales, Purchasing, Customer &nbsp;·&nbsp; 14 replies</div>
+          <div class="mb">
+            Attached is the latest from Inventor. Let me know if this works.
+            <div class="att"><img src="assets/vaccon/inventor_preview_711-58067.png" alt="Inventor screenshot of the pump assembly"><span>711-58067_screenshot_v7_FINAL.png<br>one angle, one moment in time</span></div>
+            <div class="reply"><b>Sales:</b> Can you send the back side? Customer is asking about the guard.</div>
+            <div class="reply"><b>Purchasing:</b> Which revision is this? I have two that say FINAL.</div>
+            <div class="reply"><b>Customer:</b> Looks good I think? Signing off pending the motor mount.</div>
+          </div>
         </div>
       </div>
+      <div class="ov dim" id="ov-status">
+        <div class="flow">
+          <h3>Every asset carries its review status. Same file, one place.</h3>
+          <div class="row" id="flowRow"></div>
+          <div class="side"><em>Reject</em><em>Client Rejected</em><em>Client Hold</em><em>Client Dropped</em></div>
+          <div class="who">Content managers can submit but cannot approve their own work. Only <b>Live Public</b> is visible outside your company.</div>
+        </div>
+      </div>
+      <div class="ov solid" id="ov-renders">
+        <div class="gal"><div class="big"><img id="rBig" alt="Render of the 711-58067 water pump assembly"><span class="cap" id="rCap"></span></div><div class="th" id="rThumbs"></div></div>
+      </div>
+      <div class="ov dim" id="ov-dest">
+        <div class="dest"><div class="hub2"><b>One 3D asset: 711-58067</b><span>version 3, Live Public</span></div><div class="grid" id="destGrid"></div></div>
+      </div>
+    </div>
+    <aside class="panel" id="panel"></aside>
+  </section>
+
+  <!-- ================= SLIDES ================= -->
+  <section class="deck" id="deck">
+
+    <div class="slide" data-id="title">
+      <div class="ttl">
+        <img class="logo" src="assets/brand/VNTANALogo_Black.png" alt="VNTANA">
+        <div class="k mono">3D Product Digital Asset Management</div>
+        <h1>Your CAD already holds every image, product page and parts catalog you need.</h1>
+        <p>Today, getting it out of engineering is slow, manual and starts over with every design change. Here's how that changes.</p>
+        <div class="who">Shown on a real Vac-Con assembly: 711-58067 water pump skid, from Inventor.</div>
+      </div>
+      <img class="ttl-img" src="assets/vaccon/render_hero.jpg" alt="711-58067 water pump assembly">
     </div>
 
-    <div class="ov dim" id="ov-status">
-      <div class="flow">
-        <h3>Every asset carries its review status. Same file, one place.</h3>
-        <div class="row" id="flowRow"></div>
-        <div class="side"><em>Reject</em><em>Client Rejected</em><em>Client Hold</em><em>Client Dropped</em></div>
-        <div class="who">Content managers can submit but cannot approve their own work. Only <b>Live Public</b> is visible outside your company.</div>
+    <div class="slide" data-id="today">
+      <div class="sh"><span class="k mono">Today</span><h2>CAD to content is a relay race of exports, emails and agencies.</h2></div>
+      <svg viewBox="0 0 1600 900" id="svgToday"></svg>
+    </div>
+
+    <div class="slide" data-id="vntana">
+      <div class="sh"><span class="k mono">With VNTANA</span><h2>One upload from engineering. Every team works from the same asset.</h2></div>
+      <svg viewBox="0 0 1600 900" id="svgVntana"></svg>
+    </div>
+
+    <div class="slide" data-id="branch">
+      <div class="sh"><span class="k mono">Pick a path</span><h2>Two teams, one asset. Where do you want to start?</h2></div>
+      <div class="br">
+        <div class="bucket eng"><h2>Engineering <span>before manufacturing</span></h2><div class="who">Design, review, sign-off, the shop floor and suppliers</div><div id="tilesEng" style="display:flex;flex-direction:column;gap:.8cqw"></div><button class="go" data-track="eng">Start with Engineering &#8594;</button></div>
+        <div class="bucket mkt"><h2>Sales &amp; Marketing <span>after the design is released</span></h2><div class="who">Imagery, the product page, aftermarket parts and channels</div><div id="tilesMkt" style="display:flex;flex-direction:column;gap:.8cqw"></div><button class="go" data-track="mkt">Start with Sales &amp; Marketing &#8594;</button></div>
       </div>
     </div>
 
-    <div class="ov solid" id="ov-renders">
-      <div class="gal">
-        <div class="big"><img id="rBig" alt="Render of the 711-58067 water pump assembly"><span class="cap" id="rCap"></span></div>
-        <div class="th" id="rThumbs"></div>
-      </div>
-    </div>
-
-    <div class="ov dim" id="ov-dest">
-      <div class="dest">
-        <div class="hub"><b>One 3D asset: 711-58067</b><span>version 3, Live Public</span></div>
-        <div class="grid" id="destGrid"></div>
-      </div>
-    </div>
-
-    <div class="ov dim" id="ov-close">
-      <div class="close">
+    <div class="slide" data-id="close">
+      <div class="cls">
+        <div class="k mono">The whole story</div>
         <h1>Sell more with CAD you already own.</h1>
-        <p>One Inventor assembly from Vac-Con became every one of these, on one asset, in one place.</p>
-        <div class="chips">
-          <span class="c">Native CAD in</span><span>Browser review</span><span>Comments on the model</span><span>Approval status</span><span>Versions</span><span>Materials</span><span>Renders</span><span>3D + AR on the product page</span><span>Hotspots</span><span>Publishing</span><span>Click-a-part catalog</span><span>Assembly steps</span>
-        </div>
-        <button class="btn ghost" id="restart">Start over</button>
-        <a class="btn primary" href="vaccon.html" target="_blank" style="text-decoration:none;display:inline-block;margin-left:8px">Open the Vac-Con product page</a>
+        <p>One Inventor assembly from Vac-Con became every one of these, on one asset.</p>
+        <div class="chips"><span class="c">Native CAD in</span><span>Optimized</span><span>Materials</span><span>Versions</span><span>Comments on the model</span><span>Approval status</span><span>Work instructions</span><span>Renders</span><span>3D + AR on the product page</span><span>Click-a-part catalog</span><span>Every channel</span></div>
+        <div class="row"><button class="btn ghost" id="toMap">Back to the two paths</button><a class="btn primary" href="vaccon.html" target="_blank">Open the Vac-Con product page</a></div>
       </div>
     </div>
   </section>
-
-  <aside class="panel">
-    <div class="story" id="story"></div>
-    <div class="notes" id="notes"><h5>Presenter notes</h5><div id="notesTxt"></div></div>
-    <div class="nav">
-      <button class="btn ghost" id="prev">Back</button>
-      <div class="dots" id="dots"></div>
-      <span class="count" id="count"></span>
-      <button class="btn primary" id="next">Next</button>
-    </div>
-  </aside>
 </main>
 
+<footer>
+  <div class="where" id="where"></div>
+  <button class="btn ghost" id="prev">Back</button>
+  <button class="btn primary" id="next">Next</button>
+</footer>
+<div class="notes" id="notes"><h5>Presenter notes</h5><div id="notesTxt"></div></div>
+
 <script>
-/* ================= the asset ================= */
+/* ================= the asset (swap these to use another model) ================= */
 const BASE="https://api.vntana.com", ORG="DCicero", WS="vac-con";
 const UUID="3706edb6-0c8e-4705-b0f1-2d985ffc2b6e";   // 711-58067 Water Pump Assembly (DCicero / vac-con), Live Public
 // Versions 1 and 2 are not served publicly (only the current version is), so their platform web GLBs are hosted here.
@@ -288,11 +367,9 @@ const VERS={
      b:"Same CAD, Industrial Unwrap pipeline",d:"Library colors assigned by part number · no manual UV work"},
   3:{src:null,label:"Version 3",short:"Full materials",
      b:"Full VNTANA Material Library materials",d:"Assigned by part number, baked to textures · current version"}};
-
 const $=id=>document.getElementById(id);
 const viewer=$("viewer");
 
-/* parts list from Vac-Con's CAD (same as vaccon.html) */
 const BOM=[
   ["810-69405","WATER PUMP SKID",1],["810-53295","PUMP BOX INTERNAL REINFORCEMENT PLATE",1],["810-53293","EXTERNAL PUMP BOX REINFORCEMENT PLATE",1],
   ["810-53292","PUMP BOX EXTERNAL REINFORCEMENT SMALL PLATE",1],["690-2068","VIBRATION ISOLATOR - WATER PUMP SKID",6],["800-55878","WATER PUMP MOTOR MOUNT",1],
@@ -306,191 +383,266 @@ const BOM=[
 const ROW=Object.fromEntries(BOM.map(r=>[r.pn,r]));
 const HW=BOM.filter(r=>/^60[123]-/.test(r.pn)).map(r=>r.pn);
 const ASSY=[
-  {t:"Start with the skid",parts:["810-69405"]},
-  {t:"Reinforce the pump box",parts:["810-53295","810-53293","810-53292"]},
-  {t:"Set six vibration isolators",parts:["690-2068"]},
-  {t:"Build the motor mount",parts:["800-55878","810-69431"]},
-  {t:"Mount the pump",parts:["661-1416"]},
-  {t:"Fit the coupling and guard",parts:["644-0273","810-32987"]},
-  {t:"Hardware: 14 part numbers",parts:HW}];
+  {t:"Start with the skid",parts:["810-69405"]},{t:"Reinforce the pump box",parts:["810-53295","810-53293","810-53292"]},
+  {t:"Set six vibration isolators",parts:["690-2068"]},{t:"Build the motor mount",parts:["800-55878","810-69431"]},
+  {t:"Mount the pump",parts:["661-1416"]},{t:"Fit the coupling and guard",parts:["644-0273","810-32987"]},{t:"Hardware: 14 part numbers",parts:HW}];
 
-/* ================= the story ================= */
-const CH=["Design","The CAD hub","Sell","Support"];
-const S=[
- {ch:-1,ver:3,rotate:1,k:"From CAD to everything",
-  t:"Everything you need to sell and support this pump is already in engineering's CAD.",
-  b:`<p>This is a real Vac-Con assembly, the 711-58067 water pump skid, straight from their Inventor files.</p><p>We'll follow it from the first design review, through the platform, out to the product page and into the field.</p>`,
+/* ================= the story =================
+   type "slide": a deck slide; "b" = number of build clicks (like PowerPoint animations)
+   type "demo": live 3D on the left, story on the right
+   sec: which header section it belongs to; track: the two branches */
+const SECS=[["intro","The problem"],["how","How it works"],["eng","Engineering"],["mkt","Sales & Marketing"],["close","Wrap up"]];
+const STRIP_HOW=["CAD in","Optimize","Materials + versions","One asset, every team"];
+const I=[
+ {id:"title",type:"slide",label:"Title",sec:"intro",
+  n:`Set the frame: "Engineering already built the most accurate model of this product that will ever exist. The problem is everything that happens after."`},
+ {id:"today",type:"slide",label:"Today",sec:"intro",b:7,
+  n:`Click through the builds: each row is a different team pulling content out of CAD their own way. Ask: "Which of these rows is yours? Where does it get stuck?" The red loop is the killer: any design change and every row starts over.`},
+ {id:"vntana",type:"slide",label:"With VNTANA",sec:"intro",b:4,
+  n:`Same inputs, one hub. Engineering keeps working in SolidWorks/Inventor/Creo; the PLM (Windchill etc.) can publish to VNTANA automatically when a design is approved. Then each box on the right is a use case. Next: we'll walk the blue box with the real model.`},
+
+ {id:"h1",type:"demo",label:"CAD in",sec:"how",strip:0,ver:1,k:"How it works · 1",
+  t:"Engineering pushes the native CAD in. Nothing to export.",
+  b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API.</p><ul><li>SolidWorks, Inventor, Creo, NX, STEP and more</li><li>Vac-Con sent an Inventor pack-and-go, exactly as engineering saved it</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul>`,
+  tryit:"Drag to spin it. This is the raw CAD.",
+  n:`Windchill, Teamcenter, Vault, Epicor: API + webhooks. The trigger is usually an approval or release state.`},
+ {id:"h2",type:"demo",label:"Optimize",sec:"how",strip:1,ver:1,pick:1,stats:1,k:"How it works · 2",
+  t:"Optimized automatically, without losing a single part name.",
+  b:`<p>The heavy CAD becomes a light web model, tuned per client, with the assembly structure intact.</p><ul><li>Every component keeps its part number</li><li>Sub-assemblies kept</li><li>Proprietary internals can be stripped before anything leaves the company</li></ul>`,
+  tryit:"Click any part: the name came straight from the CAD.",
+  n:`Optimization is easily customizable per client. The part names are what make parts catalogs and work instructions possible later.`},
+ {id:"h3",type:"demo",label:"Materials + versions",sec:"how",strip:2,ver:2,vs:1,k:"How it works · 3",
+  t:"Materials, then a new version for every change.",
+  b:`<p>The same upload, three versions on one asset:</p><ul><li><b>V1</b> the CAD as converted</li><li><b>V2</b> library colors by part number, no manual UV work</li><li><b>V3</b> full library materials</li></ul><p>Comments and hotspots carry across versions, and every embed updates to the current version automatically.</p>`,
+  tryit:"Click V1, V2, V3 below.",
+  n:`Freshness: next year one thing changes, upload the new CAD as a new version, everything downstream updates. No new photo shoot. (Industrial Unwrap is Ivan's pipeline.)`},
+ {id:"h4",type:"demo",label:"One asset, every team",sec:"how",strip:3,ver:3,rotate:1,k:"How it works · 4",
+  t:"One asset. Every team pulls from it.",
+  b:`<ul><li><b>Original CAD always kept</b>, next to the web versions</li><li>GLB, USDZ and FBX out, plus renders</li><li>Review status and permissions on every asset</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
   stat:["2 weeks → 15 minutes","Astec: engineers used to spend 2 weeks prepping one model. VNTANA automates it."],
-  n:`Open on the finished model so they see where it ends up. Then: "Let's go back to where this started, on an engineer's desk."`},
+  n:`Next is the branch slide: ask which team is on the call and go there first.`},
 
- {ch:0,ver:3,ov:"email",k:"1 · Design: today",
+ {id:"branch",type:"slide",label:"Pick a path",sec:"how",
+  n:`Let them pick. Each tile jumps straight in. After a path ends you come back here; the other path is still waiting.`},
+
+ {id:"e1",type:"demo",sec:"eng",track:"eng",ver:3,ov:"email",tile:"Design review",sub:"From screenshot threads to the model",k:"Engineering · design review",
   t:"Today, a design review is a screenshot and an email thread.",
-  b:`<ul><li class="x">Reviewers see one angle, frozen in time</li><li class="x">Nobody without a CAD seat can open the real file</li><li class="x">Feedback is scattered across replies</li><li class="x">"Which revision is this?"</li></ul>`,
-  ill:1,
-  n:`This is the Snap-on story: design in SolidWorks, screenshot, email, wait. Ask them: "How does a design get signed off today? Who can't open the CAD?" Let them describe their own thread.`},
-
- {ch:0,ver:1,vs:1,k:"1 · Design: upload",
-  t:"Version 1: upload the native CAD. Nothing else.",
-  b:`<p>Vac-Con sent an Inventor assembly in a zip. It went in exactly as it came out of engineering: <b>no export, no cleanup, no 3D specialist.</b></p><ul><li>Converted and optimized automatically, tuned per client</li><li>152 components, every part number kept</li><li>Anyone with the link opens it in a browser, on any device</li></ul>`,
-  tryit:"Drag to spin it. This is the raw CAD, in a browser.",
-  n:`Spin it. Point out it is still CAD gray, that is the point: this is what engineering uploaded. Works with SolidWorks, Inventor, Creo, NX, STEP and more.`},
-
- {ch:0,ver:1,an:1,k:"1 · Design: review",
+  b:`<ul><li class="x">Reviewers see one angle, frozen in time</li><li class="x">Nobody without a CAD seat can open the real file</li><li class="x">Feedback is scattered across replies</li><li class="x">"Which revision is this?"</li></ul>`,ill:1,
+  n:`The Snap-on story: design in SolidWorks, screenshot, email, wait. Let them describe their own thread.`},
+ {id:"e2",type:"demo",sec:"eng",track:"eng",ver:1,an:1,tile:"Comments on the model",sub:"Pins, @tags, version history",k:"Engineering · review",
   t:"Comments live on the model, not in a thread.",
-  b:`<ul><li>Drop a pin on the part and write the comment right there</li><li>@tag someone and they're notified</li><li>Reply and resolve in the same place</li><li>Every comment records the version it was raised on and the version it was resolved on</li></ul>`,
-  ill:1,
-  n:`The pins here are examples. In the platform: + Add Annotation, place pin, comment. Only @tagged people get notified, so tell them to tag.`},
-
- {ch:0,ver:1,ov:"status",flow:1,k:"1 · Design: sign-off",
+  b:`<ul><li>Drop a pin on the part and write the comment right there</li><li>@tag someone and they're notified</li><li>Reply and resolve in the same place</li><li>Every comment records the version it was raised on and resolved on</li></ul>`,ill:1,
+  tryit:"Hover or click the yellow pins.",
+  n:`Example pins. In the platform: + Add Annotation, place pin, comment. Only @tagged people get notified.`},
+ {id:"e3",type:"demo",sec:"eng",track:"eng",ver:1,ov:"status",flow:1,tile:"Sign-off",sub:"Approval status, not reply-all",k:"Engineering · sign-off",
   t:"Sign-off is a status, not a reply-all.",
-  b:`<p>Every asset moves through a review path you can see at a glance:</p><ul><li><b>Send for Review</b>, then Approve or Reject internally</li><li><b>Client Review</b>, then Client Approved, Rejected, Hold or Dropped</li><li><b>Live</b>, internal or public, only once it's approved</li></ul>`,
-  n:`Roles matter: content managers can submit but cannot approve their own work. Only Live Public shows up outside the company. That is the governance answer for IT.`},
+  b:`<ul><li><b>Send for Review</b>, then Approve or Reject internally</li><li><b>Client Review</b>, then Client Approved, Rejected, Hold or Dropped</li><li><b>Live</b>, internal or public, only once it's approved</li></ul><p>Sharing with a supplier? Internals are stripped automatically first.</p>`,
+  n:`Content managers can submit but not approve their own work. Only Live Public shows outside the company. ITAR/supplier angle: strip internals, send the shell.`},
+ {id:"e4",type:"demo",sec:"eng",track:"eng",ver:3,play:1,tile:"Work instructions",sub:"Assembly steps from the model",k:"Engineering · the shop floor",
+  t:"Work instructions, built from the same model.",
+  b:`<p>Assembly and service steps use the same parts and names. What used to take an animator two weeks is now minutes with VNTANA and the AI of your choice.</p><ul><li>Each step lights up its parts and frames the camera</li><li>Updates when the CAD does</li></ul>`,ill:1,
+  n:`Steps are illustrative, read from the model. OH1 work instruction and Bobcat harness demos go deeper.`},
 
- {ch:1,ver:2,vs:1,k:"2 · The CAD hub: version 2",
-  t:"Version 2: same CAD, now it looks like the product.",
-  b:`<p>We ran the same files through the Industrial Unwrap pipeline and assigned colors from the VNTANA Material Library, <b>by part number</b>.</p><ul><li>No re-modeling, no manual UV work</li><li>Pump red, steel, rubber, coated skid</li></ul>`,
-  tryit:"Use the version buttons below to flip between 1 and 2.",
-  n:`Credit Ivan's Industrial Unwrap pipeline here if anyone asks how. Colors are estimates, not Vac-Con's official finishes.`},
-
- {ch:1,ver:3,vs:1,k:"2 · The CAD hub: version 3",
-  t:"Version 3: photoreal materials from the library.",
-  b:`<p>Full library materials, baked to textures. Still the same asset, now on version 3.</p><ul><li>All versions live on one asset; nothing is lost</li><li>Comments and hotspots carry across versions</li><li>Every embed updates to the current version automatically, no re-embed</li></ul>`,
-  tryit:"Click V1, V2, V3 to show the whole journey.",
-  n:`This is the freshness point from the Salsify call: next year one thing changes, upload the new CAD as a new version and everything downstream updates. No new photo shoot.`},
-
- {ch:1,ver:3,rotate:1,k:"2 · The CAD hub: one source of truth",
-  t:"One asset, every format, safe to share.",
-  b:`<ul><li><b>Original CAD always kept</b>, next to the web versions</li><li>Web, AR and DCC formats out: GLB, USDZ, FBX</li><li>Proprietary internals stripped automatically before anything reaches a supplier or external destination</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul>`,
-  stat:["Up to 11x","purchase likelihood when buyers can explore a product in 3D"],
-  n:`Mention PLM triggers: when engineering approves in Windchill (or similar), it can publish to VNTANA automatically. Optimization is easily customizable per client.`},
-
- {ch:2,ver:3,ov:"renders",k:"3 · Sell: imagery",
+ {id:"m1",type:"demo",sec:"mkt",track:"mkt",ver:3,ov:"renders",tile:"Product images",sub:"No photo shoot",k:"Sales & Marketing · imagery",
   t:"Product images, without a photo shoot.",
-  b:`<p>These come from the same 3D asset. Any angle, any time, and when the design changes you render again instead of booking another shoot.</p><ul><li>Fixes "image coming soon" on the parts that never got photographed</li><li>Hero shots, close-ups, white background, lifestyle</li></ul>`,
+  b:`<p>Rendered from the same 3D asset. Any angle, any time; when the design changes, render again.</p><ul><li>Fixes "image coming soon" on parts that never got photographed</li><li>Hero shots, close-ups, white background, lifestyle</li></ul>`,
   stat:["67%","of B2B buyers weight images above technical specs"],
-  n:`Taco: imagery two months faster at about half the agency cost. Click the thumbnails.`},
-
- {ch:2,ver:3,hs:1,qr:1,k:"3 · Sell: the product page",
+  n:`Taco: imagery two months faster at about half the agency cost.`},
+ {id:"m2",type:"demo",sec:"mkt",track:"mkt",ver:3,hs:1,qr:1,tile:"3D + AR on the product page",sub:"Hotspots, AR, one embed",k:"Sales & Marketing · the product page",
   t:"3D, hotspots and AR on the product page.",
   b:`<p>The same asset embeds on the website with one tag. Hotspots explain the features; AR puts it on the shop floor at full size.</p><ul><li>Hotspots are placed in the platform, no code</li><li>Scan the code to see it in AR</li></ul>`,
   tryit:"Click a numbered pin.",
   stat:["Higher conversion","Doosan Bobcat: buyers evaluate on their own, without waiting for a rep"],
-  n:`These 5 hotspots are authored on the asset in the platform, so they show anywhere it's embedded. Full page: try.vntana.com/vaccon.html`},
-
- {ch:2,ver:3,ov:"dest",k:"3 · Sell: publish",
+  n:`Full page: try.vntana.com/vaccon.html`},
+ {id:"m3",type:"demo",sec:"mkt",track:"mkt",ver:3,pick:1,tile:"Parts catalog",sub:"Click a part, get the number",k:"Sales & Marketing · aftermarket",
+  t:"Click a part. Get the part number.",
+  b:`<p>Because the CAD kept every name, the model is already a parts catalog.</p><ul><li>The tech doesn't know what it's called, but can point at it</li><li>Part number, description and quantity, straight from the CAD</li><li>Straight to the order</li></ul>`,
+  tryit:"Click any part on the model.",
+  stat:["80%","of B2B buyers prefer self-serve evaluation"],
+  n:`Snap-on: "this would save five phone calls" to identify one widget. Aftermarket is often ~40% of revenue.`},
+ {id:"m4",type:"demo",sec:"mkt",track:"mkt",ver:3,ov:"dest",tile:"Every channel",sub:"Website, dealers, marketplaces",k:"Sales & Marketing · publish",
   t:"Publish once, everywhere it sells.",
   b:`<p>The asset goes out to a website, a dealer portal, parts catalogue, and a mobile device, and to marketplaces that take 3D.</p><ul><li>Each channel gets the format and spec it needs, automatically</li><li>Update the asset, and every channel updates</li></ul>`,
   stat:["73%","of industrial B2B buyers purchase online"],
-  n:`Amazon: once an asset is on VNTANA and you have the ASIN, it publishes automatically (Kohler does this). Home Depot, Lowe's too.`},
+  n:`Amazon: once an asset is on VNTANA and you have the ASIN, it publishes automatically (Kohler does this).`},
 
- {ch:3,ver:3,pick:1,k:"4 · Support: parts",
-  t:"Click a part. Get the part number.",
-  b:`<p>Because the CAD kept every name, the model is already a parts catalog.</p><ul><li>The tech in the field doesn't know what it's called, but can point at it</li><li>Part number, description and quantity, straight from the CAD</li><li>Straight to the order</li></ul>`,
-  tryit:"Click any part on the model.",
-  stat:["80%","of B2B buyers prefer self-serve evaluation"],
-  n:`Snap-on said this would save "five phone calls" to identify one widget. Aftermarket is often ~40% of revenue and too many sites still say "call this number".`},
-
- {ch:3,ver:3,play:1,k:"4 · Support: how it goes together",
-  t:"Assembly steps, built from the same model.",
-  b:`<p>Step-by-step work instructions use the same parts and names. What used to take an animator two weeks is now minutes with VNTANA and the AI of your choice.</p><ul><li>Each step lights up its parts and frames the camera</li><li>Updates when the CAD does</li></ul>`,
-  tryit:"Watch it play, or use Back and Next.",
-  ill:1,
-  n:`Steps here are illustrative, read from the model, not Vac-Con's procedure. Point to the OH1 work instruction or Bobcat harness demos if they want depth.`},
-
- {ch:4,ver:3,rotate:1,ov:"close",k:"The whole story",
-  t:"One CAD file. Every output.",
-  b:`<p>Design review, sign-off, versions, imagery, the product page, publishing, the parts catalog and the work instructions all came from one upload.</p>`,
+ {id:"close",type:"slide",label:"Wrap up",sec:"close",
   n:`Ask: "Where does a product spend the most time waiting today: review, imagery, or parts?" That's the first project.`}
 ];
+const IDX=Object.fromEntries(I.map((x,i)=>[x.id,i]));
+const TRACK={eng:I.filter(x=>x.track==="eng"),mkt:I.filter(x=>x.track==="mkt")};
+
+/* ================= diagrams ================= */
+function node(n){ const {x,y,w=210,h=76,t,s,cls="",b}=n; const lines=[].concat(t), sub=s?[].concat(s):[];
+  const total=lines.length*23+sub.length*20, y0=y+h/2-total/2+17;
+  return `<g class="nd ${cls}" data-b="${b}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>`+
+    lines.map((l,i)=>`<text x="${x+w/2}" y="${y0+i*23}">${l}</text>`).join("")+
+    sub.map((l,i)=>`<text class="s" x="${x+w/2}" y="${y0+lines.length*23+i*20}">${l}</text>`).join("")+`</g>`; }
+function curve(x1,y1,x2,y2){ const dx=Math.max(40,Math.abs(x2-x1)/2); return `M${x1} ${y1} C${x1+dx} ${y1}, ${x2-dx} ${y2}, ${x2} ${y2}`; }
+function edge(N,a,b,bld,cls=""){ const A=N[a],B=N[b]; const aw=A.w||210, ah=A.h||76, bh=B.h||76;
+  return `<path class="ln ${cls}" data-b="${bld}" marker-end="url(#ar${cls.includes("blue")?"B":cls.includes("red")?"R":""})" d="${curve(A.x+aw,A.y+ah/2,B.x-6,B.y+bh/2)}"/>`; }
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9bdc8"/></marker>
+  <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4B61F9"/></marker>
+  <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF5D35"/></marker></defs>`;
+function pill(x,y,t,b,w){ w=w||t.length*9+30; return `<g class="nd pain" data-b="${b}"><rect x="${x}" y="${y}" width="${w}" height="34" rx="17"/><text x="${x+w/2}" y="${y+23}">${t}</text></g>`; }
+
+// TODAY: four teams each pull content out of CAD their own way
+(function(){
+  const N={
+    eng:{x:30,y:385,w:220,h:150,t:["Engineering","CAD"],s:["SolidWorks · Inventor","Creo · NX"],cls:"eng",b:1},
+    shot:{x:330,y:130,t:"Screenshot",s:"one angle",b:2}, mail:{x:590,y:130,t:"Email thread",s:"14 replies",b:2}, rev:{x:850,y:130,t:"Reviewers",s:"sign off in replies",cls:"team",b:2},
+    step:{x:330,y:310,t:"Export STEP / FBX",s:"engineering time",b:3}, agency:{x:590,y:310,t:"3D agency",s:"rebuilds the model",b:3}, rend:{x:850,y:310,t:"6 renders",s:"fixed angles",b:3},
+    proto:{x:330,y:490,t:"Wait for a prototype",b:4}, shoot:{x:590,y:490,t:"Photo shoot",s:"studio + retouching",b:4}, pics:{x:850,y:490,t:"Product photos",b:4},
+    draw:{x:330,y:670,t:"2D exploded drawings",b:5}, tp:{x:590,y:670,t:"Tech pubs team",b:5}, pdf:{x:850,y:670,t:"PDF parts book",b:5},
+    mkt:{x:1110,y:400,t:"Marketing",cls:"team",b:6}, web:{x:1370,y:220,t:"Web team",s:"product page",cls:"team",b:6},
+    retail:{x:1370,y:420,t:"Amazon · retailers",s:"each its own spec",cls:"team",b:6}, dealer:{x:1370,y:670,t:"Dealer portal",cls:"team",b:6}};
+  let s=DEFS;
+  s+=edge(N,"eng","shot",2)+edge(N,"shot","mail",2)+edge(N,"mail","rev",2);
+  s+=edge(N,"eng","step",3)+edge(N,"step","agency",3)+edge(N,"agency","rend",3);
+  s+=edge(N,"eng","proto",4)+edge(N,"proto","shoot",4)+edge(N,"shoot","pics",4);
+  s+=edge(N,"eng","draw",5)+edge(N,"draw","tp",5)+edge(N,"tp","pdf",5);
+  s+=edge(N,"rend","mkt",6)+edge(N,"pics","mkt",6)+edge(N,"mkt","web",6)+edge(N,"mkt","retail",6)+edge(N,"pdf","dealer",6)+edge(N,"rend","retail",6)+edge(N,"pics","dealer",6)+edge(N,"pdf","web",6);
+  // loops
+  s+=`<path class="ln red" data-b="2" marker-end="url(#arR)" d="M955 130 C955 70, 140 60, 140 380"/><text class="lt red" data-b="2" x="560" y="80">"Which revision is this?"</text>`;
+  s+=`<path class="ln red" data-b="7" marker-end="url(#arR)" d="M1475 746 C1475 880, 140 880, 140 540"/><text class="lt red" data-b="7" x="640" y="868">Design change? Every row starts over.</text>`;
+  s+=pill(612,402,"4 to 8 weeks",3)+pill(612,582,"$$ per shot",4)+pill(870,762,"Out of date at print",5,180)+pill(1360,514,"Re-export per channel",6,200);
+  s+=Object.values(N).map(node).join("");
+  $("svgToday").innerHTML=s;
+})();
+
+// WITH VNTANA: one hub, two buckets
+(function(){
+  let s=DEFS;
+  s+=`<g data-b="1">`+node({x:50,y:290,w:330,h:330,t:["Engineering"],s:["","CAD: SolidWorks · Inventor","Creo · NX · STEP","","PLM: Windchill · Teamcenter","Vault · Epicor"],cls:"eng",b:1}).replace(' data-b="1"','')+`</g>`;
+  s+=`<path class="ln blue" data-b="2" marker-end="url(#arB)" d="M382 455 L 508 455"/><text class="lt blue" data-b="2" x="445" y="430" text-anchor="middle">API</text><text class="lt" data-b="2" x="445" y="490" text-anchor="middle" style="font-size:13px">auto-publish</text><text class="lt" data-b="2" x="445" y="507" text-anchor="middle" style="font-size:13px">on approval</text>`;
+  const rows=["Convert native CAD","Optimize, tuned per client","Strip internals","Add materials","Version every change","Review and approve"];
+  s+=`<g class="hub" data-b="2"><rect class="h" x="520" y="150" width="420" height="610" rx="24"/><text x="730" y="210" style="font-size:34px;font-weight:700">VNTANA</text><text x="730" y="240" style="font-size:15px;opacity:.8">one asset, every version</text>`+
+     rows.map((r,i)=>`<g class="row"><rect x="555" y="${270+i*78}" width="350" height="62" rx="12"/><text x="730" y="${308+i*78}">${r}</text></g>`).join("")+`</g>`;
+  s+=`<path class="ln blue" data-b="3" marker-end="url(#arB)" d="${curve(942,380,1062,270)}"/><path class="ln blue" data-b="3" marker-end="url(#arB)" d="${curve(942,530,1062,640)}"/>`;
+  const bucket=(y,title,items,track,b)=>`<g class="bk click" data-b="${b}" data-track="${track}"><rect class="f" x="1070" y="${y}" width="490" height="330" rx="22"/><text class="t" x="1105" y="${y+52}">${title}</text>`+
+     items.map((it,i)=>`<circle cx="1113" cy="${y+102+i*55}" r="7"/><text class="i" x="1135" y="${y+108+i*55}">${it}</text>`).join("")+`</g>`;
+  s+=bucket(105,"Engineering",TRACK.eng.map(x=>x.tile),"eng",3)+bucket(475,"Sales & Marketing",TRACK.mkt.map(x=>x.tile),"mkt",3);
+  s+=`<g data-b="4"><text class="lt" x="730" y="830" text-anchor="middle" style="font-size:20px;fill:#1A1A1A;font-weight:500">Vac-Con: 27 MB of Inventor files → a 4.3 MB web model, 152 parts, every name kept.</text><text class="lt" x="730" y="860" text-anchor="middle">Change the design? Upload a new version. Every box on the right updates.</text></g>`;
+  $("svgVntana").innerHTML=s;
+  $("svgVntana").querySelectorAll(".bk").forEach(g=>g.addEventListener("click",()=>go(IDX[TRACK[g.dataset.track][0].id])));
+})();
+
+// branch tiles
+function tiles(){ ["eng","mkt"].forEach(t=>{ $(t==="eng"?"tilesEng":"tilesMkt").innerHTML=TRACK[t].map((x,i)=>
+  `<button class="tile ${seen.has(x.id)?"seen":""}" data-go="${x.id}"><span class="n">${seen.has(x.id)?"&#10003;":i+1}</span><span><b>${x.tile}</b><small>${x.sub}</small></span></button>`).join(""); }); }
+document.querySelector(".br").addEventListener("click",e=>{ const t=e.target.closest("[data-go]"), g=e.target.closest("[data-track]");
+  if(t) go(IDX[t.dataset.go]); else if(g) go(IDX[TRACK[g.dataset.track][0].id]); });
 
 /* ================= navigation ================= */
-let cur=0;
-$("chapters").innerHTML=CH.map((c,i)=>`<button data-c="${i}"><span class="n">${i+1}</span><span class="t">${c}</span></button>`).join("");
-$("chapters").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; go(S.findIndex(s=>s.ch===+b.dataset.c)); };
-$("dots").innerHTML=S.map((_,i)=>`<i data-i="${i}" title="Step ${i+1}"></i>`).join("");
-$("dots").onclick=e=>{ const d=e.target.closest("i"); if(d) go(+d.dataset.i); };
-$("prev").onclick=()=>go(cur-1); $("next").onclick=()=>go(cur+1); $("restart").onclick=()=>go(0);
+let cur=0, build=0; const seen=new Set();
+$("secs").innerHTML=SECS.map(([k,l])=>`<button data-s="${k}">${l}</button>`).join("");
+$("secs").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; go(I.findIndex(x=>x.sec===b.dataset.s)); };
+$("logo").onclick=()=>go(0); $("toMap").onclick=()=>go(IDX.branch);
 $("notesBtn").onclick=()=>{ document.body.classList.toggle("show-notes"); $("notesBtn").classList.toggle("on"); };
-document.addEventListener("keydown",e=>{ if(e.target.closest("input,textarea")) return;
-  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){ e.preventDefault(); go(cur+1); }
-  else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); go(cur-1); }
+$("next").onclick=next; $("prev").onclick=prev;
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){ e.preventDefault(); next(); }
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); prev(); }
   else if(e.key.toLowerCase()==="n") $("notesBtn").click();
+  else if(e.key.toLowerCase()==="m") go(IDX.branch);
   else if(e.key==="Escape") clearPick(); });
 
-let playT=null;
-function go(i){
-  if(i<0||i>=S.length) return; cur=i; const s=S[i];
-  history.replaceState(null,"","?step="+(i+1));
-  // panel
-  $("story").innerHTML=`<div class="kicker mono">${s.k}</div><h2>${s.t}</h2><div class="body">${s.b}</div>`+
-    (s.tryit?`<div class="try">&#8594; ${s.tryit}</div>`:"")+
-    (s.stat?`<div class="stat"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>`:"")+
-    (s.ill?`<div><span class="illus">Example content for illustration</span></div>`:"");
-  $("story").scrollTop=0; $("notesTxt").innerHTML=s.n||"";
-  [...$("chapters").children].forEach((b,ci)=>{ b.classList.toggle("on",ci===s.ch); b.classList.toggle("done",ci<s.ch||s.ch===4); });
-  [...$("dots").children].forEach((d,di)=>{ d.className=di===i?"on":(di<i?"done":""); });
-  $("count").textContent=`${i+1} / ${S.length}`;
-  $("prev").disabled=i===0; $("next").disabled=i===S.length-1;
-  // stage
-  document.querySelectorAll(".ov").forEach(o=>o.classList.toggle("show",o.id==="ov-"+s.ov));
-  document.body.classList.toggle("hs-on",!!s.hs); document.body.classList.toggle("an-on",!!s.an);
-  document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open"));
-  $("versions").classList.toggle("show",!!s.vs); $("qrbox").classList.toggle("show",!!s.qr);
-  viewer.picking=!!(s.pick||s.hs); clearPick(); $("stepsUi").classList.remove("show"); clearInterval(playT); playT=null;
-  try{ viewer.enableAutoRotate=!!s.rotate; }catch(_){}
-  if(s.an){ document.querySelectorAll(".hs.ann").forEach((x,k)=>{ x.classList.toggle("open",k===0); if(k===0) setTimeout(()=>flipAnn(x),900); }); }
-  if(s.flow) runFlow(); if(s.ov==="dest") runDest(); if(s.ov==="renders") showRender(0);
-  setVersion(s.ver, ()=>{ home(); if(s.play) runAssy(); });
-  showBadge(s);
-}
-function showBadge(s){
-  const v=VERS[s.ver]; const hide=["email","status","renders","dest","close"].includes(s.ov)||s.pick||s.play;
-  $("badge").innerHTML=`<b><span class="tag">${v.label}</span>${v.b}</b>${v.d}`;
-  $("badge").classList.toggle("show",!hide);
-  $("versions").innerHTML=[1,2,3].map(n=>`<button data-v="${n}" class="${n===curVer?"on":""}"><b>V${n}</b><span>${VERS[n].short}</span></button>`).join('<span class="arrow">&#8594;</span>');
-}
-$("versions").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const n=+b.dataset.v; setVersion(n,home); S[cur]&&showBadge(Object.assign({},S[cur],{ver:n})); };
+function nextIndex(){ const it=I[cur];
+  if(it.track){ const L=TRACK[it.track], k=L.indexOf(it); if(k<L.length-1) return IDX[L[k+1].id];
+    const other=it.track==="eng"?"mkt":"eng"; return TRACK[other].every(x=>seen.has(x.id))?IDX.close:IDX.branch; }
+  if(it.id==="branch"){ const t=["eng","mkt"].find(t=>!TRACK[t].every(x=>seen.has(x.id))); return t?IDX[TRACK[t].find(x=>!seen.has(x.id)).id]:IDX.close; }
+  return Math.min(cur+1,I.length-1); }
+function next(){ const it=I[cur]; if(it.type==="slide"&&build<(it.b||0)){ build++; paintBuild(); return; } const n=nextIndex(); if(n!==cur) go(n); }
+function prev(){ const it=I[cur]; if(it.type==="slide"&&build>0){ build--; paintBuild(); return; }
+  if(it.track){ const L=TRACK[it.track], k=L.indexOf(it); go(k>0?IDX[L[k-1].id]:IDX.branch, true); return; }
+  if(it.id==="close"){ go(IDX.branch,true); return; }
+  if(cur>0) go(cur-1,true); }
+function paintBuild(){ const el=document.querySelector(`.slide[data-id="${I[cur].id}"]`); if(!el) return;
+  el.querySelectorAll("[data-b]").forEach(x=>x.classList.toggle("in",+x.dataset.b<=build)); updWhere(); }
 
-/* ================= viewer: versions + parts index ================= */
+let playT=null, flowT=null;
+function go(i,fromBack){
+  if(i<0||i>=I.length) return; cur=i; const it=I[i]; seen.add(it.id);
+  history.replaceState(null,"","?s="+it.id);
+  [...$("secs").children].forEach(b=>{ b.classList.toggle("on",b.dataset.s===it.sec); b.classList.toggle("seen",I.some(x=>x.sec===b.dataset.s&&seen.has(x.id))); });
+  $("notesTxt").innerHTML=it.n||"";
+  clearInterval(playT); clearInterval(flowT); clearPick();
+  document.body.classList.toggle("mode-slide",it.type==="slide");
+  if(it.type==="slide"){
+    document.querySelectorAll(".slide").forEach(s=>s.classList.toggle("on",s.dataset.id===it.id));
+    build=fromBack?(it.b||0):0; if(it.id==="branch") tiles(); paintBuild();
+    document.body.classList.remove("hs-on","an-on"); try{ viewer.enableAutoRotate=false; }catch(_){}
+    if(it.id==="vntana") setVersion(1);   // preload what comes next
+    return; }
+  // demo
+  $("panel").innerHTML=`<div class="kicker mono">${it.k}</div><h2>${it.t}</h2><div class="body">${it.b}</div>`+
+    (it.tryit?`<div class="try">&#8594; ${it.tryit}</div>`:"")+(it.stat?`<div class="stat"><b>${it.stat[0]}</b><span>${it.stat[1]}</span></div>`:"")+
+    (it.ill?`<div><span class="illus">Example content for illustration</span></div>`:"");
+  $("panel").scrollTop=0;
+  paintStrip(it);
+  document.querySelectorAll(".ov").forEach(o=>o.classList.toggle("show",o.id==="ov-"+it.ov));
+  document.body.classList.toggle("hs-on",!!it.hs); document.body.classList.toggle("an-on",!!it.an);
+  document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open"));
+  if(it.an) document.querySelectorAll(".hs.ann").forEach((x,k)=>{ x.classList.toggle("open",k===0); if(k===0) setTimeout(()=>flipAnn(x),900); });
+  $("versions").classList.toggle("show",!!it.vs); $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats);
+  viewer.picking=!!(it.pick||it.hs); $("stepsUi").classList.remove("show");
+  try{ viewer.enableAutoRotate=!!it.rotate; }catch(_){}
+  if(it.flow) runFlow(); if(it.ov==="dest") runDest(); if(it.ov==="renders") showRender(0);
+  setVersion(it.ver,()=>{ home(); if(it.play) runAssy(); });
+  showBadge(it.ver,it); updWhere();
+}
+function paintStrip(it){
+  if(it.sec==="how"){ $("strip").innerHTML=`<span class="lab mono">How it works</span>`+STRIP_HOW.map((s,k)=>`<button data-go="h${k+1}" class="${it.strip===k?"on":(seen.has("h"+(k+1))?"seen":"")}">${s}</button>`).join('<span class="ar">&#8594;</span>')+`<button class="map" data-go="branch">Two paths</button>`; return; }
+  const L=TRACK[it.track]; $("strip").innerHTML=`<span class="lab mono">${it.track==="eng"?"Engineering":"Sales & Marketing"}</span>`+
+    L.map(x=>`<button data-go="${x.id}" class="${x===it?"on":(seen.has(x.id)?"seen":"")}">${x.tile}</button>`).join("")+`<button class="map" data-go="branch">&#8592; Both paths</button>`; }
+$("strip").onclick=e=>{ const b=e.target.closest("[data-go]"); if(b) go(IDX[b.dataset.go]); };
+function updWhere(){ const it=I[cur], sec=SECS.find(s=>s[0]===it.sec)[1];
+  let pos=""; if(it.track){ const L=TRACK[it.track]; pos=` · ${L.indexOf(it)+1} of ${L.length}`; }
+  else if(it.sec==="how"&&it.strip!=null) pos=` · ${it.strip+1} of 4`;
+  const nx=I[nextIndex()]; const nlabel=(it.type==="slide"&&build<(it.b||0))?"Next":(nx===it?"":"Next: "+(nx.tile||nx.label));
+  $("where").innerHTML=`<b>${sec}</b>${pos}`+(it.id==="branch"?` &nbsp;·&nbsp; press M anytime to come back here`:"");
+  $("next").textContent=nlabel||"Next"; $("next").disabled=(nx===it&&!(it.type==="slide"&&build<(it.b||0)));
+  $("prev").disabled=cur===0&&build===0; }
+
+/* ================= viewer ================= */
 let curVer=null, pendingCb=null, v3url=null, v3usdz=null, ready=false, leaves=[], byPn={}, leafTop={};
 const pnOf=s=>s.replace(/\.\d+$/,"").replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim();
 function setVersion(n,cb){
   if(n===3&&!v3url){ pendingCb=()=>setVersion(3,cb); return; }
   if(n===curVer){ if(ready) cb&&cb(); else pendingCb=cb; return; }
-  curVer=n; ready=false; pendingCb=cb;
+  curVer=n; ready=false; pendingCb=cb||null;
   $("ldTxt").textContent=`Loading ${VERS[n].label}`; $("ld").classList.add("show");
   viewer.src=n===3?v3url:VERS[n].src;
   try{ viewer.usdzSrc=n===3?(v3usdz||""):""; }catch(_){}
   [...$("versions").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",+b.dataset.v===n));
 }
+function showBadge(n,it){
+  const v=VERS[n]; const hide=it.ov||it.pick||it.play;
+  $("badge").innerHTML=`<b><span class="tag">${v.label}</span>${v.b}</b>${v.d}`; $("badge").classList.toggle("show",!hide);
+  $("versions").innerHTML=[1,2,3].map(k=>`<button data-v="${k}" class="${k===n?"on":""}"><b>V${k}</b><span>${VERS[k].short}</span></button>`).join('<span class="arrow">&#8594;</span>'); }
+$("versions").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const n=+b.dataset.v; setVersion(n,home); showBadge(n,I[cur]); };
 function walkSG(){ const sg=viewer.sceneGraph, out=[];
   if(sg)(function w(n,path){ const p=n.name?[...path,n.name]:path;
     if((n.type==="mesh"||n.type==="primitive")&&!(n.children||[]).some(c=>c.type==="primitive")) out.push({uuid:n.uuid,segs:p});
     (n.children||[]).forEach(c=>w(c,p)); })(sg,[]);
   return out; }
 function buildIndex(tries){
-  const f=walkSG();
-  if(!f.length){ if(tries>0) setTimeout(()=>buildIndex(tries-1),300); return; }
+  const f=walkSG(); if(!f.length){ if(tries>0) setTimeout(()=>buildIndex(tries-1),300); return; }
   leaves=f; byPn={}; leafTop={};
   f.forEach(l=>{ const pns=[...new Set(l.segs.map(pnOf))].filter(p=>ROW[p]);
-    pns.forEach(p=>(byPn[p]=byPn[p]||[]).push(l.uuid));
-    leafTop[l.uuid]=pns.find(p=>!ROW[p].sub)||pns[0]; });
+    pns.forEach(p=>(byPn[p]=byPn[p]||[]).push(l.uuid)); leafTop[l.uuid]=pns.find(p=>!ROW[p].sub)||pns[0]; });
   ready=true; $("ld").classList.remove("show");
   const cb=pendingCb; pendingCb=null; cb&&cb();
-  if(!window.__pre){ window.__pre=1; [1,2].forEach(k=>fetch(VERS[k].src).catch(()=>{})); }   // warm the cache for the version flips
+  if(!window.__pre){ window.__pre=1; [1,2].forEach(k=>fetch(VERS[k].src).catch(()=>{})); }
 }
 viewer.addEventListener("load",()=>buildIndex(60));
 const uuidsFor=pns=>[...new Set(pns.flatMap(p=>byPn[p]||[]))];
 function clearFx(){ try{["glow","outline","highlight","dim"].forEach(e=>viewer.clearEffect(e));}catch(_){} }
 function highlight(pns,{dim=true,focus=true}={}){
-  clearFx(); if(!ready||!pns||!pns.length) return;
-  const hit=new Set(uuidsFor(pns));
-  try{ hit.forEach(u=>viewer.setEffect(u,"highlight","outline"));
-       if(dim) leaves.forEach(l=>{ if(!hit.has(l.uuid)) viewer.setEffect(l.uuid,"dim"); }); }catch(_){}
-  if(focus) try{ viewer.focusNodes&&viewer.focusNodes([...hit]); }catch(_){}
-}
+  clearFx(); if(!ready||!pns||!pns.length) return; const hit=new Set(uuidsFor(pns));
+  try{ hit.forEach(u=>viewer.setEffect(u,"highlight","outline")); if(dim) leaves.forEach(l=>{ if(!hit.has(l.uuid)) viewer.setEffect(l.uuid,"dim"); }); }catch(_){}
+  if(focus) try{ viewer.focusNodes&&viewer.focusNodes([...hit]); }catch(_){} }
 function home(){ clearFx(); try{ viewer.centerCamera(); }catch(_){} }
-
 fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.json()).then(p=>{
   const m=((p.response||{}).asset||{}).models||[];
   const g=m.find(x=>(x.conversionFormat??x.type)==="GLB"), z=m.find(x=>(x.conversionFormat??x.type)==="USDZ");
@@ -500,50 +652,37 @@ fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.j
 }).catch(()=>{ $("ldTxt").textContent="Could not load the model"; $("ld").classList.add("show"); });
 
 /* ================= stage pieces ================= */
-// status flow
+$("stats").innerHTML=[["27 MB → 4.3 MB","Inventor files → web model"],["152","components placed"],["233,503","polygons, tuned for the web"],["29 / 29","part numbers kept"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 const FLOW=[["Draft","in progress"],["Send for Review","internal"],["Approved","internal sign-off"],["Client Review","customer"],["Client Approved","customer sign-off"],["Live Public","on the web"]];
-$("flowRow").innerHTML=FLOW.map((f,i)=>`<div class="st" data-i="${i}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('<span class="ar">&#8594;</span>');
-let flowT=null;
-function runFlow(){ clearInterval(flowT); let k=0; const els=[...$("flowRow").querySelectorAll(".st")];
-  const paint=()=>els.forEach((e,i)=>e.className="st"+(i===k?" on":(i<k?" done":"")));
-  paint(); flowT=setInterval(()=>{ if(!S[cur].flow){ clearInterval(flowT); return; } k=(k+1)%els.length; paint(); },1400); }
-
-// renders
+$("flowRow").innerHTML=FLOW.map((f,i)=>`<div class="st"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('<span class="ar">&#8594;</span>');
+function runFlow(){ let k=0; const els=[...$("flowRow").querySelectorAll(".st")];
+  const paint=()=>els.forEach((e,i)=>e.className="st"+(i===k?" on":(i<k?" done":""))); paint();
+  flowT=setInterval(()=>{ k=(k+1)%els.length; paint(); },1400); }
 const RENDERS=[["render_hero.jpg","Hero"],["render_shaft-side.jpg","Shaft side"],["render_motor-mount.jpg","Motor mount close-up"],["render_pump-closeup.jpg","Pump close-up"]];
 $("rThumbs").innerHTML=RENDERS.map((r,i)=>`<img src="assets/vaccon/${r[0]}" data-i="${i}" alt="${r[1]}">`).join("");
 $("rThumbs").onclick=e=>{ const t=e.target.closest("img"); if(t) showRender(+t.dataset.i); };
 function showRender(i){ $("rBig").src="assets/vaccon/"+RENDERS[i][0]; $("rCap").textContent=RENDERS[i][1]+" · rendered from the same 3D asset";
   [...$("rThumbs").children].forEach((t,k)=>t.classList.toggle("on",k===i)); }
-
-// destinations
 const DEST=[["Your site","Website","3D, hotspots and AR on the product page"],["Dealers","Dealer portal","The same asset, behind the dealer login"],["Aftermarket","Parts catalogue","Click a part, get the number"],["In the field","Mobile device","AR on the shop floor"],
   ["Marketplace","Amazon","3D on the listing, published by ASIN"],["Marketplace","Home Depot · Lowe's","Retailer 3D and AR specs, met automatically"],["Your stack","PLM · ERP · PIM","Open APIs and webhooks"],["Content","Images and video","Renders and turntables from the model"]];
-$("destGrid").innerHTML=DEST.map(d=>`<div class="card"><span class="k mono">${d[0]}</span><b>${d[1]}</b><span>${d[2]}</span></div>`).join("");
+$("destGrid").innerHTML=DEST.map(d=>`<div class="card"><span class="k2 mono">${d[0]}</span><b>${d[1]}</b><span>${d[2]}</span></div>`).join("");
 function runDest(){ const c=[...$("destGrid").children]; c.forEach(x=>x.classList.remove("in")); c.forEach((x,i)=>setTimeout(()=>x.classList.add("in"),120+i*110)); }
-
-// AR QR (points at the live product page)
 try{ new QRCode($("qr"),{text:new URL("vaccon.html?ar=1",location.href).href,width:104,height:104,correctLevel:QRCode.CorrectLevel.M}); }catch(_){}
 
-// click-a-part
 viewer.addEventListener("object-select",e=>{
-  if(!S[cur].pick) return;
+  if(!I[cur].pick) return;
   const hit=((e.detail&&e.detail.intersections)||[])[0]; const pn=hit&&leafTop[hit.uuid];
   if(!pn){ clearPick(); home(); return; }
   const r=ROW[pn]; highlight([pn],{dim:true,focus:false});
-  $("pick").innerHTML=`<span class="pn">${r.pn}</span><div class="d"><b>${r.desc}</b><span>Qty ${r.qty} in this assembly · from Vac-Con's CAD</span></div><button class="add" type="button">Add to quote</button>`;
-  $("pick").classList.add("show");
-});
-function clearPick(){ $("pick").classList.remove("show"); if(S[cur]&&S[cur].pick) clearFx(); }
-
-// assembly steps
+  $("pick").innerHTML=`<span class="pn">${r.pn}</span><div class="d"><b>${r.desc}</b><span>Qty ${r.qty} in this assembly · name and number from Vac-Con's CAD</span></div>`+(I[cur].track?`<button class="add" type="button">Add to quote</button>`:"");
+  $("pick").classList.add("show"); $("stats").classList.remove("show"); });
+function clearPick(){ $("pick").classList.remove("show"); if(I[cur]&&I[cur].pick){ clearFx(); if(I[cur].stats) $("stats").classList.add("show"); } }
 function runAssy(){ let k=0;
-  const show=()=>{ const a=ASSY[k]; highlight(a.parts,{dim:true,focus:k<ASSY.length-1});
-    if(k===ASSY.length-1) try{ viewer.centerCamera(); }catch(_){}
-    $("stepsUi").innerHTML=`<span class="sn">${k+1}</span><div><b>${a.t}</b><span>${a.parts.length>4?a.parts.length+" part numbers":a.parts.join(", ")}</span></div>`;
-    $("stepsUi").classList.add("show"); };
-  show(); clearInterval(playT); playT=setInterval(()=>{ if(!S[cur].play){ clearInterval(playT); return; } k=(k+1)%ASSY.length; show(); },2600); }
+  const show=()=>{ const a=ASSY[k]; highlight(a.parts,{dim:true,focus:k<ASSY.length-1}); if(k===ASSY.length-1) try{ viewer.centerCamera(); }catch(_){}
+    $("stepsUi").innerHTML=`<span class="sn">${k+1}</span><div><b>${a.t}</b><span>${a.parts.length>4?a.parts.length+" part numbers":a.parts.join(", ")}</span></div>`; $("stepsUi").classList.add("show"); };
+  show(); playT=setInterval(()=>{ k=(k+1)%ASSY.length; show(); },2600); }
 
-/* hotspots authored on the asset (loaded from the public API; only ones with a bold title) */
+/* hotspots authored on the asset (public API; only ones with a bold title) */
 fetch(`${BASE}/hotspots/search/organizations/${ORG}/clients/${WS}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({productUuid:UUID,page:1,size:50})})
  .then(r=>r.json()).then(j=>{
   const order=["giant lp301 pump","vibration-isolated skid","reinforced pump box mounting","motor mount and coupling","shaft guard"];
@@ -561,8 +700,8 @@ fetch(`${BASE}/hotspots/search/organizations/${ORG}/clients/${WS}`,{method:"POST
  }).catch(()=>{});
 document.addEventListener("click",e=>{ if(!e.target.closest(".hs")) document.querySelectorAll(".phs .hs.open").forEach(x=>x.classList.remove("open")); });
 
+/* example review comments (illustrative), same frame as the hotspots */
 function flipAnn(h){ const r=h.getBoundingClientRect(), sb=viewer.getBoundingClientRect(); h.classList.toggle("flip",r.left-sb.left>sb.width*0.55); }
-/* example review comments (illustrative), placed in the same frame as the hotspots */
 const ANN=[
   {pos:"0.1428m 0.16m -0.0924m",who:"Engineering · V1",t:"Pump moved 10 mm aft in this revision. OK for the hose routing?",v:"Raised on V1"},
   {pos:"0.1995m -0.0732m 0.4098m",who:"Purchasing · V1",t:"@Engineering is this the same isolator we stock for the other skids?",v:"Raised on V1 · resolved on V2"},
@@ -573,9 +712,10 @@ ANN.forEach((a,i)=>{ const el=document.createElement("vntana-hotspot"); el.class
     document.querySelectorAll(".hs.ann.open").forEach(x=>x.classList.remove("open")); if(!was){ h.classList.add("open"); flipAnn(h); } });
   viewer.appendChild(el); });
 
-/* start */
-const q=parseInt(new URLSearchParams(location.search).get("step"),10);
-go(q>=1&&q<=S.length?q-1:0);
+/* start (deep link: ?s=<id>, e.g. ?s=branch or ?s=m3) */
+const q=new URLSearchParams(location.search).get("s");
+setVersion(3);
+go(q&&IDX[q]!=null?IDX[q]:0);
 </script>
 </body>
 </html>
