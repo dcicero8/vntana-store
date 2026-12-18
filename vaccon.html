@@ -27,13 +27,15 @@
   .hero{position:relative;color:#fff;background:#000}
   .hero .wrap{position:relative;padding-top:2.4rem;padding-bottom:2.4rem;display:grid;grid-template-columns:1fr 400px;gap:2.4rem;align-items:center}
   /* diagonal split: original CAD (top left) vs VNTANA materials (bottom right), same camera */
-  .split{position:relative;aspect-ratio:1100/717;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .split{position:relative;aspect-ratio:1100/729;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .split .top{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
-  .split::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fff;clip-path:polygon(61.6% 0,62.4% 0,38.4% 100%,37.6% 100%)}
+  .split .top{clip-path:polygon(0 0,50% 0,28% 100%,0 100%)}
+  .split::before,.split::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+  .split::before{background:#9aa0a8;clip-path:polygon(49.25% 0,50.75% 0,28.75% 100%,27.25% 100%)}
+  .split::after{background:#fff;clip-path:polygon(49.6% 0,50.4% 0,28.4% 100%,27.6% 100%)}
   .split .lbl{position:absolute;z-index:2;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .5rem;border-radius:3px}
-  .split .l1{left:.6rem;top:.6rem;background:var(--red);color:#fff}
-  .split .l2{right:.6rem;bottom:.6rem;background:rgba(255,255,255,.92);color:#2b3036;border:1px solid #d6d9de}
+  .split .l1{left:.6rem;top:.6rem;background:rgba(255,255,255,.92);color:#2b3036;border:1px solid #d6d9de}
+  .split .l2{right:.6rem;bottom:.6rem;background:var(--red);color:#fff}
   @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.split{max-width:420px}}
   .hero .kick{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
   .hero h1{font-size:2.4rem;font-weight:600;line-height:1.15;margin:.4rem 0 .6rem;max-width:640px}
@@ -218,9 +220,9 @@
   <div class="row"><a class="btn primary" href="#" id="heroParts">Find a part</a><a class="btn light" href="#" onclick="return false">Find a Dealer Near You</a></div>
   </div>
   <figure class="split" aria-label="The same 3D model: original CAD colors and with VNTANA materials">
-    <img src="assets/vaccon/hero_split_cad.jpg?v=1" alt="711-58067 as it comes out of CAD">
-    <img class="top" src="assets/vaccon/hero_split_vntana.jpg?v=1" alt="711-58067 with VNTANA materials">
-    <span class="lbl l1">With VNTANA</span><span class="lbl l2">Original CAD</span>
+    <img src="assets/vaccon/hero_split2_vntana.jpg?v=1" alt="711-58067 with VNTANA materials">
+    <img class="top" src="assets/vaccon/hero_split2_cad.jpg?v=1" alt="711-58067 as it comes out of CAD">
+    <span class="lbl l1">Original CAD</span><span class="lbl l2">With VNTANA</span>
   </figure>
 </div></section>
 
