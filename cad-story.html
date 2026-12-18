@@ -179,6 +179,18 @@
   .ov.show{display:flex}
   .ov.dim{background:rgba(245,246,248,.88);backdrop-filter:blur(3px)}
   .ov.solid{background:#fff}
+  .sgwrap{position:absolute;top:64px;right:18px;z-index:6;width:min(400px,40%);max-height:calc(100% - 180px);display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.08);overflow:hidden}
+  .sgwrap.show{display:flex}
+  .sghd{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .sghd b{font-size:13.5px}.sghd span{font-size:11.5px;color:var(--mute)}
+  .sgl{flex:1;min-height:0;overflow:auto;padding:6px 0;font-size:12.5px}
+  .sgr{display:flex;align-items:center;gap:6px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+  .sgr:hover{background:#f3f5ff}.sgr.on{background:#e6eaff}
+  .sgr i{font-style:normal;width:14px;color:var(--mute);text-align:center;flex:none}
+  .sgr .pn{font-family:"Roboto Mono","Courier New",monospace;color:var(--blue);flex:none}
+  .sgr .ds{overflow:hidden;text-overflow:ellipsis;color:#333}
+  .sgr .ct{color:var(--mute);font-size:11px;flex:none}
+  .sgk{display:none}.sgk.open{display:block}
   .stats{position:absolute;left:18px;bottom:18px;z-index:6;display:none;gap:10px}
   .stats.show{display:flex}
   .stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
@@ -449,6 +461,7 @@
       <div class="ld" id="ld"><i></i><span id="ldTxt">Loading</span></div>
       <div class="versions" id="versions"></div>
       <div class="stats" id="stats"></div>
+      <div class="sgwrap" id="sgwrap"><div class="sghd"><b>Scene tree</b><span>names from the CAD</span></div><div class="sgl" id="sgl"></div></div>
       <div class="pick" id="pick"></div>
       <div class="ptip" id="ptip"></div>
       <div class="steps-ui" id="stepsUi"></div>
@@ -643,10 +656,10 @@ const I=[
   b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API.</p><ul><li>SolidWorks, Inventor, Creo, NX, STEP and more</li><li>Vac-Con sent an Inventor pack-and-go, exactly as engineering saved it</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul>`,
   tryit:"Drag to spin it. This is the raw CAD.",
   n:`Windchill, Teamcenter, Vault, Epicor: API + webhooks. The trigger is usually an approval or release state.`},
- {id:"h2",type:"demo",label:"Optimize",sec:"how",strip:1,ver:1,pick:1,stats:1,k:"How it works · 2",
+ {id:"h2",type:"demo",label:"Optimize",sec:"how",strip:1,ver:2,pick:1,stats:1,sg:1,k:"How it works · 2",
   t:"Optimized automatically, without losing a single part name.",
-  b:`<p>The heavy CAD becomes a light web model, tuned per client, with the assembly structure intact.</p><ul><li>Every component keeps its part number</li><li>Sub-assemblies kept</li><li>Proprietary internals can be stripped before anything leaves the company</li></ul>`,
-  tryit:"Click any part: the name came straight from the CAD.",
+  b:`<p>The heavy CAD becomes a light web model, tuned per client, with the assembly structure intact.</p><ul><li>Every component keeps its part number and CAD description, right in the scene tree</li><li>Sub-assemblies kept</li><li>Proprietary internals can be stripped before anything leaves the company</li></ul>`,
+  tryit:"Open the scene tree, or click any part: number and description came straight from the CAD.",
   n:`Optimization is easily customizable per client. The part names are what make parts catalogs and work instructions possible later.`},
  {id:"h3",type:"demo",label:"Materials + versions",sec:"how",strip:2,ver:2,vs:1,k:"How it works · 3",
   t:"Materials, then a new version for every change.",
@@ -845,7 +858,7 @@ function go(i,fromBack){
   document.body.classList.toggle("hs-on",!!it.hs); document.body.classList.toggle("an-on",!!it.an);
   document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open"));
   if(it.an) document.querySelectorAll(".hs.ann").forEach((x,k)=>{ x.classList.toggle("open",k===0); if(k===0) setTimeout(()=>flipAnn(x),900); });
-  $("versions").classList.toggle("show",!!it.vs); $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats);
+  $("versions").classList.toggle("show",!!it.vs); $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats); $("sgwrap").classList.toggle("show",!!it.sg); if(!it.sg) document.querySelectorAll(".sgr.on").forEach(x=>x.classList.remove("on"));
   viewer.picking=!!(it.pick||it.hs); $("stepsUi").classList.remove("show");
   try{ viewer.enableAutoRotate=!!it.rotate; }catch(_){}
   if(it.flow) runFlow(); if(it.ov==="dest") runDest(); if(it.ov==="renders") showRender(0);
@@ -898,11 +911,36 @@ function buildIndex(tries){
   leaves=f; byPn={}; leafTop={};
   f.forEach(l=>{ const pns=[...new Set(l.segs.map(pnOf))].filter(p=>ROW[p]);
     pns.forEach(p=>(byPn[p]=byPn[p]||[]).push(l.uuid)); leafTop[l.uuid]=pns.find(p=>!ROW[p].sub)||pns[0]; });
-  ready=true; $("ld").classList.remove("show");
+  ready=true; $("ld").classList.remove("show"); paintTree();
   const cb=pendingCb; pendingCb=null; cb&&cb();
   if(!window.__pre){ window.__pre=1; [1,2].forEach(k=>fetch(VERS[k].src).catch(()=>{})); }
 }
 viewer.addEventListener("load",()=>buildIndex(60));
+/* scene tree panel (Optimize slide): built from the documented viewer.sceneGraph, so it shows the names
+   exactly as they are in the platform asset; body rows that repeat their part's name are folded in */
+function paintTree(){
+  const sg=viewer.sceneGraph; if(!sg) return;
+  let asm=null; (function f(n){ if(asm) return; if(/^711-58067/.test(n.name||"")) asm=n; else (n.children||[]).forEach(f); })(sg);
+  if(!asm) { $("sgl").innerHTML=""; return; }
+  const leafU=n=>{ const o=[]; (function w(x){ if((x.type==="mesh"||x.type==="primitive")&&!(x.children||[]).some(c=>c.type==="primitive")) o.push(x.uuid); (x.children||[]).forEach(w); })(n); return o; };
+  // fabricated parts and sub-assemblies first (higher part numbers), hardware last, instances in order
+  const sk=t=>{ const m=(t||"").match(/^(\d{3})-(\d{4,5})(?::(\d+))?/); return m?[-(+m[1]),+m[2],+(m[3]||0)]:[1,0,0]; };
+  const kids=n=>(n.children||[]).filter(c=>c.name&&c.type!=="primitive"&&c.name.replace(/_NEW_\d+_\d+$/,"")!==n.name)
+    .sort((x,y)=>{ const a=sk(x.name),b=sk(y.name); return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]; });
+  const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const row=(n,d,open)=>{ const k=kids(n), m=(n.name||"").match(/^(\S+)\s+(.*)$/);
+    const lab=m&&/^\d{3}-\d{4}/.test(m[1])?`<span class="pn">${esc(m[1])}</span><span class="ds">${esc(m[2])}</span>`:`<span class="ds">${esc(n.name)}</span>`;
+    return `<div class="sgr" data-u="${n.uuid}" style="padding-left:${12+d*16}px"><i>${k.length?(open?"&#8722;":"+"):""}</i>${lab}${k.length?`<span class="ct">(${k.length})</span>`:""}</div>`+
+      (k.length?`<div class="sgk${open?" open":""}">${k.map(c=>row(c,d+1,false)).join("")}</div>`:""); };
+  window.__sgLeaves={}; (function idx(n){ window.__sgLeaves[n.uuid]=leafU(n); (n.children||[]).forEach(idx); })(asm);
+  $("sgl").innerHTML=row(asm,0,true);
+}
+$("sgl").onclick=e=>{ const r=e.target.closest(".sgr"); if(!r) return;
+  if(e.target.tagName==="I"&&r.nextElementSibling&&r.nextElementSibling.classList.contains("sgk")){ const k=r.nextElementSibling; k.classList.toggle("open"); e.target.innerHTML=k.classList.contains("open")?"&#8722;":"+"; return; }
+  document.querySelectorAll(".sgr.on").forEach(x=>x.classList.remove("on")); r.classList.add("on");
+  const hit=new Set(window.__sgLeaves[r.dataset.u]||[]); if(!hit.size) return;
+  try{ ["glow","outline","highlight","dim"].forEach(x=>viewer.clearEffect(x)); hit.forEach(u=>viewer.setEffect(u,"highlight","outline")); leaves.forEach(l=>{ if(!hit.has(l.uuid)) viewer.setEffect(l.uuid,"dim"); }); viewer.focusNodes&&viewer.focusNodes([...hit]); }catch(_){}
+};
 const uuidsFor=pns=>[...new Set(pns.flatMap(p=>byPn[p]||[]))];
 function clearFx(){ try{["glow","outline","highlight","dim"].forEach(e=>viewer.clearEffect(e));}catch(_){} }
 function highlight(pns,{dim=true,focus=true}={}){
@@ -922,7 +960,7 @@ fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.j
 }).catch(()=>{ $("ldTxt").textContent="Could not load the model"; $("ld").classList.add("show"); });
 
 /* ================= stage pieces ================= */
-$("stats").innerHTML=[["27 MB → 1.9 MB","Inventor files → web model"],["152","components placed"],["43,091","triangles, tuned for the web"],["29 / 29","part numbers kept"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+$("stats").innerHTML=[["27 MB → 4.2 MB","Inventor files → web model"],["152","components placed"],["51,048","triangles, tuned for the web"],["29 / 29","parts named from the CAD"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 /* sign-off: animated status change on a look-alike of the platform's asset page */
 const STEPS=["Draft","Send for Review","Approved internally","Live Public"];
 let sT=[];
