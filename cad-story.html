@@ -179,7 +179,7 @@
   .ov.show{display:flex}
   .ov.dim{background:rgba(245,246,248,.88);backdrop-filter:blur(3px)}
   .ov.solid{background:#fff}
-  .sgwrap{position:absolute;top:64px;right:18px;z-index:6;width:min(400px,40%);max-height:calc(100% - 180px);display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.08);overflow:hidden}
+  .sgwrap{position:absolute;top:64px;right:18px;z-index:6;width:min(470px,46%);max-height:calc(100% - 180px);display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.08);overflow:hidden}
   .sgwrap.show{display:flex}
   .sghd{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line)}
   .sghd b{font-size:13.5px}.sghd span{font-size:11.5px;color:var(--mute)}
@@ -190,6 +190,14 @@
   .sgr .pn{font-family:"Roboto Mono","Courier New",monospace;color:var(--blue);flex:none}
   .sgr .ds{overflow:hidden;text-overflow:ellipsis;color:#333}
   .sgr .ct{color:var(--mute);font-size:11px;flex:none}
+  .sgr .mt{display:none}
+  #sgwrap.mat .sgr .mt{margin-left:auto;padding-left:8px;display:flex !important;align-items:center;gap:5px;color:var(--mute);font-size:11px;flex:none}
+  .sgr .mt b{width:10px;height:10px;border-radius:50%;border:1px solid #0002;display:inline-block}
+  .sgr .ds{min-width:0}
+  .ctl{position:absolute;top:64px;right:18px;z-index:6;display:none;gap:8px}
+  .ctl.show{display:flex}
+  .ctl button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
   .sgk{display:none}.sgk.open{display:block}
   .stats{position:absolute;left:18px;bottom:18px;z-index:6;display:none;gap:10px}
   .stats.show{display:flex}
@@ -461,7 +469,8 @@
       <div class="ld" id="ld"><i></i><span id="ldTxt">Loading</span></div>
       <div class="versions" id="versions"></div>
       <div class="stats" id="stats"></div>
-      <div class="sgwrap" id="sgwrap"><div class="sghd"><b>Scene tree</b><span>names from the CAD</span></div><div class="sgl" id="sgl"></div></div>
+      <div class="ctl" id="ctl"><button id="bRot">&#8635; Rotate</button><button id="bExp">Exploded view</button></div>
+      <div class="sgwrap" id="sgwrap"><div class="sghd"><b>Scene tree</b><span id="sgsub">names from the CAD</span></div><div class="sgl" id="sgl"></div></div>
       <div class="pick" id="pick"></div>
       <div class="ptip" id="ptip"></div>
       <div class="steps-ui" id="stepsUi"></div>
@@ -664,9 +673,9 @@ const I=[
  {id:"h3",type:"demo",label:"Materials + versions",sec:"how",strip:2,ver:2,vs:1,k:"How it works · 3",
   t:"Materials, then a new version for every change.",
   b:`<p>The same upload, three versions on one asset:</p><ul><li><b>V1</b> the CAD as converted, 1.9 MB</li><li><b>V2</b> library colors by part number, no manual UV work, 4.2 MB</li><li><b>V3</b> full library materials, 6.0 MB</li></ul><p>Each version adds detail, and the file grows with it, still light enough for a phone.</p><p>Comments and hotspots carry across versions, and every embed updates to the current version automatically.</p>`,
-  tryit:"Click V1, V2, V3 below.",
+  tryit:"Click V1, V2, V3 below. V2 shows the library material each part number got; on V3, try Exploded view.",
   n:`Freshness: next year one thing changes, upload the new CAD as a new version, everything downstream updates. No new photo shoot. (Industrial Unwrap is Ivan's pipeline.)`},
- {id:"h4",type:"demo",label:"One asset, every team",sec:"how",strip:3,ver:3,rotate:1,k:"How it works · 4",
+ {id:"h4",type:"demo",label:"One asset, every team",sec:"how",strip:3,ver:3,ctl:1,k:"How it works · 4",
   t:"One asset. Every team pulls from it.",
   b:`<ul><li><b>Original CAD always kept</b>, next to the web versions</li><li>GLB, USDZ and FBX out, plus renders</li><li>Review status and permissions on every asset</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
   stat:["2 weeks → 15 minutes","Astec: engineers used to spend 2 weeks prepping one model. VNTANA automates it."],
@@ -858,9 +867,9 @@ function go(i,fromBack){
   document.body.classList.toggle("hs-on",!!it.hs); document.body.classList.toggle("an-on",!!it.an);
   document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open"));
   if(it.an) document.querySelectorAll(".hs.ann").forEach((x,k)=>{ x.classList.toggle("open",k===0); if(k===0) setTimeout(()=>flipAnn(x),900); });
-  $("versions").classList.toggle("show",!!it.vs); $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats); $("sgwrap").classList.toggle("show",!!it.sg); if(!it.sg) document.querySelectorAll(".sgr.on").forEach(x=>x.classList.remove("on"));
+  $("versions").classList.toggle("show",!!it.vs); $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats); resetCtl();
   viewer.picking=!!(it.pick||it.hs); $("stepsUi").classList.remove("show");
-  try{ viewer.enableAutoRotate=!!it.rotate; }catch(_){}
+  try{ viewer.enableAutoRotate=false; }catch(_){}
   if(it.flow) runFlow(); if(it.ov==="dest") runDest(); if(it.ov==="renders") showRender(0);
   if(it.ov==="pdp"&&!$("pdpFrame").src) $("pdpFrame").src=EMBED;
   setVersion(it.ver,()=>{ home(); if(it.play) runAssy(); });
@@ -890,7 +899,7 @@ const pnOf=s=>{ s=s.replace(/_NEW_\d+_\d+$/,"").replace(/\.\d+$/,"");
 function setVersion(n,cb){
   if(n===3&&!v3url){ pendingCb=()=>setVersion(3,cb); return; }
   if(n===curVer){ if(ready) cb&&cb(); else pendingCb=cb; return; }
-  curVer=n; ready=false; pendingCb=cb||null;
+  curVer=n; ready=false; resetMotion(); pendingCb=cb||null;
   $("ldTxt").textContent=`Loading ${VERS[n].label}`; $("ld").classList.add("show");
   viewer.src=n===3?v3url:VERS[n].src;
   try{ viewer.usdzSrc=n===3?(v3usdz||""):""; }catch(_){}
@@ -911,11 +920,18 @@ function buildIndex(tries){
   leaves=f; byPn={}; leafTop={};
   f.forEach(l=>{ const pns=[...new Set(l.segs.map(pnOf))].filter(p=>ROW[p]);
     pns.forEach(p=>(byPn[p]=byPn[p]||[]).push(l.uuid)); leafTop[l.uuid]=pns.find(p=>!ROW[p].sub)||pns[0]; });
-  ready=true; $("ld").classList.remove("show"); paintTree();
+  ready=true; $("ld").classList.remove("show"); paintTree(); paintPanels();
   const cb=pendingCb; pendingCb=null; cb&&cb();
   if(!window.__pre){ window.__pre=1; [1,2].forEach(k=>fetch(VERS[k].src).catch(()=>{})); }
 }
 viewer.addEventListener("load",()=>buildIndex(60));
+/* library material per part number, from vac-con/out/vaccon_711-58067_material_map_v1.csv (V2 mapping) */
+const MATS={"601-0046":"ZINC_YELLOW","601-0103":"ZINC_PLATED","601-0186":"ZINC_YELLOW","601-0565":"ZINC_YELLOW","602-0006":"ZINC_YELLOW","602-0007":"ZINC_YELLOW","602-0017":"ZINC_YELLOW",
+  "603-0001":"ZINC_PLATED","603-0003":"ZINC_PLATED","603-0006":"ZINC_PLATED","603-0007":"ZINC_PLATED","603-0012":"ZINC_PLATED","603-0057":"ZINC_PLATED","603-0058":"ZINC_PLATED",
+  "644-0273":"STEEL_BLACK_OXIDE","661-1416":"6 library materials","690-2068_RUBBER BODY":"RUBBER_BLACK","690-2068_STUD SIDE":"ZINC_PLATED","690-2068_TAPPED SIDE":"ZINC_PLATED",
+  "810-32987":"STEEL_PAINTED_BLACK","810-53292":"STEEL_PAINTED_BLACK","810-53293":"STEEL_PAINTED_BLACK","810-53295":"STEEL_PAINTED_BLACK","810-69405":"STEEL_PAINTED_BLACK",
+  "810-69431":"ZINC_PLATED","810-73744":"STEEL_PAINTED_BLACK","810-73752":"STEEL_PAINTED_BLACK"};
+const SW={ZINC_YELLOW:"#d9c26a",ZINC_PLATED:"#c9ccd1",STEEL_BLACK_OXIDE:"#2b2b2e",STEEL_PAINTED_BLACK:"#1f1f1f",RUBBER_BLACK:"#111",BRASS:"#c8a24a",PAINT_RED_ON_CAST:"#c4201b"};
 /* scene tree panel (Optimize slide): built from the documented viewer.sceneGraph, so it shows the names
    exactly as they are in the platform asset; body rows that repeat their part's name are folded in */
 function paintTree(){
@@ -930,7 +946,9 @@ function paintTree(){
   const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const row=(n,d,open)=>{ const k=kids(n), m=(n.name||"").match(/^(\S+)\s+(.*)$/);
     const lab=m&&/^\d{3}-\d{4}/.test(m[1])?`<span class="pn">${esc(m[1])}</span><span class="ds">${esc(m[2])}</span>`:`<span class="ds">${esc(n.name)}</span>`;
-    return `<div class="sgr" data-u="${n.uuid}" style="padding-left:${12+d*16}px"><i>${k.length?(open?"&#8722;":"+"):""}</i>${lab}${k.length?`<span class="ct">(${k.length})</span>`:""}</div>`+
+    const mt=MATS[pnOf(n.name||"")];
+    const chip=mt?`<span class="mt"><b style="background:${SW[mt]||"conic-gradient(#c4201b 0 40%,#c8a24a 0 60%,#2b2b2e 0)"}"></b>${esc(mt.replace(/_/g," ").toLowerCase())}</span>`:"";
+    return `<div class="sgr" data-u="${n.uuid}" style="padding-left:${12+d*16}px"><i>${k.length?(open?"&#8722;":"+"):""}</i>${lab}${k.length?`<span class="ct">(${k.length})</span>`:""}${chip}</div>`+
       (k.length?`<div class="sgk${open?" open":""}">${k.map(c=>row(c,d+1,false)).join("")}</div>`:""); };
   window.__sgLeaves={}; (function idx(n){ window.__sgLeaves[n.uuid]=leafU(n); (n.children||[]).forEach(idx); })(asm);
   $("sgl").innerHTML=row(asm,0,true);
@@ -947,6 +965,22 @@ function highlight(pns,{dim=true,focus=true}={}){
   clearFx(); if(!ready||!pns||!pns.length) return; const hit=new Set(uuidsFor(pns));
   try{ hit.forEach(u=>viewer.setEffect(u,"highlight","outline")); if(dim) leaves.forEach(l=>{ if(!hit.has(l.uuid)) viewer.setEffect(l.uuid,"dim"); }); }catch(_){}
   if(focus) try{ viewer.focusNodes&&viewer.focusNodes([...hit]); }catch(_){} }
+/* scene tree on the Optimize slide and on V1/V2 of the versions slide (V2 shows the library material per part);
+   on V3 (versions slide, One asset) the tree gives way to Rotate and Exploded view buttons */
+let expOn=false;
+function paintPanels(){ const it=I[cur]; if(!it) return;
+  const tree=!!it.sg||(!!it.vs&&curVer!==3), ctl=!!it.ctl||(!!it.vs&&curVer===3);
+  $("sgwrap").classList.toggle("show",tree); $("ctl").classList.toggle("show",ctl);
+  $("sgsub").textContent=curVer===2&&it.vs?"library material mapped by part number":curVer===1?"as converted from the CAD":"names from the CAD";
+  $("sgwrap").classList.toggle("mat",!!it.vs&&curVer===2);
+  if(!tree) document.querySelectorAll(".sgr.on").forEach(x=>x.classList.remove("on"));
+  if(!ctl) resetMotion(); }
+function resetMotion(){ try{ viewer.enableAutoRotate=false; }catch(_){} if(expOn){ expOn=false; try{ viewer.setExplodedStrength(0); }catch(_){} }
+  $("bRot").classList.remove("on"); $("bExp").classList.remove("on"); }
+function resetCtl(){ resetMotion(); paintPanels(); }
+$("bRot").onclick=()=>{ const on=!$("bRot").classList.contains("on"); $("bRot").classList.toggle("on",on);
+  try{ viewer.autoRotateDelay=0; viewer.enableAutoRotate=on; }catch(_){} };
+$("bExp").onclick=()=>{ expOn=!expOn; $("bExp").classList.toggle("on",expOn); try{ viewer.setExplodedStrength(expOn?0.4:0); }catch(_){} };
 function home(){ clearFx(); try{ viewer.centerCamera(); }catch(_){} }
 fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.json()).then(p=>{
   const m=((p.response||{}).asset||{}).models||[];
