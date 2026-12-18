@@ -772,7 +772,7 @@ function pill(x,y,t,b,w){ w=w||t.length*9+30; return `<g class="nd pain" data-b=
   const N={
     eng:{x:30,y:385,w:220,h:150,t:["Engineering","CAD"],s:["SolidWorks · Inventor","Creo · NX"],cls:"eng",b:1},
     shot:{x:330,y:130,t:"Screenshot",s:"one angle",b:2}, mail:{x:590,y:130,t:"Email thread",s:"14 replies",b:2}, rev:{x:850,y:130,t:"Reviewers",s:"sign off in replies",cls:"team",b:2},
-    step:{x:330,y:310,t:"Export STEP / FBX",s:"engineering time",b:3}, agency:{x:590,y:310,t:"3D agency",s:"rebuilds the model",b:3}, rend:{x:850,y:310,t:"6 renders",s:"$ per render",b:3},
+    step:{x:330,y:310,t:"Export STEP / FBX",s:"engineering time",b:3}, agency:{x:590,y:310,t:"3D agency",s:"rebuilds the model",b:3}, rend:{x:850,y:310,t:"6 renders",s:"fixed angles",b:3},
     proto:{x:330,y:490,t:"Wait for a prototype",b:4}, shoot:{x:590,y:490,t:"Photo shoot",s:"studio + retouching",b:4}, pics:{x:850,y:490,t:"Product photos",b:4},
     draw:{x:330,y:670,t:"2D exploded drawings",b:5}, tp:{x:590,y:670,t:"Tech pubs team",b:5}, pdf:{x:850,y:670,t:"PDF parts book",b:5},
     mkt:{x:1110,y:400,t:"Marketing",cls:"team",b:6}, web:{x:1370,y:220,t:"Web team",s:"product page",cls:"team",b:6},
@@ -788,7 +788,7 @@ function pill(x,y,t,b,w){ w=w||t.length*9+30; return `<g class="nd pain" data-b=
   s+=`<path class="ln red" data-b="7" marker-end="url(#arR)" d="M1475 746 C1475 880, 140 880, 140 540"/><text class="lt red" data-b="7" x="640" y="868">Design change? Every row starts over.</text>`;
   // pills centred under the box they belong to
   const under=(k,t,b,w)=>{ const n=N[k]; w=w||t.length*9+30; return pill(n.x+(n.w||210)/2-w/2,n.y+(n.h||76)+16,t,b,w); };
-  s+=under("agency","4 to 8 weeks",3)+under("shoot","$$ per shot",4)+under("pdf","Out of date at print",5,180)+under("retail","Re-export per channel",6,200);
+  s+=under("agency","4 to 8 weeks",3)+under("rend","$$ per render",3)+under("shoot","$$ per shot",4)+under("pics","Reshoot every design change",4,230)+under("pdf","Out of date at print",5,180)+under("retail","Re-export per channel",6,200);
   s+=Object.values(N).map(node).join("");
   $("svgToday").innerHTML=s;
 })();
