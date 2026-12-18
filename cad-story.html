@@ -198,6 +198,7 @@
   .ctl.show{display:flex}
   .ctl button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
   .ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  #sgwrap.raw .sghd span{color:var(--coral)}
   .sgk{display:none}.sgk.open{display:block}
   .stats{position:absolute;left:18px;bottom:18px;z-index:6;display:none;gap:10px}
   .stats.show{display:flex}
@@ -660,14 +661,14 @@ const I=[
  {id:"vntana",type:"slide",label:"With VNTANA",sec:"intro",b:4,
   n:`Same inputs, one hub. Engineering keeps working in SolidWorks/Inventor/Creo; the PLM (Windchill etc.) can publish to VNTANA automatically when a design is approved. Then each box on the right is a use case. Next: we'll walk the blue box with the real model.`},
 
- {id:"h1",type:"demo",label:"CAD in",sec:"how",strip:0,ver:1,k:"How it works · 1",
+ {id:"h1",type:"demo",label:"CAD in",sec:"how",strip:0,ver:1,sg:1,k:"How it works · 1",
   t:"Engineering pushes the native CAD in. Nothing to export.",
-  b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API.</p><ul><li>SolidWorks, Inventor, Creo, NX, STEP and more</li><li>Vac-Con sent an Inventor pack-and-go, exactly as engineering saved it</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul>`,
-  tryit:"Drag to spin it. This is the raw CAD.",
+  b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API.</p><ul><li>SolidWorks, Inventor, Creo, NX, STEP and more</li><li>Vac-Con sent an Inventor pack-and-go, exactly as engineering saved it</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul><p>Everything comes in, but the scene tree is raw: bare part numbers and generic bodies like "Solid1".</p>`,
+  tryit:"Drag to spin it, and open the scene tree. This is the raw CAD.",
   n:`Windchill, Teamcenter, Vault, Epicor: API + webhooks. The trigger is usually an approval or release state.`},
  {id:"h2",type:"demo",label:"Optimize",sec:"how",strip:1,ver:2,pick:1,stats:1,sg:1,k:"How it works · 2",
   t:"Optimized automatically, without losing a single part name.",
-  b:`<p>The heavy CAD becomes a light web model, tuned per client, with the assembly structure intact.</p><ul><li>Every component keeps its part number and CAD description, right in the scene tree</li><li>Sub-assemblies kept</li><li>Proprietary internals can be stripped before anything leaves the company</li></ul>`,
+  b:`<p>The heavy CAD becomes a light web model, tuned per client, with the assembly structure intact.</p><ul><li>The scene tree is cleaned up too: every part gets its number and its CAD description, generic bodies folded away</li><li>Sub-assemblies kept</li><li>Proprietary internals can be stripped before anything leaves the company</li></ul>`,
   tryit:"Open the scene tree, or click any part: number and description came straight from the CAD.",
   n:`Optimization is easily customizable per client. The part names are what make parts catalogs and work instructions possible later.`},
  {id:"h3",type:"demo",label:"Materials + versions",sec:"how",strip:2,ver:2,vs:1,k:"How it works · 3",
@@ -942,7 +943,7 @@ function paintTree(){
   // fabricated parts and sub-assemblies first (higher part numbers), hardware last, instances in order
   const sk=t=>{ const m=(t||"").match(/^(\d{3})-(\d{4,5})(?::(\d+))?/); return m?[-(+m[1]),+m[2],+(m[3]||0)]:[1,0,0]; };
   const kids=n=>(n.children||[]).filter(c=>c.name&&c.type!=="primitive"&&c.name.replace(/_NEW_\d+_\d+$/,"")!==n.name)
-    .sort((x,y)=>{ const a=sk(x.name),b=sk(y.name); return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]; });
+    .sort((x,y)=>{ if(curVer===1) return 0; const a=sk(x.name),b=sk(y.name); return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]; });
   const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const row=(n,d,open)=>{ const k=kids(n), m=(n.name||"").match(/^(\S+)\s+(.*)$/);
     const lab=m&&/^\d{3}-\d{4}/.test(m[1])?`<span class="pn">${esc(m[1])}</span><span class="ds">${esc(m[2])}</span>`:`<span class="ds">${esc(n.name)}</span>`;
@@ -952,6 +953,8 @@ function paintTree(){
       (k.length?`<div class="sgk${open?" open":""}">${k.map(c=>row(c,d+1,false)).join("")}</div>`:""); };
   window.__sgLeaves={}; (function idx(n){ window.__sgLeaves[n.uuid]=leafU(n); (n.children||[]).forEach(idx); })(asm);
   $("sgl").innerHTML=row(asm,0,true);
+  // raw tree: open the first few parts so the generic "Solid1" bodies show without a click
+  if(curVer===1) [...$("sgl").querySelectorAll(":scope > .sgk > .sgk")].slice(0,4).forEach(k=>{ k.classList.add("open"); const i=k.previousElementSibling.querySelector("i"); if(i) i.innerHTML="&#8722;"; });
 }
 $("sgl").onclick=e=>{ const r=e.target.closest(".sgr"); if(!r) return;
   if(e.target.tagName==="I"&&r.nextElementSibling&&r.nextElementSibling.classList.contains("sgk")){ const k=r.nextElementSibling; k.classList.toggle("open"); e.target.innerHTML=k.classList.contains("open")?"&#8722;":"+"; return; }
@@ -971,7 +974,8 @@ let expOn=false;
 function paintPanels(){ const it=I[cur]; if(!it) return;
   const tree=!!it.sg||(!!it.vs&&curVer!==3), ctl=!!it.ctl||(!!it.vs&&curVer===3);
   $("sgwrap").classList.toggle("show",tree); $("ctl").classList.toggle("show",ctl);
-  $("sgsub").textContent=curVer===2&&it.vs?"library material mapped by part number":curVer===1?"as converted from the CAD":"names from the CAD";
+  $("sgsub").textContent=curVer===2&&it.vs?"library material mapped by part number":curVer===1?"raw, as it came out of the CAD":"cleaned up: number + CAD description";
+  $("sgwrap").classList.toggle("raw",curVer===1);
   $("sgwrap").classList.toggle("mat",!!it.vs&&curVer===2);
   if(!tree) document.querySelectorAll(".sgr.on").forEach(x=>x.classList.remove("on"));
   if(!ctl) resetMotion(); }
