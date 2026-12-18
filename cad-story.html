@@ -657,7 +657,7 @@ const ASSY=[
    type "demo": live 3D on the left, story on the right
    sec: which header section it belongs to; track: the two branches */
 const SECS=[["intro","The problem"],["how","How it works"],["eng","Engineering"],["mkt","Sales & Marketing"],["close","Wrap up"]];
-const STRIP_HOW=["V1 · CAD in, optimized","V2 · Colors + clean tree","V3 · Full materials","One asset, every team"];
+const STRIP_HOW=["V1 · CAD in, optimized","V2 · Colors + clean tree","V3 · Full materials"];
 const I=[
  {id:"title",type:"slide",label:"Title",sec:"intro",
   n:`Set the frame: "Engineering already built the most accurate model of this product that will ever exist. The problem is everything that happens after."`},
@@ -677,15 +677,11 @@ const I=[
   tryit:"Open the scene tree, or click any part: number and description came straight from the CAD, and the dot shows its material.",
   n:`The part names are what make parts catalogs and work instructions possible later. (Industrial Unwrap is Ivan's pipeline.)`},
  {id:"h3",type:"demo",label:"V3 · Full materials",sec:"how",strip:2,ver:3,ctl:1,vs:1,k:"How it works · Version 3",
-  t:"Full materials. Still one asset.",
-  b:`<p>Version 3: full VNTANA Material Library materials, baked to textures, 6.0 MB.</p><ul><li>Each version adds detail, and the file grows with it, still light enough for a phone</li><li>Comments and hotspots carry across versions</li><li>Every embed updates to the current version automatically</li></ul>`,
+  t:"Full materials. One asset, every team pulls from it.",
+  b:`<p>Version 3: full VNTANA Material Library materials, baked to textures, 6.0 MB.</p><ul><li>Each version adds detail, and the file grows with it, still light enough for a phone</li><li>Comments and hotspots carry across versions</li><li>Every embed updates to the current version automatically</li><li><b>Original CAD always kept</b>; GLB, USDZ and FBX out, plus renders</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
   tryit:"Try Exploded view, or Rotate. V1, V2, V3 below jump between the versions.",
-  n:`Freshness: next year one thing changes, upload the new CAD as a new version, everything downstream updates. No new photo shoot.`},
- {id:"h4",type:"demo",label:"One asset, every team",sec:"how",strip:3,ver:3,ctl:1,k:"How it works · 4",
-  t:"One asset. Every team pulls from it.",
-  b:`<ul><li><b>Original CAD always kept</b>, next to the web versions</li><li>GLB, USDZ and FBX out, plus renders</li><li>Review status and permissions on every asset</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
   stat:["2 weeks → 15 minutes","Astec: engineers used to spend 2 weeks prepping one model. VNTANA automates it."],
-  n:`Next is the branch slide: ask which team is on the call and go there first.`},
+  n:`Freshness: next year one thing changes, upload the new CAD as a new version, everything downstream updates. No new photo shoot. Next is the branch slide: ask which team is on the call and go there first.`},
 
  {id:"branch",type:"slide",label:"Pick a path",sec:"how",
   n:`Let them pick. Each tile jumps straight in. After a path ends you come back here; the other path is still waiting.`},
@@ -779,7 +775,9 @@ function pill(x,y,t,b,w){ w=w||t.length*9+30; return `<g class="nd pain" data-b=
   // loops
   s+=`<path class="ln red" data-b="2" marker-end="url(#arR)" d="M955 130 C955 70, 140 60, 140 380"/><text class="lt red" data-b="2" x="560" y="80">"Which revision is this?"</text>`;
   s+=`<path class="ln red" data-b="7" marker-end="url(#arR)" d="M1475 746 C1475 880, 140 880, 140 540"/><text class="lt red" data-b="7" x="640" y="868">Design change? Every row starts over.</text>`;
-  s+=pill(612,402,"4 to 8 weeks",3)+pill(612,582,"$$ per shot",4)+pill(870,762,"Out of date at print",5,180)+pill(1360,514,"Re-export per channel",6,200);
+  // pills centred under the box they belong to
+  const under=(k,t,b,w)=>{ const n=N[k]; w=w||t.length*9+30; return pill(n.x+(n.w||210)/2-w/2,n.y+(n.h||76)+16,t,b,w); };
+  s+=under("agency","4 to 8 weeks",3)+under("shoot","$$ per shot",4)+under("pdf","Out of date at print",5,180)+under("retail","Re-export per channel",6,200);
   s+=Object.values(N).map(node).join("");
   $("svgToday").innerHTML=s;
 })();
@@ -811,7 +809,7 @@ document.querySelector(".br").addEventListener("click",e=>{ const t=e.target.clo
 /* wrap-up: the "With VNTANA" picture again, ticked for what was shown (not clickable) */
 function paintRecap(){ const li=(t,id)=>`<li class="${seen.has(id)?"y":""}"><i>${seen.has(id)?"&#10003;":""}</i>${t}</li>`;
   $("recap").innerHTML=`<div class="bx eng"><h4>Engineering</h4><ul>${li("Native CAD in, by API","h1")}</ul></div><span class="ar2">&#8594;</span>`+
-   `<div class="bx hubx"><h4>VNTANA</h4><ul>${li("V1: CAD in, optimized","h1")}${li("V2: colors + clean scene tree","h2")}${li("V3: full materials","h3")}${li("One asset, every team","h4")}</ul></div><span class="ar2">&#8594;</span>`+
+   `<div class="bx hubx"><h4>VNTANA</h4><ul>${li("V1: CAD in, optimized","h1")}${li("V2: colors + clean scene tree","h2")}${li("V3: full materials","h3")}</ul></div><span class="ar2">&#8594;</span>`+
    `<div class="uses"><div class="bx"><h4>Engineering</h4><ul>${TRACK.eng.map(x=>li(x.tile,x.id)).join("")}</ul></div><div class="bx"><h4>Sales &amp; Marketing</h4><ul>${TRACK.mkt.map(x=>li(x.tile,x.id)).join("")}</ul></div></div>`+
    `<div class="key">&#10003; shown today &nbsp;·&nbsp; everything runs on one Vac-Con asset</div>`; }
 
