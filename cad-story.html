@@ -53,10 +53,9 @@
   .slide{display:none;position:relative;width:min(100%,calc((100vh - 154px)*16/9));aspect-ratio:16/9;container-type:size}
   .slide.on{display:block}
   .slide[data-id="today"],.slide[data-id="vntana"]{cursor:pointer}
-  .bhint{position:absolute;left:17%;top:57.5%;font-size:1.1cqw;color:#9aa0ab;letter-spacing:.06em;opacity:0;transition:opacity .4s;pointer-events:none}
-  .slide[data-id="vntana"] .bhint{left:25%;top:52%}
-  .bhint.in{opacity:1;animation:nudge 1.6s ease-in-out infinite}
-  @keyframes nudge{50%{transform:translateX(.5cqw)}}
+  .bhint{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:1.7cqw;font-weight:500;color:var(--blue);background:#eef1ff;border:1.5px solid #c9d0fd;border-radius:999px;padding:.9cqw 2.2cqw;letter-spacing:.04em;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+  .bhint.in{opacity:1;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translate(-50%,-50%) scale(1.05)}}
   .slide svg{position:absolute;left:0;right:0;bottom:0;top:9%;width:100%;height:91%}
   [data-b]{opacity:0;transition:opacity .45s ease,transform .45s ease}
   [data-b].in{opacity:1}
