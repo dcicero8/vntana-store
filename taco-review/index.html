@@ -687,7 +687,7 @@ var SEPS = {
   "49-100C":{u:"6ef1be7a-d48d-42d8-97aa-73afa7b7da97",img:"49-100C_hero_dec8_v3.jpg"},
   "49-125C":{u:"05187665-738b-4eb2-834e-4ff9a0fb5cb4",img:"49-125C_hero_dec8_v3.jpg"},
   "49-150C":{u:"ad7115d8-e786-4376-a847-90f4000e7018",img:"49-150C_hero_dec8_v3.jpg"},
-  "49-075P":{u:"a7bda53c-9a82-4df8-8459-dc3c9ca2e620",img:"49-075P_hero_dec8_v2.jpg"},
+  "49-075P":{u:"a7bda53c-9a82-4df8-8459-dc3c9ca2e620",img:"49-075P_hero_dec8_v2.jpg",ws:"products"},   // moved to Products Dec 18
   "49-100P":{u:"dcbda255-2e91-414c-9645-728e8fd9a092",img:"49-100P_hero_dec8_v2.jpg"},
   "49-125P":{u:"4b862902-2166-4e2e-ba59-68ea0a3d5578",img:"49-125P_hero_dec8_v2.jpg"}
 };
@@ -775,8 +775,8 @@ FAMILIES.forEach(function(f){
     var newb=NEWSET[v.sku]?' <span class="pill2 p-new">NEW</span>':'';
     var aq=APPROVEDQ[v.sku]?' <span class="pill2 p-approvedq">Approved?</span>':'';
     var eta=ETA[v.sku]?' <span style="font-size:12px;color:var(--muted)">ETA '+esc(ETA[v.sku])+'</span>':'';
-    rows+='<tr><td><b>'+esc(v.sku)+'</b>'+newb+aq+'</td><td>'+esc(v.body)+'</td><td>'+esc(v.conn)+'</td><td><span class="pill2 '+l[0]+'">'+l[1]+'</span>'+eta+'</td><td>'+(u?'<a href="'+PLAT(u)+'" target="_blank" rel="noopener">Open &#8599;</a>':sp?'<a href="'+PLAT(sp.u,"wip")+'" target="_blank" rel="noopener">Open (WIP) &#8599;</a>':'')+'</td></tr>';
-    if(sp) seps+='<div class="rcard">'+(SEPS_LIVE?'<div class="v3d"><img src="'+SEPIMG+sp.img+'" alt="'+esc(v.sku)+' air separator, render" loading="lazy"><button type="button" class="load3d mini" data-u="'+sp.u+'" data-ws="wip" aria-label="Load the 3D model of '+esc(v.sku)+'">'+CUBE+'<b>View in 3D</b></button></div>':'<a href="'+SEPIMG+sp.img+'" target="_blank" rel="noopener"><img src="'+SEPIMG+sp.img+'" alt="'+esc(v.sku)+' air separator, render" loading="lazy"></a>')+'<div class="rh"><div><div class="sku">'+esc(v.sku)+' <span class="wip">WORK IN PROGRESS</span></div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(sp.u,"wip")+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
+    rows+='<tr><td><b>'+esc(v.sku)+'</b>'+newb+aq+'</td><td>'+esc(v.body)+'</td><td>'+esc(v.conn)+'</td><td><span class="pill2 '+l[0]+'">'+l[1]+'</span>'+eta+'</td><td>'+(u?'<a href="'+PLAT(u)+'" target="_blank" rel="noopener">Open &#8599;</a>':sp?'<a href="'+PLAT(sp.u,sp.ws||"wip")+'" target="_blank" rel="noopener">'+(sp.ws?'Open':'Open (WIP)')+' &#8599;</a>':'')+'</td></tr>';
+    if(sp) seps+='<div class="rcard">'+(SEPS_LIVE?'<div class="v3d"><img src="'+SEPIMG+sp.img+'" alt="'+esc(v.sku)+' air separator, render" loading="lazy"><button type="button" class="load3d mini" data-u="'+sp.u+'" data-ws="'+(sp.ws||"wip")+'" aria-label="Load the 3D model of '+esc(v.sku)+'">'+CUBE+'<b>View in 3D</b></button></div>':'<a href="'+SEPIMG+sp.img+'" target="_blank" rel="noopener"><img src="'+SEPIMG+sp.img+'" alt="'+esc(v.sku)+' air separator, render" loading="lazy"></a>')+'<div class="rh"><div><div class="sku">'+esc(v.sku)+' <span class="wip">WORK IN PROGRESS</span></div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(sp.u,sp.ws||"wip")+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
     if(u) cards+='<div class="rcard"><div class="v3d">'+load3dBtn(u,"products",v.sku)+'</div><div class="rh"><div><div class="sku">'+esc(v.sku)+newb+aq+'</div><div class="meta">'+esc(v.body)+' &middot; '+esc(v.conn)+'</div></div><a class="btn ghost" href="'+PLAT(u)+'" target="_blank" rel="noopener">Platform &#8599;</a></div></div>';
   });
 });
