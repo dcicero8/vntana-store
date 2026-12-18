@@ -24,9 +24,17 @@
   .powered{font-size:.58rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.6;white-space:nowrap}
   @media(max-width:900px){.nav{display:none}}
   /* hero band */
-  .hero{position:relative;color:#fff;background:#0b0f18 url(assets/vaccon/render_hero.jpg) right 8% center/auto 135% no-repeat}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.15) 100%)}
-  .hero .wrap{position:relative;padding-top:2.4rem;padding-bottom:2.4rem}
+  .hero{position:relative;color:#fff;background:#000}
+  .hero .wrap{position:relative;padding-top:2.4rem;padding-bottom:2.4rem;display:grid;grid-template-columns:1fr 400px;gap:2.4rem;align-items:center}
+  /* diagonal split: original CAD (top left) vs VNTANA materials (bottom right), same camera */
+  .split{position:relative;aspect-ratio:1100/717;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .split .top{clip-path:polygon(0 0,62% 0,38% 100%,0 100%)}
+  .split::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fff;clip-path:polygon(61.6% 0,62.4% 0,38.4% 100%,37.6% 100%)}
+  .split .lbl{position:absolute;z-index:2;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .5rem;border-radius:3px}
+  .split .l1{left:.6rem;top:.6rem;background:rgba(255,255,255,.92);color:#2b3036;border:1px solid #d6d9de}
+  .split .l2{right:.6rem;bottom:.6rem;background:var(--red);color:#fff}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.split{max-width:420px}}
   .hero .kick{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
   .hero h1{font-size:2.4rem;font-weight:600;line-height:1.15;margin:.4rem 0 .6rem;max-width:640px}
   .hero p{font-size:1rem;max-width:560px;opacity:.9;line-height:1.55}
@@ -201,10 +209,17 @@
 </div></header>
 
 <section class="hero"><div class="wrap">
+  <div>
   <div class="kick">Parts &amp; Service</div>
   <h1>See it in 3D. Find the part. Order it right the first time.</h1>
   <p>Every part of the 711-58067 water pump assembly, straight from Vac-Con's own CAD. Spin it, click any part for its number, and see how the assembly goes together.</p>
   <div class="row"><a class="btn primary" href="#" id="heroParts">Find a part</a><a class="btn light" href="#" onclick="return false">Find a Dealer Near You</a></div>
+  </div>
+  <figure class="split" aria-label="The same 3D model: original CAD colors and with VNTANA materials">
+    <img src="assets/vaccon/hero_split_vntana.jpg?v=1" alt="711-58067 with VNTANA materials">
+    <img class="top" src="assets/vaccon/hero_split_cad.jpg?v=1" alt="711-58067 as it comes out of CAD">
+    <span class="lbl l1">Original CAD</span><span class="lbl l2">With VNTANA</span>
+  </figure>
 </div></section>
 
 <div class="crumb"><div class="wrap">Parts &amp; Service / Water System / Water Pumps / <b>711-58067</b></div></div>
