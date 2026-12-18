@@ -600,7 +600,7 @@ const EMBED=`https://embed.vntana.com/v2?productUuid=${UUID}&clientSlug=${WS}&or
 const VERS={
   1:{src:"assets/vaccon/711-58067_demo_v1_web.glb",label:"Version 1",short:"CAD as converted · 1.9 MB",
      b:"Vac-Con's Inventor assembly, converted as is",d:"CAD colors · 152 components · every part number kept · 1.9 MB"},
-  2:{src:"assets/vaccon/711-58067_demo_v2_web.glb",label:"Version 2",short:"Library colors · 4.2 MB",
+  2:{src:"assets/vaccon/711-58067_demo_v2_named_web.glb",label:"Version 2",short:"Library colors · 4.2 MB",
      b:"Same CAD, Industrial Unwrap pipeline",d:"Library colors assigned by part number · no manual UV work · 4.2 MB"},
   3:{src:null,label:"Version 3",short:"Full materials · 6.0 MB",
      b:"Full VNTANA Material Library materials",d:"Assigned by part number, baked to textures · current version · 6.0 MB"}};
@@ -868,7 +868,12 @@ function updWhere(){ const it=I[cur], sec=SECS.find(s=>s[0]===it.sec)[1];
 
 /* ================= viewer ================= */
 let curVer=null, pendingCb=null, v3url=null, v3usdz=null, ready=false, leaves=[], byPn={}, leafTop={};
-const pnOf=s=>s.replace(/\.\d+$/,"").replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim();
+// names are "<part number>:<instance>" (V1) or "<part number>:<instance> <CAD description>" (V2/V3 since Dec 18);
+// isolator sub-parts read "690-2068:3 RUBBER BODY, ..."; the platform may add "_NEW_a_b" to repeated bodies
+const pnOf=s=>{ s=s.replace(/_NEW_\d+_\d+$/,"").replace(/\.\d+$/,"");
+  const iso=s.match(/^(690-2068)(?::\d+)? (RUBBER BODY|STUD SIDE|TAPPED SIDE),/); if(iso) return iso[1]+"_"+iso[2];
+  const d=s.match(/^(\d{3}-\d{4,5})(?::\d+)? /); if(d) return d[1];
+  return s.replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim(); };
 function setVersion(n,cb){
   if(n===3&&!v3url){ pendingCb=()=>setVersion(3,cb); return; }
   if(n===curVer){ if(ready) cb&&cb(); else pendingCb=cb; return; }

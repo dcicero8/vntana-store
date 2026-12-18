@@ -411,7 +411,12 @@ renderSteps();
 
 /* ---------------- viewer glue: find parts by name in the public sceneGraph ---------------- */
 // node names are "<part number>:<instance>"; strip the instance, the CAD suffixes and Blender ".001" copies
-const pnOf=s=>s.replace(/\.\d+$/,"").replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim();
+// names are "<part number>:<instance>" (V1) or "<part number>:<instance> <CAD description>" (V2/V3 since Dec 18);
+// isolator sub-parts read "690-2068:3 RUBBER BODY, ..."; the platform may add "_NEW_a_b" to repeated bodies
+const pnOf=s=>{ s=s.replace(/_NEW_\d+_\d+$/,"").replace(/\.\d+$/,"");
+  const iso=s.match(/^(690-2068)(?::\d+)? (RUBBER BODY|STUD SIDE|TAPPED SIDE),/); if(iso) return iso[1]+"_"+iso[2];
+  const d=s.match(/^(\d{3}-\d{4,5})(?::\d+)? /); if(d) return d[1];
+  return s.replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim(); };
 let ready=false, leaves=[], byPn={}, leafInfo={};
 function walkSG(){ const sg=viewer.sceneGraph, out=[];
   if(sg)(function w(n,path){ const p=n.name?[...path,n.name]:path;
