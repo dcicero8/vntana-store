@@ -693,7 +693,7 @@ function pill(x,y,t,b,w){ w=w||t.length*9+30; return `<g class="nd pain" data-b=
   s+=bucket(105,"Engineering",TRACK.eng.map(x=>x.tile),"eng",3)+bucket(475,"Sales & Marketing",TRACK.mkt.map(x=>x.tile),"mkt",3);
   s+=`<g data-b="4"><text class="lt" x="730" y="830" text-anchor="middle" style="font-size:20px;fill:#1A1A1A;font-weight:500">Vac-Con: 27 MB of Inventor files → a 1.9 MB web model, 152 parts, every name kept.</text><text class="lt" x="730" y="860" text-anchor="middle">Change the design? Upload a new version. Every box on the right updates.</text></g>`;
   $("svgVntana").innerHTML=s;
-  $("svgVntana").querySelectorAll(".bk").forEach(g=>g.addEventListener("click",()=>go(IDX[TRACK[g.dataset.track][0].id])));
+  $("svgVntana").querySelectorAll(".bk").forEach(g=>g.addEventListener("click",e=>{ if(build<(I[cur].b||0)) return; e.stopPropagation(); go(IDX[TRACK[g.dataset.track][0].id]); }));
 })();
 
 // branch tiles
