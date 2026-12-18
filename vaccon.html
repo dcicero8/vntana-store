@@ -186,6 +186,11 @@
   .hs .hcard code{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;color:var(--red);font-weight:700}
   .hs.open .hcard{display:block}.hs.flip .hcard{left:auto;right:36px}.hs.up .hcard{top:auto;bottom:-6px}
   body.not-product vntana-hotspot{display:none}
+  /* Product tab = the platform's out-of-the-box embed (hotspots, camera, explode all come from the platform as authored) */
+  #embed{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#fff;display:block}
+  body.not-product #embed{display:none}
+  body:not(.not-product) #loading,body:not(.not-product) #arGo,body:not(.not-product) #resetBtn{display:none}
+  .features li{cursor:default}.features li:hover{background:none}
 </style>
 </head>
 <body>
@@ -223,6 +228,7 @@
         background="#ffffff" shadow-intensity="0.4" min-camera-distance="0.05m"
         camera-rotation="-0.4963rad 1.2641rad 0rad"
         highlight-color="#ee3a43" outline-color="#ee3a43" outline-width="2" dim-opacity="0.55" dim-color="#ffffff"><vntana-ar-button></vntana-ar-button></vntana-viewer>
+      <iframe id="embed" title="711-58067 water pump assembly, interactive 3D" allow="xr-spatial-tracking; fullscreen" allowfullscreen loading="eager"></iframe>
       <div class="ld" id="loading"><div class="spin"></div><p>Loading 3D model</p><span class="pct" id="pct"></span></div>
       <div id="tip"></div>
       <button class="btn primary" id="arGo">View in your space (AR)</button>
@@ -354,7 +360,7 @@ const FEATURES=[
   {t:"Motor mount and coupling",d:"Mount plate, bracket and spacer tubes, with a 35 mm bore spline coupling to the pump shaft.",parts:["800-55878","810-69431","644-0273"]},
   {t:"Shaft guard",d:"Guard 810-32987 covers the coupling.",parts:["810-32987"]},
 ];
-$("features").innerHTML=FEATURES.map((f,i)=>`<li data-i="${i}"><span class="dot">${i+1}</span><div><b>${f.t}</b><span>${f.d}</span></div></li>`).join("");
+$("features").innerHTML=FEATURES.map((f,i)=>`<li data-i="${i}"><span class="dot">&#10003;</span><div><b>${f.t}</b><span>${f.d}</span></div></li>`).join("");
 const SPECS=[["Assembly","711-58067 Water Pump Assembly"],["Pump","Giant LP301 (Vac-Con 661-1416, WATER PUMP LP301-4000)"],["Coupling","35 mm bore, 10 mm key, #14 spline (644-0273)"],
   ["Vibration isolators","6 (690-2068)"],["Line items in the parts list","29"],["Parts placed in the assembly","152"],["Approx. size (W x L x H)","21 x 32 x 13 in (0.53 x 0.82 x 0.34 m)"]];
 $("specTable").innerHTML=SPECS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
@@ -429,17 +435,13 @@ function applyTabState(){
   document.querySelectorAll(".features li,#bom tr").forEach(e=>e.classList.remove("on","sel"));
   $("partcard").classList.remove("show"); selRow=null;
   if(!ready) return;
-  if(tab==="product"){ home(); $("hint").textContent="Drag to orbit · click a feature to see it on the model"; }
+  if(tab==="product"){ home(); $("hint").textContent="Drag to orbit · click a hotspot on the model"; }
   if(tab==="parts"){ home(); $("hint").textContent="Click a part on the model or in the list"; }
   if(tab==="service") goStep(cur);
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $("heroParts").onclick=e=>{ e.preventDefault(); setTab("parts"); document.querySelector(".tabs").scrollIntoView({behavior:"smooth"}); };
 
-$("features").addEventListener("click",e=>{ const li=e.target.closest("li"); if(!li) return;
-  const on=li.classList.contains("on"); document.querySelectorAll(".features li").forEach(x=>x.classList.remove("on"));
-  if(on){ home(); return; } li.classList.add("on"); const f=FEATURES[+li.dataset.i];
-  setMode("3d"); highlight(f.parts); $("hint").textContent=f.t; });
 
 /* ---------------- hotspots (Product tab): authored on the VNTANA asset, loaded from the public API ----------------
    Edit or move them on the platform; the page picks up the new position and text on reload.
@@ -468,7 +470,7 @@ function loadHotspots(){
       viewer.appendChild(el); });
   }).catch(()=>{});
 }
-loadHotspots();
+$("embed").src=`https://embed.vntana.com/v2?productUuid=${UUID}&clientSlug=${WS}&organizationSlug=${ORG}`;
 document.addEventListener("click",e=>{ if(!e.target.closest(".hs")) document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open")); });
 
 /* ---------------- parts tab ---------------- */
