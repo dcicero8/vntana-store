@@ -437,6 +437,18 @@
   .steps-ui .pb{height:4px;border-radius:2px;background:#eceef3;margin-top:7px;overflow:hidden}
   .steps-ui .pb i{display:block;height:100%;background:var(--blue);transition:width .5s}
   .steps-ui.done .pb i{background:var(--mint)}
+  .cat{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cath{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#f6f7fb;border-bottom:1px solid var(--line);font-size:13.5px}
+  .cath span{color:var(--mute)}
+  .cath .rq{margin-left:auto;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+  .cath .rq:disabled{background:#c9cee0;cursor:default}
+  .catl{max-height:min(420px,calc(100vh - 470px));overflow:auto}
+  .cr{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--line);font-size:12.5px;cursor:pointer}
+  .cr:first-child{border-top:0}.cr:hover{background:#f3f5ff}.cr.on{background:#e6eaff}
+  .cr .pn{color:var(--blue);flex:none;font-size:12px}.cr .ds{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#333}
+  .cr .q{color:var(--mute);flex:none}
+  .cr .qa{flex:none;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:7px;padding:3px 9px;font-size:11.5px;cursor:pointer}
+  .cr.inq .qa{background:var(--mint);border-color:var(--mint);color:#1A1A1A}
   .panel .body ol.assy{list-style:none;margin:14px 0 0;counter-reset:a}
   .panel .body ol.assy li{counter-increment:a;display:flex;gap:10px;align-items:center;padding:8px 6px 8px 6px;border-top:1px solid var(--line);font-size:14px;color:#6b6f7c;cursor:pointer;border-radius:6px}
   .panel .body ol.assy li:before{position:static;content:counter(a);background:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #c9ccd5;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
@@ -723,11 +735,10 @@ const I=[
   tryit:"Click a hotspot. Number 3 opens the exploded view.",
   stat:["Higher conversion","Doosan Bobcat: buyers evaluate on their own, without waiting for a rep"],
   n:`Full page: try.vntana.com/vaccon.html`},
- {id:"m3",type:"demo",sec:"mkt",track:"mkt",ver:3,pick:1,tile:"Parts catalog",sub:"Click a part, get the number",k:"Sales & Marketing · aftermarket",
+ {id:"m3",type:"demo",sec:"mkt",track:"mkt",ver:3,pick:1,cat:1,tile:"Parts catalog",sub:"Click a part, get the number",k:"Sales & Marketing · aftermarket",
   t:"Click a part. Get the part number.",
-  b:`<p>Because the CAD kept every name, the model is already a parts catalog.</p><ul><li>The tech doesn't know what it's called, but can point at it</li><li>Part number, description and quantity, straight from the CAD</li><li>Straight to the order</li></ul>`,
-  tryit:"Hover over the model to see each part's name and number, then click one.",
-  stat:["80%","of B2B buyers prefer self-serve evaluation"],
+  b:`<p>Because the CAD kept every name, the model is already a parts catalog. The tech doesn't know what it's called, but can point at it.</p>`,
+  tryit:"Click a part on the model or in the list, then add it to the quote.",
   n:`Snap-on: "this would save five phone calls" to identify one widget. Aftermarket is often ~40% of revenue.`},
  {id:"m4",type:"demo",sec:"mkt",track:"mkt",ver:3,ov:"dest",tile:"Every channel",sub:"Website, dealers, marketplaces",k:"Sales & Marketing · publish",
   t:"Publish once, everywhere it sells.",
@@ -863,7 +874,7 @@ function go(i,fromBack){
     return; }
   // demo
   $("panel").innerHTML=`<div class="kicker mono">${it.k}</div><h2>${it.t}</h2><div class="body">${it.b}</div>`+
-    (it.tryit?`<div class="try">&#8594; ${it.tryit}</div>`:"")+(it.stat?`<div class="stat"><b>${it.stat[0]}</b><span>${it.stat[1]}</span></div>`:"")+
+    (it.tryit?`<div class="try">&#8594; ${it.tryit}</div>`:"")+(it.cat?catHtml():"")+(it.stat?`<div class="stat"><b>${it.stat[0]}</b><span>${it.stat[1]}</span></div>`:"")+
     (it.ill?`<div><span class="illus">Example content for illustration</span></div>`:"");
   $("panel").scrollTop=0;
   paintStrip(it);
@@ -1078,9 +1089,7 @@ viewer.addEventListener("object-select",e=>{
   if(!I[cur].pick) return;
   const hit=((e.detail&&e.detail.intersections)||[])[0]; const pn=hit&&leafTop[hit.uuid];
   if(!pn){ clearPick(); home(); return; }
-  const r=ROW[pn]; highlight([pn],{dim:true,focus:false});
-  $("pick").innerHTML=`<span class="pn">${r.pn}</span><div class="d"><b>${r.desc}</b><span>Qty ${r.qty} in this assembly · name and number from Vac-Con's CAD</span></div>`+(I[cur].track?`<button class="add" type="button">Add to quote</button>`:"");
-  $("pick").classList.add("show"); $("stats").classList.remove("show"); });
+  highlight([pn],{dim:true,focus:false}); showPick(pn); });
 /* hover: part name and number follow the cursor */
 viewer.addEventListener("object-hover",e=>{ const t=$("ptip"); if(!I[cur].pick||!ready){ t.classList.remove("show"); return; }
   const d=e.detail||{}, hit=(d.intersections||[])[0], pn=hit&&leafTop[hit.uuid], oe=d.originalEvent;
@@ -1089,8 +1098,25 @@ viewer.addEventListener("object-hover",e=>{ const t=$("ptip"); if(!I[cur].pick||
   t.innerHTML=`<span class="mono">${r.pn}</span>${r.desc}`; t.classList.add("show");
   const x=oe.clientX-sr.left+16, y=oe.clientY-sr.top+16; t.style.left=Math.min(x,sr.width-t.offsetWidth-8)+"px"; t.style.top=Math.min(y,sr.height-t.offsetHeight-8)+"px"; });
 viewer.addEventListener("pointerleave",()=>$("ptip").classList.remove("show"));
-let quoteN=0;
-$("pick").addEventListener("click",e=>{ const b=e.target.closest(".add"); if(!b||b.classList.contains("ok")) return; quoteN++; b.classList.add("ok"); b.innerHTML=`&#10003; Added · quote (${quoteN})`; });
+/* light parts catalog on the Parts catalog slide: the BOM from the CAD, click to find it on the model, add to a quote */
+const quote=new Set(); let quoteSent=false;
+const catHead=()=>`<b>Quote</b> <span>${quote.size?quote.size+" part"+(quote.size>1?"s":""):"empty"}</span><button class="rq" type="button" ${quote.size&&!quoteSent?"":"disabled"}>${quoteSent?"&#10003; Sent to your dealer":"Request quote"}</button>`;
+function catHtml(){ return `<div class="cat"><div class="cath" id="catH">${catHead()}</div><div class="catl" id="catL">`+
+  BOM.map(r=>`<div class="cr${quote.has(r.pn)?" inq":""}" data-pn="${r.pn}"><span class="pn mono">${r.pn}</span><span class="ds">${r.desc}</span><span class="q">×${r.qty}</span><button class="qa" type="button">${quote.has(r.pn)?"&#10003;":"Add"}</button></div>`).join("")+`</div></div>`; }
+function addQuote(pn){ if(quoteSent) quoteSent=false; quote.add(pn); const h=$("catH"); if(h) h.innerHTML=catHead();
+  const row=document.querySelector(`.cr[data-pn="${pn}"]`); if(row){ row.classList.add("inq"); row.querySelector(".qa").innerHTML="&#10003;"; }
+  const b=$("pick").querySelector(".add"); if(b&&$("pick").dataset.pn===pn){ b.classList.add("ok"); b.innerHTML="&#10003; In quote"; } }
+function selectRow(pn){ document.querySelectorAll(".cr.on").forEach(x=>x.classList.remove("on")); const row=document.querySelector(`.cr[data-pn="${pn}"]`);
+  if(row){ row.classList.add("on"); row.scrollIntoView({block:"nearest",behavior:"smooth"}); } }
+function showPick(pn){ const r=ROW[pn]; $("pick").dataset.pn=pn;
+  $("pick").innerHTML=`<span class="pn">${r.pn}</span><div class="d"><b>${r.desc}</b><span>Qty ${r.qty} in this assembly · name and number from Vac-Con's CAD</span></div>`+(I[cur].track?`<button class="add${quote.has(pn)?" ok":""}" type="button">${quote.has(pn)?"&#10003; In quote":"Add to quote"}</button>`:"");
+  $("pick").classList.add("show"); $("stats").classList.remove("show"); if(I[cur].cat) selectRow(pn); }
+$("panel").addEventListener("click",e=>{ if(!I[cur].cat) return;
+  if(e.target.closest(".rq")){ quoteSent=true; $("catH").innerHTML=catHead(); return; }
+  const row=e.target.closest(".cr"); if(!row) return; const pn=row.dataset.pn;
+  if(e.target.closest(".qa")){ addQuote(pn); return; }
+  highlight([pn],{dim:true,focus:true}); showPick(pn); });
+$("pick").addEventListener("click",e=>{ const b=e.target.closest(".add"); if(!b||b.classList.contains("ok")) return; addQuote($("pick").dataset.pn); });
 function clearPick(){ $("pick").classList.remove("show"); $("ptip").classList.remove("show"); if(I[cur]&&I[cur].pick){ clearFx(); if(I[cur].stats) $("stats").classList.add("show"); } }
 /* work instructions: plays once, step list + progress, play/pause, back/next */
 let assyK=0, assyOn=false;
