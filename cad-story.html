@@ -223,7 +223,61 @@
   .mail .att span{font-size:12px;color:var(--mute)}
   .mail .reply{border-top:1px dashed var(--line);padding:8px 0 0;margin-top:8px;color:#5d6170;font-size:13px}
   .mail .reply b{color:var(--coral);font-weight:500}
+  .panel figure.shot{margin-top:18px}
+  .panel figure.shot img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  .panel figure.shot figcaption{font-size:12px;color:var(--mute);margin-top:6px}
   .flow{width:min(760px,100%)}
+  /* sign-off: platform look-alike (built from Derek's screenshots of the real asset page), animated */
+  #ov-status{padding:14px 20px 18px}
+  .sgo{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scap{display:flex;gap:8px;align-items:center;flex:none;flex-wrap:wrap;justify-content:center}
+  .scap span{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mute);transition:all .3s}
+  .scap span.done{border-color:var(--blue);color:var(--blue)}
+  .scap span.on{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.06)}
+  .scap .ar{border:0;background:none;padding:0;color:#b5b9c4}
+  .pfwrap{flex:1;min-height:0;width:100%;position:relative}
+  .pf{position:absolute;left:50%;top:0;width:1600px;height:900px;transform-origin:top center;background:#f0f1f3;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.18);font-family:Roboto,Arial,sans-serif;color:#1A1A1A;font-size:15px}
+  .pf-top{position:absolute;left:0;right:0;top:0;height:52px;background:#000;color:#fff;display:flex;align-items:center;gap:40px;padding:0 22px}
+  .pf-top img{height:18px}.pf-top b{font-size:20px}
+  .pf-search{margin-left:auto;width:430px;border:1px solid #888;border-radius:999px;padding:6px 14px;font-size:13.5px;color:#ccc}
+  .pf-user{margin-left:auto;font-size:15px}
+  .pf-left{position:absolute;left:0;top:52px;bottom:0;width:230px;background:#000;color:#fff;padding:14px 12px}
+  .pf-org{display:flex;gap:10px;align-items:center;margin-bottom:16px}.pf-org .v{width:36px;height:36px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:700;border-radius:4px}
+  .pf-org small{display:block;color:#aaa;font-size:11px}
+  .pf-nav{padding:10px 8px;font-size:15px}.pf-nav.sm{padding:7px 8px;font-size:14px}.pf-nav.sub{padding:7px 8px 7px 28px;font-size:14px}.pf-nav.on{background:#3a3a3a;font-weight:700}
+  .pf-ws{border-top:1px solid #333;margin-top:10px;padding:12px 8px 6px;font-size:12px;color:#ccc}
+  .pf-crumb{position:absolute;left:230px;right:0;top:52px;height:56px;background:#fff;border-bottom:1px solid #e3e5ea;display:flex;align-items:center;gap:22px;padding:0 22px;font-size:15px}
+  .pf-crumb>span:first-child{flex:1}
+  .pf-acts{color:#555}
+  .pf-status{background:var(--blue);color:#fff;border-radius:999px;padding:8px 18px;font-weight:500;min-width:150px;text-align:center;transition:background .3s,box-shadow .3s}
+  .pf-status.flash{box-shadow:0 0 0 8px rgba(75,97,249,.25)}
+  .pf-menu{position:absolute;right:34px;top:48px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:none;z-index:5;min-width:170px}
+  .pf-menu.show{display:block}.pf-menu div{padding:10px 12px;font-size:14px;border-radius:6px}.pf-menu div.hov{background:#eef0f4}
+  .pf-view{position:absolute;left:246px;top:122px;width:1000px;bottom:54px;background:#fff;border-radius:8px;overflow:hidden}
+  .pf-view img{width:100%;height:100%;object-fit:contain}
+  .pf-panel{position:absolute;left:1262px;right:62px;top:122px;bottom:54px;background:#fff;border-radius:8px;padding:16px}
+  .pf-ph{font-size:15px;letter-spacing:.02em;margin-bottom:16px}.pf-ph small{color:#999;margin-left:6px}
+  .pf-preset small{display:block;font-size:13px;margin-bottom:6px}.pf-preset span{display:block;border:1px solid #e3e5ea;border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+  .pf-acc{border-top:1px solid #e3e5ea;padding:12px 4px;font-weight:700;font-size:14px}
+  .pf-hist{margin-top:14px;border-top:1px solid #e3e5ea;padding-top:10px}
+  .pf-hist div{font-size:12.5px;padding:6px 0;display:flex;gap:8px;align-items:baseline;animation:hin .4s ease}
+  .pf-hist b{color:var(--blue);font-weight:500}.pf-hist small{color:#999;margin-left:auto}
+  @keyframes hin{from{opacity:0;transform:translateY(6px)}}
+  .pf-rail{position:absolute;right:0;top:122px;bottom:54px;width:56px;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:12px;color:#333;font-size:18px;font-style:normal}
+  .pf-rail i{font-style:normal}
+  .pf-ver{position:absolute;right:62px;bottom:16px;font-size:13px}.pf-ver em{font-style:normal;border:1px solid #ddd;border-radius:4px;padding:2px 6px;margin-left:6px}.pf-ver em.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .pf-dim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}.pf-dim.show{opacity:1}
+  .pf-modal{position:absolute;left:50%;top:50%;width:460px;transform:translate(-50%,-50%) scale(.95);background:#fff;border-radius:14px;padding:24px;opacity:0;transition:all .3s;z-index:6}
+  .pf-modal.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .pf-modal h4{font-size:22px;margin-bottom:28px}.pf-modal small{font-size:14px}
+  .pf-field{border:2px solid var(--blue);border-radius:8px;height:42px;margin-top:6px;padding:7px 10px}
+  .pf-chip{display:none;background:var(--blue);color:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px}.pf-chip.show{display:inline-block}
+  .pf-btns{display:flex;justify-content:flex-end;gap:22px;align-items:center;margin-top:30px}.pf-btns .send{background:var(--blue);color:#fff;border-radius:999px;padding:8px 22px}
+  .pf-toast{position:absolute;left:50%;bottom:70px;transform:translate(-50%,20px);background:#1A1A1A;color:#fff;border-radius:10px;padding:14px 22px;font-size:16px;opacity:0;transition:all .35s;z-index:7}
+  .pf-toast.show{opacity:1;transform:translate(-50%,0)}.pf-toast b{color:var(--mint)}
+  .pf-cur{position:absolute;width:30px;height:30px;left:700px;top:500px;z-index:9;transition:left .7s ease,top .7s ease,transform .15s}
+  .pf-cur.clk{transform:scale(.8)}
+  .replay{flex:none;border:0;background:#eef0f4;border-radius:999px;padding:7px 16px;font-size:13px;visibility:hidden}.replay.show{visibility:visible}
   .flow h3{font-size:15px;color:var(--mute);font-weight:500;font-family:Roboto,Arial,sans-serif;margin-bottom:14px;text-align:center}
   .flow .row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
   .flow .st{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-width:108px;text-align:center;transition:.35s}
@@ -427,11 +481,33 @@
         </div>
       </div>
       <div class="ov dim" id="ov-status">
-        <div class="flow">
-          <h3>Every asset carries its review status. Same file, one place.</h3>
-          <div class="row" id="flowRow"></div>
-          <div class="side"><em>Reject</em><em>Client Rejected</em><em>Client Hold</em><em>Client Dropped</em></div>
-          <div class="who">Content managers can submit but cannot approve their own work. Only <b>Live Public</b> is visible outside your company.</div>
+        <div class="sgo">
+          <div class="scap" id="scap"></div>
+          <div class="pfwrap" id="pfwrap"><div class="pf" id="pf">
+            <div class="pf-top"><img src="assets/brand/VNTANALogo_White.png" alt=""><b>Asset Library</b><span class="pf-search">&#9906; Search assets by name, tag, location, description, attri...</span><span class="pf-user">Engineering lead &#9711;</span></div>
+            <div class="pf-left">
+              <div class="pf-org"><span class="v">V</span><div><b>Demo</b><small>Organization</small></div></div>
+              <div class="pf-nav">&#9638; Dashboard</div><div class="pf-nav">&#8767; Analytics</div><div class="pf-nav">&#9655; Showroom</div>
+              <div class="pf-ws">WORKSPACES</div>
+              <div class="pf-nav sm">&#8250; Demo</div><div class="pf-nav sm">&#8964; Vac-Con</div>
+              <div class="pf-nav sub">Project List</div><div class="pf-nav sub on">Asset Library</div><div class="pf-nav sub">Variant Groups</div><div class="pf-nav sub">Tags</div><div class="pf-nav sub">Locations</div>
+            </div>
+            <div class="pf-crumb"><span>Demo &#8250; Van-Con &#8250; Asset Library &#8250; <b>711-58067 Water Pump Assembly, Giant LP301A</b></span>
+              <span class="pf-acts">&#10150; Share &nbsp; &#9998; &nbsp; &#9776;</span><span class="pf-status" id="pfStatus">Draft &#8964;</span><span class="pf-kb">&#8942;</span>
+              <div class="pf-menu" id="pfMenu"><div data-s="Draft">Draft</div><div data-s="Live Public">Live Public</div><div data-s="Send for Review">Send for Review</div><div data-s="Client Review">Client Review</div></div></div>
+            <div class="pf-view"><img src="assets/vaccon/platform_viewer_v3.jpg" alt=""></div>
+            <div class="pf-panel"><div class="pf-ph">3D VIEWER SETTINGS <small>version 3</small></div>
+              <div class="pf-preset"><small>Viewer Presets</small><span>None Selected &#8964;</span></div>
+              <div class="pf-acc">Scene Settings</div><div class="pf-acc">Camera Settings</div><div class="pf-acc">Lighting Settings</div><div class="pf-acc">Post Processing Settings</div><div class="pf-acc">Embed Settings</div>
+              <div class="pf-hist" id="pfHist"></div></div>
+            <div class="pf-rail"><i>&#9432;</i><i>&#9776;</i><i>&#8634;</i><i>&#9881;</i><i>&#9993;</i><i>&#9673;</i></div>
+            <div class="pf-ver">Asset on view: <em class="on">v3</em><em>v2</em><em>v1</em></div>
+            <div class="pf-dim" id="pfDim"></div>
+            <div class="pf-modal" id="pfModal"><h4>Send for Review</h4><small>Reviewer</small><div class="pf-field"><span class="pf-chip" id="pfChip">Engineering lead &#10005;</span></div><div class="pf-btns"><span>Cancel</span><span class="send" id="pfSend">Send</span></div></div>
+            <div class="pf-toast" id="pfToast"></div>
+            <svg class="pf-cur" id="pfCur" viewBox="0 0 24 24"><path d="M3 2l15 9-6.5 1.6L15 20l-3 1.4-3.4-7.3L3 18z" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/></svg>
+          </div></div>
+          <button class="replay" id="pfReplay" type="button">&#8635; Replay</button>
         </div>
       </div>
       <div class="ov solid" id="ov-renders">
@@ -592,11 +668,12 @@ const I=[
   n:`The Snap-on story: design in SolidWorks, screenshot, email, wait. Let them describe their own thread.`},
  {id:"e2",type:"demo",sec:"eng",track:"eng",ver:1,an:1,tile:"Comments on the model",sub:"Pins, @tags, version history",k:"Engineering · review",
   t:"Comments live on the model, not in a thread.",
-  b:`<ul><li>Drop a pin on the part and write the comment right there</li><li>@tag someone and they're notified</li><li>Reply and resolve in the same place</li><li>Every comment records the version it was raised on and resolved on</li></ul>`,ill:1,
+  b:`<ul><li>Drop a pin on the part and write the comment right there</li><li>@tag someone and they're notified</li><li>Reply and resolve in the same place</li><li>Every comment records the version it was raised on and resolved on</li></ul><figure class="shot"><img src="assets/vaccon/platform_annotation_card.jpg" alt="An annotation on the Vac-Con asset in the VNTANA platform: pin 1 on the pump, an @tag, and a reply"><figcaption>The real thing: annotation 1 on this asset in the VNTANA platform, with an @tag and a reply that points to version 4.</figcaption></figure>`,ill:1,
   tryit:"Hover or click the yellow pins.",
   n:`Example pins. In the platform: + Add Annotation, place pin, comment. Only @tagged people get notified.`},
- {id:"e3",type:"demo",sec:"eng",track:"eng",ver:1,ov:"status",flow:1,tile:"Sign-off",sub:"Approval status, not reply-all",k:"Engineering · sign-off",
+ {id:"e3",type:"demo",sec:"eng",track:"eng",ver:1,ov:"status",flow:1,ill:1,tile:"Sign-off",sub:"Approval status, not reply-all",k:"Engineering · sign-off",
   t:"Sign-off is a status, not a reply-all.",
+  tryit:"Watch the status change on the asset, or press Replay.",
   b:`<ul><li><b>Send for Review</b>, then Approve or Reject internally</li><li><b>Client Review</b>, then Client Approved, Rejected, Hold or Dropped</li><li><b>Live</b>, internal or public, only once it's approved</li></ul><p>Sharing with a supplier? Internals are stripped automatically first.</p>`,
   n:`Content managers can submit but not approve their own work. Only Live Public shows outside the company. ITAR/supplier angle: strip internals, send the shell.`},
  {id:"e4",type:"demo",sec:"eng",track:"eng",ver:3,play:1,tile:"Work instructions",sub:"Assembly steps from the model",k:"Engineering · the shop floor",
@@ -749,7 +826,7 @@ function go(i,fromBack){
   history.replaceState(null,"","?s="+it.id);
   [...$("secs").children].forEach(b=>{ b.classList.toggle("on",b.dataset.s===it.sec); b.classList.toggle("seen",I.some(x=>x.sec===b.dataset.s&&seen.has(x.id))); });
   $("notesTxt").innerHTML=it.n||"";
-  clearInterval(playT); clearInterval(flowT); clearPick();
+  clearInterval(playT); clearInterval(flowT); stopFlow(); clearPick();
   document.body.classList.toggle("mode-slide",it.type==="slide");
   if(it.type==="slide"){
     document.querySelectorAll(".slide").forEach(s=>s.classList.toggle("on",s.dataset.id===it.id));
@@ -841,11 +918,38 @@ fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.j
 
 /* ================= stage pieces ================= */
 $("stats").innerHTML=[["27 MB → 1.9 MB","Inventor files → web model"],["152","components placed"],["43,091","triangles, tuned for the web"],["29 / 29","part numbers kept"]].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
-const FLOW=[["Draft","in progress"],["Send for Review","internal"],["Approved","internal sign-off"],["Client Review","customer"],["Client Approved","customer sign-off"],["Live Public","on the web"]];
-$("flowRow").innerHTML=FLOW.map((f,i)=>`<div class="st"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('<span class="ar">&#8594;</span>');
-function runFlow(){ let k=0; const els=[...$("flowRow").querySelectorAll(".st")];
-  const paint=()=>els.forEach((e,i)=>e.className="st"+(i===k?" on":(i<k?" done":""))); paint();
-  flowT=setInterval(()=>{ if(k>=els.length-1){ clearInterval(flowT); return; } k++; paint(); },1400); }
+/* sign-off: animated status change on a look-alike of the platform's asset page */
+const STEPS=["Draft","Send for Review","Approved internally","Live Public"];
+let sT=[];
+function stopFlow(){ sT.forEach(clearTimeout); sT=[]; }
+function fitPf(){ const w=$("pfwrap"), pf=$("pf"); if(!w.clientWidth) return; const k=Math.min(w.clientWidth/1600,w.clientHeight/900); pf.style.transform=`translateX(-50%) scale(${k})`; }
+window.addEventListener("resize",fitPf);
+function runFlow(){ stopFlow(); const at=(ms,f)=>sT.push(setTimeout(f,ms));
+  const cur=$("pfCur"), st=$("pfStatus"), menu=$("pfMenu"), hist=$("pfHist");
+  const cap=k=>{ $("scap").innerHTML=STEPS.map((t,i)=>`<span class="${i<k?"done":i===k?"on":""}">${i<k?"&#10003; ":""}${t}</span>`).join('<span class="ar">&#8594;</span>'); };
+  const pos=(el)=>{ const r=el.getBoundingClientRect(), p=$("pf").getBoundingClientRect(), k=p.width/1600; return [(r.left-p.left+r.width/2)/k,(r.top-p.top+r.height/2)/k]; };
+  const move=el=>{ const [x,y]=pos(el); cur.style.left=x+"px"; cur.style.top=y+"px"; };
+  const click=()=>{ cur.classList.add("clk"); setTimeout(()=>cur.classList.remove("clk"),160); };
+  const setS=t=>{ st.innerHTML=t+" &#8964;"; st.classList.add("flash"); setTimeout(()=>st.classList.remove("flash"),700); };
+  const log=(t,who)=>{ hist.insertAdjacentHTML("beforeend",`<div><b>${t}</b>${who}<small>just now</small></div>`); };
+  const toast=(h,ms)=>{ const t=$("pfToast"); t.innerHTML=h; t.classList.add("show"); at(ms,()=>t.classList.remove("show")); };
+  const item=n=>menu.querySelector(`[data-s="${n}"]`);
+  // reset
+  fitPf(); cap(0); setS("Draft"); hist.innerHTML=""; log("Draft","version 3 uploaded"); menu.classList.remove("show"); $("pfModal").classList.remove("show"); $("pfDim").classList.remove("show"); $("pfChip").classList.remove("show"); $("pfReplay").classList.remove("show");
+  cur.style.left="700px"; cur.style.top="520px"; menu.querySelectorAll("div").forEach(d=>d.classList.remove("hov"));
+  at(700,()=>move(st));
+  at(1500,()=>{ click(); menu.classList.add("show"); });
+  at(1900,()=>move(item("Send for Review"))); at(2500,()=>item("Send for Review").classList.add("hov"));
+  at(2900,()=>{ click(); menu.classList.remove("show"); item("Send for Review").classList.remove("hov"); $("pfDim").classList.add("show"); $("pfModal").classList.add("show"); cap(1); });
+  at(3400,()=>move($("pfChip").parentNode)); at(3900,()=>{ click(); $("pfChip").classList.add("show"); });
+  at(4300,()=>move($("pfSend"))); at(5000,()=>{ click(); $("pfModal").classList.remove("show"); $("pfDim").classList.remove("show"); setS("Send for Review"); log("Sent for review","to Engineering lead"); toast("Sent to <b>Engineering lead</b> for review",1800); });
+  at(6600,()=>{ setS("Live Internal"); cap(2); log("Approved","by Engineering lead"); toast("&#10003; <b>Approved</b> by Engineering lead. Visible inside the company.",2000); });
+  at(8800,()=>move(st)); at(9500,()=>{ click(); menu.classList.add("show"); });
+  at(9900,()=>move(item("Live Public"))); at(10400,()=>item("Live Public").classList.add("hov"));
+  at(10800,()=>{ click(); menu.classList.remove("show"); item("Live Public").classList.remove("hov"); setS("Live Public"); cap(3); log("Live Public","every embed shows version 3"); toast("&#10003; <b>Live Public</b>. Every embed now shows version 3.",2600); });
+  at(11400,()=>{ cur.style.left="1500px"; cur.style.top="860px"; });
+  at(13200,()=>{ cap(4); $("pfReplay").classList.add("show"); }); }
+$("pfReplay").onclick=runFlow;
 const RENDERS=[["render_hero.jpg","Hero"],["render_shaft-side.jpg","Shaft side"],["render_motor-mount.jpg","Motor mount close-up"],["render_pump-closeup.jpg","Pump close-up"]];
 $("rThumbs").innerHTML=RENDERS.map((r,i)=>`<img src="assets/vaccon/${r[0]}" data-i="${i}" alt="${r[1]}">`).join("");
 $("rThumbs").onclick=e=>{ const t=e.target.closest("img"); if(t) showRender(+t.dataset.i); };
