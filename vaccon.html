@@ -164,6 +164,15 @@
   .linkflow div:not(:last-child)::after{content:"\2192";position:absolute;right:.15rem;top:.4rem;color:#b5bac2}
   .linkflow .src{border-top-color:var(--red)}.linkflow b{display:block;font-size:.76rem}.linkflow span{font-size:.68rem;color:var(--muted);line-height:1.4}
   #explBtn.on{color:var(--red);font-weight:700}
+  .feat{background:#fff;border-bottom:1px solid var(--line);padding:1.1rem 0 1.2rem}
+  .feat .fk{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.6rem}
+  .fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:.55rem}
+  @media(max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+  .fgrid button{text-align:left;border:1.5px solid var(--line);border-radius:6px;background:#fafbfc;padding:.7rem .8rem;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+  .fgrid button:hover{border-color:var(--red);background:#fff4f4}
+  .fgrid button.on{border-color:var(--red);background:#fff4f4;box-shadow:0 0 0 1px var(--red)}
+  .fgrid b{display:block;font-size:.86rem;font-weight:700;color:var(--ink)}
+  .fgrid span{display:block;font-size:.7rem;color:var(--muted);margin-top:.15rem;line-height:1.35}
   /* steps */
   .stepnav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.9rem 0 .9rem}
   .stepnav .count{font-size:.76rem;color:var(--muted);font-weight:600}
@@ -243,6 +252,18 @@
     <img class="top" src="assets/vaccon/hero_split2_cad.jpg?v=1" alt="711-58067 as it comes out of CAD">
     <span class="lbl l1">Original CAD</span><span class="lbl l2">With VNTANA</span>
   </figure>
+</div></section>
+
+<section class="feat"><div class="wrap">
+  <div class="fk">What this page shows</div>
+  <div class="fgrid" id="fgrid">
+    <button data-go="hotspots"><b>Hotspots</b><span>Numbered pins on key features</span></button>
+    <button data-go="explode"><b>Exploded view</b><span>Pull the assembly apart</span></button>
+    <button data-go="parts"><b>Parts catalog</b><span>Click a part, get the number, order it</span></button>
+    <button data-go="renders"><b>Renders</b><span>Studio images from the same CAD</span></button>
+    <button data-go="walk"><b>Assembly walk</b><span>Step by step, from the skid up</span></button>
+    <button data-go="ar"><b>AR</b><span>Place it full size on your phone</span></button>
+  </div>
 </div></section>
 
 <div class="crumb"><div class="wrap">Parts &amp; Service / Water System / Water Pumps / <b>711-58067</b></div></div>
@@ -685,6 +706,18 @@ fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.o
   let polls=0; const t=setInterval(()=>{ if(inited||polls++>240) clearInterval(t); else if(viewer.sceneGraph&&viewer.sceneGraph.children&&viewer.sceneGraph.children.length) initViewer(); },500);
 }).catch(e=>{ $("loading").querySelector("p").textContent="Could not load the model"; console.error(e); });
 
+/* feature strip: one click to each capability */
+function go(k){
+  document.querySelectorAll("#fgrid button").forEach(b=>b.classList.toggle("on",b.dataset.go===k));
+  const toStage=()=>document.querySelector(".tabs").scrollIntoView({behavior:"smooth"});
+  if(k==="hotspots"){ setTab("product"); setMode("3d"); $("hint").textContent="Click a numbered pin on the model"; }
+  if(k==="explode"){ setTab("parts"); setExpl(true); $("hint").textContent="Exploded. Click any part for its number"; }
+  if(k==="parts"){ setTab("parts"); }
+  if(k==="renders"){ setTab("product"); setMode("renders"); }
+  if(k==="walk"){ setTab("service"); if(cur<0) goStep(0); }
+  if(k==="ar"){ $("arLink").click(); return; }
+  toStage(); }
+$("fgrid").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) go(b.dataset.go); });
 const q=new URLSearchParams(location.search).get("tab"); if(q&&["parts","service"].includes(q)) setTab(q);
 </script>
 </body>
