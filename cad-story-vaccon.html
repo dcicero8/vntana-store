@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From CAD to everything | VNTANA interactive story</title>
+<meta name="robots" content="noindex">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@vntana/viewer@3.0.0/dist/bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Brand: headlines Nimbus Sans Bold (Arial Bold fallback), body Roboto, captions Apercu Mono (Roboto Mono / Courier New fallback) -->
+<style>
+  :root{--blue:#4B61F9;--blue2:#3747B6;--black:#1A1A1A;--gray:#DBDBDB;--mint:#7FE2AF;--sky:#4FC2F0;--coral:#FF5D35;--ink:#1A1A1A;--mute:#5d6170;--line:#e6e7eb;--bg:#f5f6f8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+  h1,h2,h3{font-family:"Nimbus Sans","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.01em}
+  .mono{font-family:"Apercu Mono","Roboto Mono","Courier New",monospace}
+  button{font:inherit;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  header{height:56px;flex:none;background:var(--black);color:#fff;display:flex;align-items:center;gap:22px;padding:0 20px}
+  header img{height:18px;display:block;cursor:pointer}
+  .secs{display:flex;gap:4px;margin:0 auto}
+  .secs button{background:none;border:0;color:#9a9eaa;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:500}
+  .secs button.on{color:#fff;background:rgba(75,97,249,.3)}
+  .secs button.seen{color:#cfd3dc}
+  .secs button:hover{color:#fff}
+  .tools{display:flex;gap:8px}
+  .tools button{background:#2a2a2e;color:#cfd3dc;border:0;border-radius:8px;padding:7px 12px;font-size:12.5px}
+  .tools button.on{background:var(--blue);color:#fff}
+
+  /* ---------- footer nav ---------- */
+  footer{height:62px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px}
+  .where{flex:1;font-size:13px;color:var(--mute)}
+  .where b{color:var(--ink);font-weight:500}
+  .btn{border:0;border-radius:10px;padding:11px 18px;font-weight:500;font-size:14px}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:#eef0f4;color:var(--ink)}
+  .btn:disabled{opacity:.4;cursor:default}
+  footer #prev{width:96px;flex:none}
+  footer #next{width:300px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .notes{display:none;position:fixed;right:20px;bottom:76px;width:380px;z-index:60;background:#fffbea;border:1px solid #f5e3a1;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#4d4520;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .notes h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:#8a7a2c}
+  body.show-notes .notes{display:block}
+
+  main{flex:1;min-height:0;position:relative}
+
+  /* ---------- deck (slides) ---------- */
+  .deck{position:absolute;inset:0;z-index:20;background:#fff;display:none;align-items:center;justify-content:center;padding:18px}
+  body.mode-slide .deck{display:flex}
+  .slide{display:none;position:relative;width:min(100%,calc((100vh - 154px)*16/9));aspect-ratio:16/9;container-type:size}
+  .slide.on{display:block}
+  .slide[data-id="today"],.slide[data-id="vntana"]{cursor:pointer}
+  .bhint{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:1.7cqw;font-weight:500;color:var(--blue);background:#eef1ff;border:1.5px solid #c9d0fd;border-radius:999px;padding:.9cqw 2.2cqw;letter-spacing:.04em;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+  .bhint.in{opacity:1;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translate(-50%,-50%) scale(1.05)}}
+  .slide svg{position:absolute;left:0;right:0;bottom:0;top:9%;width:100%;height:91%}
+  [data-b]{opacity:0;transition:opacity .45s ease,transform .45s ease}
+  [data-b].in{opacity:1}
+  .slide .k{font-size:1.25cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:500}
+  .slide h1{font-size:4.4cqw;line-height:1.06}
+  .slide h2{font-size:2.6cqw;line-height:1.1}
+  .slide p{font-size:1.45cqw;line-height:1.5;color:#3a3d46}
+  .sh{position:absolute;left:3.5%;top:3%;right:3.5%;display:flex;align-items:baseline;gap:1.4cqw}
+  .sh .k{white-space:nowrap}
+
+  /* svg diagram */
+  .nd rect{fill:#fff;stroke:#cfd2da;stroke-width:2}
+  .nd text{font-family:Roboto,Arial,sans-serif;fill:#1A1A1A;font-size:19px;font-weight:500;text-anchor:middle}
+  .nd text.s{font-size:15px;fill:#6b6f7c;font-weight:400}
+  .nd.eng rect{fill:#1A1A1A;stroke:#1A1A1A}.nd.eng text{fill:#fff}.nd.eng text.s{fill:#b7bbc6}
+  .nd.team rect{fill:#f3f4f7}
+  .nd.pain rect{fill:var(--coral);stroke:none}.nd.pain text{fill:#fff;font-size:15px;font-weight:700}
+  .ln{fill:none;stroke:#b9bdc8;stroke-width:2.2}
+  .ln.red{stroke:var(--coral);stroke-dasharray:8 7}
+  .ln.blue{stroke:var(--blue);stroke-width:3.5}
+  .lt{font-family:Roboto,Arial,sans-serif;font-size:16px;fill:var(--mute)}
+  .lt.red{fill:var(--coral);font-weight:700}
+  .lt.blue{fill:var(--blue);font-weight:700;font-size:17px}
+  .hub rect.h{fill:var(--blue);stroke:none}
+  .hub text{font-family:Roboto,Arial,sans-serif;fill:#fff;text-anchor:middle}
+  .hub .row rect{fill:rgba(255,255,255,.14)}
+  .hub .row text{font-size:19px;font-weight:500}
+  .bk rect.f{fill:#fff;stroke:var(--blue);stroke-width:2.5}
+  .bk text{font-family:Roboto,Arial,sans-serif;text-anchor:start}
+  .bk .t{font-size:27px;font-weight:700;fill:var(--ink)}
+  .bk .i{font-size:18px;fill:#3a3d46}
+  .bk circle{fill:var(--blue)}
+  .click{cursor:pointer}
+  .click:hover rect.f{fill:#f2f4ff}
+
+  /* title slide */
+  .ttl{position:absolute;left:6%;top:16%;width:46%}
+  .ttl h1{margin:2.2cqw 0 2cqw}
+  .ttl .who{margin-top:3cqw;font-size:1.2cqw;color:var(--mute)}
+  .ttl .logo{height:2.2cqw;margin-bottom:4cqw}
+  .ttl-img{position:absolute;right:0;top:6%;width:50%;height:88%;object-fit:contain}
+  /* branch slide */
+  .br{position:absolute;left:3.5%;right:3.5%;top:17%;bottom:6%;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+  .bucket{border-radius:1.6cqw;padding:2.2cqw;display:flex;flex-direction:column;gap:1cqw;border:2px solid var(--line)}
+  .bucket.eng{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+  .bucket.mkt{background:#f2f4ff;border-color:#d8ddfe}
+  .bucket h2{display:flex;justify-content:space-between;align-items:baseline}
+  .bucket h2 span{font-size:1.2cqw;font-weight:400;font-family:Roboto,Arial,sans-serif;opacity:.7}
+  .bucket .who{font-size:1.25cqw;opacity:.75;margin-bottom:.6cqw}
+  .tile{display:flex;align-items:center;gap:1.2cqw;text-align:left;border:0;border-radius:1cqw;padding:1.1cqw 1.3cqw;font-size:1.5cqw;transition:.2s}
+  .bucket.eng .tile{background:#2b2b30;color:#fff}
+  .bucket.mkt .tile{background:#fff;color:var(--ink)}
+  .tile:hover{transform:translateX(.4cqw);background:var(--blue)!important;color:#fff!important}
+  .tile b{display:block;font-weight:500}
+  .tile small{display:block;font-size:1.1cqw;opacity:.65}
+  .tile .n{width:2.4cqw;height:2.4cqw;border-radius:50%;display:grid;place-items:center;font-size:1.1cqw;font-weight:700;background:var(--blue);color:#fff;flex:none}
+  .tile.seen .n{background:var(--mint);color:#1A1A1A}
+  .bucket .go{margin-top:auto;align-self:flex-start;border:0;border-radius:999px;padding:.8cqw 1.6cqw;font-size:1.3cqw;font-weight:500;background:var(--blue);color:#fff}
+  /* close slide */
+  .cls{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10%}
+  .cls h1{margin:1.6cqw 0 1.4cqw}
+  .recap{display:grid;grid-template-columns:1fr auto 1.15fr auto 1.5fr;align-items:center;gap:1.2cqw;margin:2.2cqw 0 2.6cqw;width:100%;text-align:left;cursor:default}
+  .recap .bx{border-radius:1.2cqw;padding:1.3cqw 1.5cqw}
+  .recap .bx h4{font-family:"Nimbus Sans",Arial,sans-serif;font-size:1.5cqw;margin-bottom:.7cqw}
+  .recap .eng{background:#1A1A1A;color:#fff}.recap .hubx{background:var(--blue);color:#fff}
+  .recap .uses{display:grid;gap:1cqw}.recap .uses .bx{background:#fff;border:1.5px solid var(--line)}
+  .recap .ar2{font-size:2cqw;color:#b5b9c4}
+  .recap ul{list-style:none}.recap li{display:flex;align-items:center;gap:.7cqw;font-size:1.15cqw;padding:.28cqw 0}
+  .recap li i{flex:none;width:1.4cqw;height:1.4cqw;border-radius:50%;border:1.5px solid currentColor;opacity:.45;display:grid;place-items:center;font-style:normal;font-size:.9cqw}
+  .recap li.y i{opacity:1;background:var(--mint);border-color:var(--mint);color:#1A1A1A}
+  .recap .key{grid-column:1/-1;text-align:center;font-size:1.05cqw;color:var(--mute)}
+  .cls .row{display:flex;gap:1cqw}
+  .cls .row a,.cls .row button{font-size:1.3cqw;padding:1cqw 1.8cqw;text-decoration:none}
+
+  /* ---------- demo (live 3D) ---------- */
+  .demo{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 420px}
+  .stage{position:relative;background:#fff;min-height:0;border-right:1px solid var(--line);overflow:hidden}
+  vntana-viewer{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .panel{overflow:auto;padding:30px 32px;background:#fff}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:14px}
+  .panel h2{font-size:28px;line-height:1.12;margin-bottom:16px}
+  .panel .body{font-size:15.5px;line-height:1.6;color:#33363f}
+  .panel .body p+p{margin-top:10px}
+  .panel .body ul{margin:10px 0 0;list-style:none}
+  .panel .body li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
+  .panel .body li:first-child{border-top:0}
+  .panel .body li:before{content:"";position:absolute;left:4px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+  .panel .body li.x:before{background:none;border:2px solid #b5b9c4;width:7px;height:7px}
+  .panel .body b{color:var(--ink)}
+  .stat{margin-top:20px;border-left:3px solid var(--mint);padding:4px 0 4px 14px}
+  .stat b{display:block;font-family:"Nimbus Sans",Arial,sans-serif;font-size:22px;line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--mute)}
+  .try{margin-top:18px;display:inline-flex;gap:8px;font-size:13px;color:var(--blue);background:rgba(75,97,249,.08);padding:8px 12px;border-radius:8px}
+  .illus{display:inline-block;margin-top:14px;font-size:11.5px;color:var(--mute);background:#f3f3f5;border-radius:6px;padding:4px 8px}
+
+  /* strip: where we are (pipeline boxes or track tabs) */
+  .strip{position:absolute;left:0;right:0;top:0;z-index:9;display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px);overflow-x:auto;scrollbar-width:none}
+  .strip .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:6px;white-space:nowrap}
+  .strip button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-size:12.5px;font-weight:500;color:#3a3d46;white-space:nowrap}
+  .strip button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .strip button.seen{border-color:#b9c2fd;color:var(--blue)}
+  .strip .ar{color:#b5b9c4}
+  .strip .map{margin-left:auto;background:#f3f4f7;border-color:#f3f4f7}
+  .stage .badge{position:absolute;left:18px;top:64px;z-index:5;background:rgba(26,26,26,.88);color:#fff;border-radius:12px;padding:10px 14px;max-width:min(520px,70%);font-size:12.5px;line-height:1.45;opacity:0;transition:.3s;pointer-events:none}
+  .badge.show{opacity:1}
+  .badge b{display:block;font-size:14px;margin-bottom:2px}
+  .badge .tag{display:inline-block;background:var(--blue);border-radius:5px;padding:1px 7px;margin-right:6px;font-size:11px;font-weight:500}
+  .versions{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:6px}
+  .versions.show{display:flex}
+  .versions button{background:none;border:0;border-radius:10px;padding:8px 16px;text-align:left;min-width:140px}
+  .versions button b{display:block;font-size:13.5px}
+  .versions button span{font-size:11.5px;color:var(--mute)}
+  .versions button.on{background:var(--blue);color:#fff}
+  .versions button.on span{color:#dfe4ff}
+  .versions .arrow{align-self:center;color:#b5b9c4}
+  .ld{position:absolute;right:18px;top:64px;z-index:7;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:12px;color:var(--mute);display:none;align-items:center;gap:8px}
+  .ld.show{display:flex}
+  .ld i{width:14px;height:14px;border-radius:50%;border:2px solid #d9dbe1;border-top-color:var(--blue);animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .ov{position:absolute;inset:0;top:52px;z-index:8;display:none;align-items:center;justify-content:center;padding:30px}
+  .ov.show{display:flex}
+  .ov.dim{background:rgba(245,246,248,.88);backdrop-filter:blur(3px)}
+  .ov.solid{background:#fff}
+  .sgwrap{position:absolute;top:64px;right:18px;z-index:6;width:min(470px,46%);max-height:calc(100% - 180px);display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.08);overflow:hidden}
+  .sgwrap.show{display:flex}
+  .sghd{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .sghd b{font-size:13.5px}.sghd span{font-size:11.5px;color:var(--mute)}
+  .sgl{flex:1;min-height:0;overflow:auto;padding:6px 0;font-size:12.5px}
+  .sgr{display:flex;align-items:center;gap:6px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+  .sgr:hover{background:#f3f5ff}.sgr.on{background:#e6eaff}
+  .sgr i{font-style:normal;width:14px;color:var(--mute);text-align:center;flex:none}
+  .sgr .pn{font-family:"Roboto Mono","Courier New",monospace;color:var(--blue);flex:none}
+  .sgr .ds{overflow:hidden;text-overflow:ellipsis;color:#333}
+  .sgr .ct{color:var(--mute);font-size:11px;flex:none}
+  .sgr .mt{display:none}
+  #sgwrap.mat .sgr .mt{margin-left:auto;padding-left:8px;display:flex !important;align-items:center;gap:5px;color:var(--mute);font-size:11px;flex:none}
+  .sgr .mt b{width:10px;height:10px;border-radius:50%;border:1px solid #0002;display:inline-block}
+  .sgr .ds{min-width:0}
+  .ctl{position:absolute;top:64px;right:18px;z-index:6;display:none;gap:8px}
+  .ctl.show{display:flex}
+  .ctl button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  #sgwrap.raw .sghd span{color:var(--coral)}
+  .panel details.fmt{border:1px solid var(--line);border-radius:10px;margin:6px 0;padding:0 12px}
+  .panel details.fmt summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:14px}
+  .panel details.fmt p{margin:0 0 10px;font-size:13.5px;color:#444}
+  .panel .fmth{margin:14px 0 4px;font-weight:700}
+  .sgk{display:none}.sgk.open{display:block}
+  .stats{position:absolute;left:18px;bottom:18px;z-index:6;display:none;gap:10px}
+  .stats.show{display:flex}
+  .versions.show ~ .stats{bottom:92px}
+  .stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+  .stats b{display:block;font-family:"Nimbus Sans",Arial,sans-serif;font-size:20px}
+  .stats span{font-size:11.5px;color:var(--mute)}
+
+  .mailapp{width:min(1180px,100%);height:min(100%,680px);background:#fff;border:1px solid #cfd3dc;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.16);overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+  .mtop{flex:none;display:flex;align-items:center;gap:14px;padding:9px 14px;background:#eef0f4;border-bottom:1px solid #dfe2e8}
+  .mtop .dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:#ff5f57}.mtop .dots i:nth-child(2){background:#febc2e}.mtop .dots i:nth-child(3){background:#28c840}
+  .mtop .app{font-weight:700;font-size:14px;width:150px}
+  .mtop .search{flex:1;max-width:460px;background:#fff;border:1px solid #dfe2e8;border-radius:8px;padding:5px 12px;color:#9aa0ab}
+  .mgrid{flex:1;min-height:0;display:grid;grid-template-columns:170px 290px 1fr}
+  .mside{background:#f7f8fa;border-right:1px solid #e5e7ec;padding:12px 8px}
+  .mside .compose{background:#fff;border:1px solid #dfe2e8;border-radius:12px;padding:10px 12px;font-weight:500;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .mside .f{display:flex;justify-content:space-between;padding:7px 10px;border-radius:0 16px 16px 0;color:#3a3d46}
+  .mside .f.on{background:#e3e7ff;font-weight:700;color:#1A1A1A}.mside .f em{font-style:normal;font-weight:700}
+  .mlist{border-right:1px solid #e5e7ec;overflow:hidden}
+  .mi{padding:10px 14px;border-bottom:1px solid #eef0f3;position:relative;color:#5d6170}
+  .mi b{font-weight:500;color:#1A1A1A}.mi.u b,.mi.u .sj{font-weight:700}
+  .mi .tm{position:absolute;right:14px;top:10px;font-size:11.5px}
+  .mi .sj{color:#1A1A1A;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mi .pv{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mi.on{background:#eef1ff;box-shadow:inset 3px 0 0 var(--blue)}
+  .mread{padding:16px 22px;overflow:auto}
+  .mread h4{font-size:18px;margin-bottom:14px}
+  .msg{display:flex;gap:12px;padding:12px 0;border-top:1px solid #eef0f3}
+  .msg>div{flex:1;min-width:0}
+  .msg .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+  .av.e{background:#1A1A1A}.av.s{background:var(--blue)}.av.p{background:#F4854A}.av.c{background:#4FC2F0}
+  .msg .who{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}.msg .who span{font-size:11.5px;color:#9aa0ab}
+  .msg p{color:#3a3d46;line-height:1.5}
+  .msg .att{display:flex;gap:12px;align-items:center;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:10px;width:max-content;max-width:100%}
+  .msg .att img{width:150px;height:110px;object-fit:cover;border-radius:6px;background:#555}
+  .msg .att span{font-size:12px;color:var(--mute)}
+  .mread .more{margin-top:6px;display:inline-block;border:1px solid #dfe2e8;border-radius:999px;padding:3px 12px;font-size:12px;color:#5d6170}
+  .mail{width:min(620px,100%);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.12);overflow:hidden}
+  .mail .mh{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.6}
+  .mail .mh b{color:var(--ink)}
+  .mail .mb{padding:14px 18px;font-size:13.5px;line-height:1.55}
+  .mail .att{display:flex;gap:12px;align-items:center;margin:10px 0;padding:8px;border:1px solid var(--line);border-radius:10px;width:max-content;max-width:100%}
+  .mail .att img{width:120px;height:120px;object-fit:cover;border-radius:6px;background:#555}
+  .mail .att span{font-size:12px;color:var(--mute)}
+  .mail .reply{border-top:1px dashed var(--line);padding:8px 0 0;margin-top:8px;color:#5d6170;font-size:13px}
+  .mail .reply b{color:var(--coral);font-weight:500}
+  .panel figure.shot{margin-top:18px}
+  .panel figure.shot img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  .panel figure.shot figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+  .flow{width:min(760px,100%)}
+  /* sign-off: platform look-alike (built from Derek's screenshots of the real asset page), animated */
+  #ov-status{padding:14px 20px 18px}
+  .sgo{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scap{display:flex;gap:8px;align-items:center;flex:none;flex-wrap:wrap;justify-content:center}
+  .scap span{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mute);transition:all .3s}
+  .scap span.done{border-color:var(--blue);color:var(--blue)}
+  .scap span.on{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.06)}
+  .scap .ar{border:0;background:none;padding:0;color:#b5b9c4}
+  .pfwrap{flex:1;min-height:0;width:100%;position:relative}
+  .pf{position:absolute;left:50%;top:0;width:1600px;height:900px;transform-origin:top center;background:#f0f1f3;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.18);font-family:Roboto,Arial,sans-serif;color:#1A1A1A;font-size:15px}
+  .pf-top{position:absolute;left:0;right:0;top:0;height:52px;background:#000;color:#fff;display:flex;align-items:center;gap:40px;padding:0 22px}
+  .pf-top img{height:18px}.pf-top b{font-size:20px}
+  .pf-search{margin-left:auto;width:430px;border:1px solid #888;border-radius:999px;padding:6px 14px;font-size:13.5px;color:#ccc}
+  .pf-user{margin-left:auto;font-size:15px}
+  .pf-left{position:absolute;left:0;top:52px;bottom:0;width:230px;background:#000;color:#fff;padding:14px 12px}
+  .pf-org{display:flex;gap:10px;align-items:center;margin-bottom:16px}.pf-org .v{width:36px;height:36px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:700;border-radius:4px}
+  .pf-org small{display:block;color:#aaa;font-size:11px}
+  .pf-nav{padding:10px 8px;font-size:15px}.pf-nav.sm{padding:7px 8px;font-size:14px}.pf-nav.sub{padding:7px 8px 7px 28px;font-size:14px}.pf-nav.on{background:#3a3a3a;font-weight:700}
+  .pf-ws{border-top:1px solid #333;margin-top:10px;padding:12px 8px 6px;font-size:12px;color:#ccc}
+  .pf-crumb{position:absolute;left:230px;right:0;top:52px;height:56px;background:#fff;border-bottom:1px solid #e3e5ea;display:flex;align-items:center;gap:22px;padding:0 22px;font-size:15px}
+  .pf-crumb>span:first-child{flex:1}
+  .pf-acts{color:#555}
+  .pf-status{background:var(--blue);color:#fff;border-radius:999px;padding:8px 18px;font-weight:500;min-width:150px;text-align:center;transition:background .3s,box-shadow .3s}
+  .pf-status.flash{box-shadow:0 0 0 8px rgba(75,97,249,.25)}
+  .pf-menu{position:absolute;right:34px;top:48px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:none;z-index:5;min-width:170px}
+  .pf-menu.show{display:block}.pf-menu div{padding:10px 12px;font-size:14px;border-radius:6px}.pf-menu div.hov{background:#eef0f4}
+  .pf-view{position:absolute;left:246px;top:122px;width:1000px;bottom:54px;background:#fff;border-radius:8px;overflow:hidden}
+  .pf-view img{width:100%;height:100%;object-fit:contain}
+  .pf-panel{position:absolute;left:1262px;right:62px;top:122px;bottom:54px;background:#fff;border-radius:8px;padding:16px}
+  .pf-ph{font-size:15px;letter-spacing:.02em;margin-bottom:16px}.pf-ph small{color:#999;margin-left:6px}
+  .pf-preset small{display:block;font-size:13px;margin-bottom:6px}.pf-preset span{display:block;border:1px solid #e3e5ea;border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+  .pf-acc{border-top:1px solid #e3e5ea;padding:12px 4px;font-weight:700;font-size:14px}
+  .pf-hist{margin-top:14px;border-top:1px solid #e3e5ea;padding-top:10px}
+  .pf-hist div{font-size:12.5px;padding:6px 0;display:flex;gap:8px;align-items:baseline;animation:hin .4s ease}
+  .pf-hist b{color:var(--blue);font-weight:500}.pf-hist small{color:#999;margin-left:auto}
+  @keyframes hin{from{opacity:0;transform:translateY(6px)}}
+  .pf-rail{position:absolute;right:0;top:122px;bottom:54px;width:56px;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:12px;color:#333;font-size:18px;font-style:normal}
+  .pf-rail i{font-style:normal}
+  .pf-ver{position:absolute;right:62px;bottom:16px;font-size:13px}.pf-ver em{font-style:normal;border:1px solid #ddd;border-radius:4px;padding:2px 6px;margin-left:6px}.pf-ver em.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .pf-dim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}.pf-dim.show{opacity:1}
+  .pf-modal{position:absolute;left:50%;top:50%;width:460px;transform:translate(-50%,-50%) scale(.95);background:#fff;border-radius:14px;padding:24px;opacity:0;transition:all .3s;z-index:6}
+  .pf-modal.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .pf-modal h4{font-size:22px;margin-bottom:28px}.pf-modal small{font-size:14px}
+  .pf-field{border:2px solid var(--blue);border-radius:8px;height:42px;margin-top:6px;padding:7px 10px}
+  .pf-chip{display:none;background:var(--blue);color:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px}.pf-chip.show{display:inline-block}
+  .pf-btns{display:flex;justify-content:flex-end;gap:22px;align-items:center;margin-top:30px}.pf-btns .send{background:var(--blue);color:#fff;border-radius:999px;padding:8px 22px}
+  .pf-toast{position:absolute;left:50%;bottom:70px;transform:translate(-50%,20px);background:#1A1A1A;color:#fff;border-radius:10px;padding:14px 22px;font-size:16px;opacity:0;transition:all .35s;z-index:7}
+  .pf-toast.show{opacity:1;transform:translate(-50%,0)}.pf-toast b{color:var(--mint)}
+  .pf-cur{position:absolute;width:30px;height:30px;left:700px;top:500px;z-index:9;transition:left .7s ease,top .7s ease,transform .15s}
+  .pf-cur.clk{transform:scale(.8)}
+  .replay{flex:none;border:0;background:#eef0f4;border-radius:999px;padding:7px 16px;font-size:13px;visibility:hidden}.replay.show{visibility:visible}
+  .flow h3{font-size:15px;color:var(--mute);font-weight:500;font-family:Roboto,Arial,sans-serif;margin-bottom:14px;text-align:center}
+  .flow .row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+  .flow .st{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-width:108px;text-align:center;transition:.35s}
+  .flow .st b{display:block;font-size:13.5px}
+  .flow .st span{font-size:11px;color:var(--mute)}
+  .flow .st.on{border-color:var(--blue);background:var(--blue);color:#fff;transform:translateY(-3px);box-shadow:0 8px 20px rgba(75,97,249,.3)}
+  .flow .st.on span{color:#dfe4ff}
+  .flow .st.done{border-color:var(--blue);color:var(--blue)}
+  .flow .ar{color:#b5b9c4;font-size:18px}
+  .flow .side{display:flex;justify-content:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute)}
+  .flow .side em{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .flow .who{margin-top:18px;text-align:center;font-size:12.5px;color:var(--mute)}
+  .gal{width:100%;height:100%;display:grid;grid-template-rows:1fr auto;gap:12px}
+  .gal .big{min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+  .gal .big img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+  .gal .big .cap{position:absolute;left:12px;bottom:12px;background:rgba(26,26,26,.85);color:#fff;font-size:12px;border-radius:8px;padding:6px 10px}
+  .gal .th{display:flex;gap:10px;justify-content:center}
+  .gal .th img{width:110px;height:72px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
+  .gal .th img.on{border-color:var(--blue);opacity:1}
+  /* mock product page around the platform's own embed */
+  .pdp{width:100%;height:100%;max-width:1100px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.08);background:#fff}
+  .bbar{flex:none;display:flex;align-items:center;gap:6px;padding:9px 12px;background:#f3f4f7;border-bottom:1px solid var(--line)}
+  .bbar i{width:10px;height:10px;border-radius:50%;background:#d5d8df}
+  .bbar .url{margin-left:12px;flex:1;background:#fff;border-radius:6px;padding:4px 10px;font-size:11.5px;color:var(--mute)}
+  .pg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}
+  .pv{position:relative;border-right:1px solid var(--line)}
+  .pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .pi{padding:20px 22px;overflow:auto}
+  .pi .crumb{font-size:11.5px;color:var(--mute);margin-bottom:10px}
+  .pi h3{font-size:22px;line-height:1.15;margin-bottom:6px}
+  .pi .pnum{display:inline-block;font-size:12px;background:#f3f4f7;border-radius:5px;padding:2px 8px;margin-bottom:14px}
+  .pi .cta{display:flex;gap:8px;margin-bottom:18px}
+  .pi .cta span{flex:1;text-align:center;border-radius:8px;padding:9px 6px;font-size:13px;font-weight:500}
+  .pi .b1{background:var(--ink);color:#fff}.pi .b2{border:1.5px solid var(--ink)}
+  .sh2{font-size:13px;font-weight:700;margin-bottom:6px}.sh2 em{font-style:normal;font-weight:400;font-size:11px;color:var(--blue);margin-left:6px}
+  #pdpSpecs{width:100%;border-collapse:collapse;font-size:12.5px}
+  #pdpSpecs td{padding:6px 2px;border-bottom:1px solid var(--line)}
+  #pdpSpecs td:first-child{color:var(--mute)}#pdpSpecs td:last-child{text-align:right;font-weight:500}
+  .code{margin-top:16px;background:var(--black);color:#d7dcf9;border-radius:10px;padding:12px 14px;font-family:"Roboto Mono","Courier New",monospace;font-size:11.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all}
+  .code .c{color:var(--mint)}
+  .alltook{margin-top:8px;font-size:13px;font-weight:500}
+  .dest{width:100%;max-width:1500px}
+  .dtop{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px}
+  .dtop .hub2{margin:0}
+  .upd{border:0;border-radius:999px;background:var(--blue);color:#fff;padding:11px 18px;font-size:13.5px;font-weight:500}
+  .upd:disabled{opacity:.75;cursor:default}
+  .chan{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .ch{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;transition:transform .2s,box-shadow .2s}
+  .ch:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+  .ch{padding:14px}
+  .ch b{font-size:16px !important}
+  .ch .cl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:2px;padding-right:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch b{display:block;font-size:13px;margin-bottom:8px}
+  .ch .vt{position:absolute;right:12px;top:12px;font-size:11.5px;border-radius:5px;padding:1px 6px;background:#f0f1f4;color:var(--mute)}
+  .ch.up .vt{background:var(--mint);color:#1A1A1A;font-weight:700}
+  .ch.pulse{animation:pulse 1.1s ease}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,226,175,.9)}70%{box-shadow:0 0 0 14px rgba(127,226,175,0)}100%{box-shadow:0 0 0 0 rgba(127,226,175,0)}}
+  .mk{height:clamp(240px,calc(100vh - 420px),460px);display:flex;flex-direction:column;border-radius:8px;overflow:hidden;position:relative;background:#f7f8fa;border:1px solid #eceef2}
+  .mk img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+  .mk .im{background:#fff}
+  .mk .bt{height:22px;border-radius:6px;background:#1A1A1A;margin-top:10px}.mk .bt.b{background:var(--blue)}
+  .mk .pr{font-weight:700;font-size:14px;margin:4px 0}
+  .mk .ln2{height:9px;border-radius:4px;background:#e3e5ea;margin:8px 0}
+  .mk .tb{flex:none;height:24px;background:#eceef2;display:flex;gap:3px;align-items:center;padding:0 6px}.mk .tb i{width:5px;height:5px;border-radius:50%;background:#cfd2d9}
+  .mk.web .im{flex:1;min-height:0}.mk.web .tx{padding:10px 12px}
+  .mk.dlr .tb{background:#1A1A1A;color:#fff;font-size:10px;justify-content:space-between;padding:0 10px}.mk.dlr .rw{flex:1;min-height:0;display:grid;grid-template-columns:48% 1fr;gap:10px;padding:10px}.mk.dlr .rw img{height:100%;border-radius:6px}
+  .mk.mkt .im{flex:1;min-height:0;position:relative}.mk.mkt .v3{position:absolute;left:10px;bottom:10px;background:#fff;border:1px solid #d5d8df;border-radius:6px;font-size:12px;font-weight:700;padding:4px 9px}.mk.mkt .tx{padding:8px 12px}.mk.mkt .st{color:#f5ca41;font-size:13px;letter-spacing:2px}
+  .mk.ph{background:#eef0f4;display:grid;place-items:center}.mk.ph .phone{height:90%;aspect-ratio:9/17;border-radius:24px;border:6px solid #1A1A1A;overflow:hidden;position:relative;background:linear-gradient(#cfd3da 55%,#a9aeb8)}
+  .mk.ph .phone img{position:absolute;left:0;right:0;bottom:12%;width:100%;height:auto;background:none;mix-blend-mode:multiply}.mk.ph .ar{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;border-radius:999px;padding:2px 9px;z-index:1}
+  .mk.cat .im{flex:1;min-height:0;position:relative}.mk.cat .d{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}.mk.cat .tx{padding:8px 12px;font-size:11.5px;color:#555;font-family:"Roboto Mono",monospace;line-height:1.5}
+  .dnote{text-align:center;margin-top:14px;font-size:12px;color:var(--mute)}
+  .cbig{position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(245,246,248,.94)}
+  .cbig.show{display:flex}
+  .cwin{width:min(1000px,100%);height:100%;max-height:640px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.14);display:flex;flex-direction:column;overflow:hidden}
+  .chead{flex:none;display:flex;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .chead b{font-size:15px}.chead span{font-size:12.5px;color:var(--mute);flex:1}
+  .chead button{border:0;background:#f0f1f4;border-radius:8px;width:30px;height:30px}
+  .cbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr)}
+  .cbody .v{position:relative;border-right:1px solid var(--line)}
+  .cbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cbody .side{padding:18px;font-size:13.5px;line-height:1.55;color:#3a3d46;overflow:auto}
+  .cbody .side ul{list-style:none;margin-top:8px}.cbody .side li{padding:6px 0;border-top:1px solid var(--line)}
+  .cbody.phone{grid-template-columns:1fr minmax(220px,1fr)}
+  .cbody.phone .v{display:grid;place-items:center;background:#eef0f4}
+  .cbody.phone .pf{position:relative;width:270px;height:94%;max-height:540px;border:10px solid #1A1A1A;border-radius:34px;overflow:hidden;background:#fff}
+  .dest .hub2{margin:0 auto 18px;width:max-content;background:var(--black);color:#fff;border-radius:14px;padding:12px 20px;text-align:center}
+  .dest .hub2 b{display:block;font-size:15px}
+  .dest .hub2 span{font-size:12px;color:#aab}
+  .dest .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .dest .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;opacity:0;transform:translateY(8px);transition:.4s}
+  .dest .card.in{opacity:1;transform:none}
+  .dest .card b{display:block;font-size:14px;margin-bottom:4px}
+  .dest .card span{font-size:12px;color:var(--mute);line-height:1.4}
+  .dest .card .k2{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;display:block}
+
+  vntana-hotspot{display:none}
+  body.hs-on vntana-hotspot.phs,body.an-on vntana-hotspot.ann{display:block}
+  .hs{position:relative;font-family:Roboto,Arial,sans-serif}
+  .hs .pin{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;transform:translate(-50%,-50%)}
+  .hs .hcard{display:none;position:absolute;left:20px;top:-14px;width:240px;background:#fff;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.18);padding:11px 13px;font-size:12.5px;line-height:1.45;color:#333}
+  .hs .hcard b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px}
+  .hs.open .hcard{display:block}
+  .hs.flip .hcard{left:auto;right:20px}
+  .ann .pin{background:#FFB020;color:#1A1A1A;border-radius:50% 50% 50% 4px}
+  .ann .hcard{width:210px;left:18px;top:-20px;font-size:12px;padding:8px 11px}
+  .hs.ann:hover .hcard,.hs.ann.open .hcard{display:block}
+  .ann.flip .hcard{left:auto;right:18px}
+  .ann .hcard .who{font-size:11px;color:var(--mute);margin-bottom:3px}
+  .ann .hcard .v{display:inline-block;margin-top:5px;font-size:10.5px;background:#f3f3f5;border-radius:4px;padding:1px 6px;color:#5d6170}
+  .pick{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;background:var(--black);color:#fff;border-radius:14px;padding:12px 18px;display:none;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .pick.show{display:flex}
+  .ptip{position:absolute;z-index:12;pointer-events:none;display:none;background:var(--black);color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:260px}
+  .ptip.show{display:block}
+  .ptip .mono{display:block;color:var(--mint);font-size:13px}
+  .pick .add.ok{background:var(--mint);color:#1A1A1A}
+  .pick .pn{white-space:nowrap;font-family:"Roboto Mono","Courier New",monospace;font-size:18px;color:var(--mint)}
+  .pick{width:min(600px,92%)}
+  .pick .d{flex:1;min-width:0}
+  .pick .d b{display:block;font-size:13.5px}
+  .pick .d span{font-size:12px;color:#aab}
+  .pick .add{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:12.5px;white-space:nowrap}
+  .steps-ui{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);max-width:92%}
+  .steps-ui.show{display:flex}
+  .steps-ui{width:min(560px,92%)}
+  .steps-ui .sb{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:15px;display:grid;place-items:center;flex:none}
+  .steps-ui .sb.play{background:var(--blue);border-color:var(--blue);color:#fff;font-size:12px}
+  .steps-ui .si{flex:1;min-width:0}
+  .steps-ui .sc{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .steps-ui b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .steps-ui span{font-size:12px;color:var(--mute)}
+  .steps-ui .pb{height:4px;border-radius:2px;background:#eceef3;margin-top:7px;overflow:hidden}
+  .steps-ui .pb i{display:block;height:100%;background:var(--blue);transition:width .5s}
+  .steps-ui.done .pb i{background:var(--mint)}
+  .cat{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cath{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#f6f7fb;border-bottom:1px solid var(--line);font-size:13.5px}
+  .cath span{color:var(--mute)}
+  .cath .rq{margin-left:auto;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+  .cath .rq:disabled{background:#c9cee0;cursor:default}
+  .catl{max-height:min(420px,calc(100vh - 470px));overflow:auto}
+  .cr{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--line);font-size:12.5px;cursor:pointer}
+  .cr:first-child{border-top:0}.cr:hover{background:#f3f5ff}.cr.on{background:#e6eaff}
+  .cr .pn{color:var(--blue);flex:none;font-size:12px}.cr .ds{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#333}
+  .cr .q{color:var(--mute);flex:none}
+  .cr .qa{flex:none;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:7px;padding:3px 9px;font-size:11.5px;cursor:pointer}
+  .cr.inq .qa{background:var(--mint);border-color:var(--mint);color:#1A1A1A}
+  .panel .body ol.assy{list-style:none;margin:14px 0 0;counter-reset:a}
+  .panel .body ol.assy li{counter-increment:a;display:flex;gap:10px;align-items:center;padding:8px 6px 8px 6px;border-top:1px solid var(--line);font-size:14px;color:#6b6f7c;cursor:pointer;border-radius:6px}
+  .panel .body ol.assy li:before{position:static;content:counter(a);background:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #c9ccd5;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+  .panel .body ol.assy li.on{color:var(--ink);background:#f2f4ff}.panel .body ol.assy li.on:before{background:var(--blue);border-color:var(--blue);color:#fff}
+  .panel .body ol.assy li.done{color:var(--ink)}.panel .body ol.assy li.done:before{content:"\2713";background:var(--mint);border-color:var(--mint);color:#1A1A1A}
+  .qrbox{position:absolute;right:18px;bottom:18px;z-index:6;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:none;text-align:center;font-size:11px;color:var(--mute)}
+  .qrbox.show{display:block}
+  .qrbox #qr img,.qrbox #qr canvas{width:104px;height:104px;margin-bottom:4px}
+
+  @media (max-width:900px){
+    body{overflow:auto}
+    .demo{grid-template-columns:1fr;grid-template-rows:52vh auto}
+    .secs{display:none}
+    .dest .grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/brand/VNTANALogo_White.png" alt="VNTANA" id="logo" title="Back to the start">
+  <nav class="secs" id="secs"></nav>
+  <div class="tools"><button id="notesBtn" title="Presenter notes (N)">Notes</button></div>
+</header>
+
+<main>
+  <!-- ================= LIVE 3D ================= -->
+  <section class="demo" id="demo">
+    <div class="stage" id="stage">
+      <div class="strip" id="strip"></div>
+      <vntana-viewer id="viewer" loading="eager"
+        environment-src="https://storage.googleapis.com/static-prd-mul-reg-stn-unif-vntana-com/assets/environment_maps/Indoor_Studio_2.hdr"
+        background="#ffffff" shadow-intensity="0.4" min-camera-distance="0.05m"
+        camera-rotation="-0.4963rad 1.2641rad 0rad" auto-rotate-delay="2"
+        highlight-color="#4B61F9" outline-color="#4B61F9" outline-width="2" dim-opacity="0.6" dim-color="#ffffff"></vntana-viewer>
+      <div class="badge" id="badge"></div>
+      <div class="ld" id="ld"><i></i><span id="ldTxt">Loading</span></div>
+      <div class="versions" id="versions"></div>
+      <div class="stats" id="stats"></div>
+      <div class="ctl" id="ctl"><button id="bRot">&#8635; Rotate</button><button id="bExp">Exploded view</button></div>
+      <div class="sgwrap" id="sgwrap"><div class="sghd"><b>Scene tree</b><span id="sgsub">names from the CAD</span></div><div class="sgl" id="sgl"></div></div>
+      <div class="pick" id="pick"></div>
+      <div class="ptip" id="ptip"></div>
+      <div class="steps-ui" id="stepsUi"></div>
+      <div class="qrbox" id="qrbox"><div id="qr"></div>Scan for AR</div>
+
+      <div class="ov dim" id="ov-email">
+        <div class="mailapp">
+          <div class="mtop"><span class="dots"><i></i><i></i><i></i></span><span class="app">&#9993; Mail</span><span class="search">Search mail</span></div>
+          <div class="mgrid">
+            <div class="mside"><div class="compose">&#9998; Compose</div>
+              <div class="f on"><span>&#128229; Inbox</span><em>14</em></div><div class="f"><span>&#9733; Starred</span></div><div class="f"><span>&#10148; Sent</span></div><div class="f"><span>&#128196; Drafts</span><em>3</em></div><div class="f"><span>&#128193; 711-58067</span></div></div>
+            <div class="mlist">
+              <div class="mi on u"><b>Engineering, Sales (14)</b><span class="tm">9:42 AM</span><div class="sj">RE: RE: FW: 711-58067 pump skid, updated screenshots</div><div class="pv">Customer: Looks good I think? Signing off pending...</div></div>
+              <div class="mi u"><b>Purchasing</b><span class="tm">8:15 AM</span><div class="sj">711-58067 BOM, which rev?</div><div class="pv">I have two files that both say FINAL...</div></div>
+              <div class="mi"><b>3D agency</b><span class="tm">Yesterday</span><div class="sj">Quote: re-model pump skid</div><div class="pv">4 to 6 weeks once we get the STEP export...</div></div>
+              <div class="mi"><b>Marketing</b><span class="tm">Yesterday</span><div class="sj">Photo shoot for the new skid?</div><div class="pv">Can we get a prototype to the studio by...</div></div>
+              <div class="mi"><b>Dealer support</b><span class="tm">Mon</span><div class="sj">Which guard ships on this unit?</div><div class="pv">Dealer is asking for a picture of the back...</div></div>
+            </div>
+            <div class="mread">
+              <h4>RE: RE: FW: 711-58067 pump skid, updated screenshots</h4>
+              <div class="msg"><span class="av e">E</span><div><div class="who"><b>Engineering</b><span>to Sales, Purchasing, Customer &middot; Tue 4:10 PM</span></div>
+                <p>Attached is the latest from Inventor. Let me know if this works.</p>
+                <div class="att"><img src="assets/vaccon/inventor_preview_711-58067.png" alt="Inventor screenshot of the pump assembly"><span><b>711-58067_screenshot_v7_FINAL.png</b><br>one angle, one moment in time</span></div></div></div>
+              <div class="msg"><span class="av s">S</span><div><div class="who"><b>Sales</b><span>Wed 8:02 AM</span></div><p>Can you send the back side? Customer is asking about the guard.</p></div></div>
+              <div class="msg"><span class="av p">P</span><div><div class="who"><b>Purchasing</b><span>Wed 11:37 AM</span></div><p>Which revision is this? I have two that say FINAL.</p></div></div>
+              <div class="msg"><span class="av c">C</span><div><div class="who"><b>Customer</b><span>9:42 AM</span></div><p>Looks good I think? Signing off pending the motor mount.</p></div></div>
+              <div class="more">10 more replies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ov dim" id="ov-status">
+        <div class="sgo">
+          <div class="scap" id="scap"></div>
+          <div class="pfwrap" id="pfwrap"><div class="pf" id="pf">
+            <div class="pf-top"><img src="assets/brand/VNTANALogo_White.png" alt=""><b>Asset Library</b><span class="pf-search">&#9906; Search assets by name, tag, location, description, attri...</span><span class="pf-user">Engineering lead &#9711;</span></div>
+            <div class="pf-left">
+              <div class="pf-org"><span class="v">V</span><div><b>Demo</b><small>Organization</small></div></div>
+              <div class="pf-nav">&#9638; Dashboard</div><div class="pf-nav">&#8767; Analytics</div><div class="pf-nav">&#9655; Showroom</div>
+              <div class="pf-ws">WORKSPACES</div>
+              <div class="pf-nav sm">&#8250; Demo</div><div class="pf-nav sm">&#8964; Vac-Con</div>
+              <div class="pf-nav sub">Project List</div><div class="pf-nav sub on">Asset Library</div><div class="pf-nav sub">Variant Groups</div><div class="pf-nav sub">Tags</div><div class="pf-nav sub">Locations</div>
+            </div>
+            <div class="pf-crumb"><span>Demo &#8250; Van-Con &#8250; Asset Library &#8250; <b>711-58067 Water Pump Assembly, Giant LP301A</b></span>
+              <span class="pf-acts">&#10150; Share &nbsp; &#9998; &nbsp; &#9776;</span><span class="pf-status" id="pfStatus">Draft &#8964;</span><span class="pf-kb">&#8942;</span>
+              <div class="pf-menu" id="pfMenu"><div data-s="Draft">Draft</div><div data-s="Live Public">Live Public</div><div data-s="Send for Review">Send for Review</div><div data-s="Client Review">Client Review</div></div></div>
+            <div class="pf-view"><img src="assets/vaccon/platform_viewer_v3.jpg" alt=""></div>
+            <div class="pf-panel"><div class="pf-ph">3D VIEWER SETTINGS <small>version 3</small></div>
+              <div class="pf-preset"><small>Viewer Presets</small><span>None Selected &#8964;</span></div>
+              <div class="pf-acc">Scene Settings</div><div class="pf-acc">Camera Settings</div><div class="pf-acc">Lighting Settings</div><div class="pf-acc">Post Processing Settings</div><div class="pf-acc">Embed Settings</div>
+              <div class="pf-hist" id="pfHist"></div></div>
+            <div class="pf-rail"><i>&#9432;</i><i>&#9776;</i><i>&#8634;</i><i>&#9881;</i><i>&#9993;</i><i>&#9673;</i></div>
+            <div class="pf-ver">Asset on view: <em class="on">v3</em><em>v2</em><em>v1</em></div>
+            <div class="pf-dim" id="pfDim"></div>
+            <div class="pf-modal" id="pfModal"><h4>Send for Review</h4><small>Reviewer</small><div class="pf-field"><span class="pf-chip" id="pfChip">Engineering lead &#10005;</span></div><div class="pf-btns"><span>Cancel</span><span class="send" id="pfSend">Send</span></div></div>
+            <div class="pf-toast" id="pfToast"></div>
+            <svg class="pf-cur" id="pfCur" viewBox="0 0 24 24"><path d="M3 2l15 9-6.5 1.6L15 20l-3 1.4-3.4-7.3L3 18z" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/></svg>
+          </div></div>
+          <button class="replay" id="pfReplay" type="button">&#8635; Replay</button>
+        </div>
+      </div>
+      <div class="ov solid" id="ov-renders">
+        <div class="gal"><div class="big"><img id="rBig" alt="Render of the 711-58067 water pump assembly"><span class="cap" id="rCap"></span></div><div class="th" id="rThumbs"></div></div>
+      </div>
+      <div class="ov solid" id="ov-pdp">
+        <div class="pdp">
+          <div class="bbar"><i></i><i></i><i></i><span class="url mono">yoursite.com/parts/water-system/711-58067</span></div>
+          <div class="pg">
+            <div class="pv"><iframe id="pdpFrame" title="711-58067 water pump assembly, interactive 3D" allow="xr-spatial-tracking; fullscreen" allowfullscreen></iframe></div>
+            <div class="pi">
+              <div class="crumb">Parts &nbsp;/&nbsp; Water system &nbsp;/&nbsp; Water pumps</div>
+              <h3>Water Pump Assembly, Giant LP301A</h3>
+              <div class="pnum mono">711-58067</div>
+              <div class="cta"><span class="b1">Request a quote</span><span class="b2">Find a dealer</span></div>
+              <div class="specs"><div class="sh2">Specifications <em>from the asset's attributes</em></div><table id="pdpSpecs"></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ov dim" id="ov-dest">
+        <div class="dest">
+          <div class="dtop"><div class="hub2"><b>One 3D asset: 711-58067</b><span id="destVer">version 3 · Live Public</span></div><button class="upd" id="updBtn" type="button">&#8679; Upload a design change</button></div>
+          <div class="chan" id="chanRow"></div>
+          <div class="dnote">Click a channel to open it with the live 3D inside.</div>
+        </div>
+        <div class="cbig" id="cbig"><div class="cwin" id="cwin"><div class="chead"><b id="cTitle"></b><span id="cSub"></span><button id="cClose" type="button" title="Close">&#10005;</button></div><div class="cbody" id="cBody"></div></div></div>
+      </div>
+    </div>
+    <aside class="panel" id="panel"></aside>
+  </section>
+
+  <!-- ================= SLIDES ================= -->
+  <section class="deck" id="deck">
+
+    <div class="slide" data-id="title">
+      <div class="ttl">
+        <img class="logo" src="assets/brand/VNTANALogo_Black.png" alt="VNTANA">
+        <div class="k mono">3D Product Digital Asset Management</div>
+        <h1>Your CAD already holds every image, product page and parts catalog you need.</h1>
+        <p>Today, getting it out of engineering is slow, manual and starts over with every design change. Here's how that changes.</p>
+        <div class="who">Shown on a real Vac-Con assembly: 711-58067 water pump skid, from Inventor.</div>
+      </div>
+      <img class="ttl-img" src="assets/vaccon/render_hero.jpg" alt="711-58067 water pump assembly">
+    </div>
+
+    <div class="slide" data-id="today">
+      <div class="sh"><span class="k mono">Today</span><h2>CAD to content is a relay race of exports, emails and agencies.</h2></div>
+      <svg viewBox="0 0 1600 900" id="svgToday"></svg>
+    </div>
+
+    <div class="slide" data-id="vntana">
+      <div class="sh"><span class="k mono">With VNTANA</span><h2>One upload from engineering. Every team works from the same asset.</h2></div>
+      <svg viewBox="0 0 1600 900" id="svgVntana"></svg>
+    </div>
+
+    <div class="slide" data-id="branch">
+      <div class="sh"><span class="k mono">Pick a path</span><h2>Two teams, one asset. Where do you want to start?</h2></div>
+      <div class="br">
+        <div class="bucket eng"><h2>Engineering <span>before manufacturing</span></h2><div class="who">Design, review, sign-off, the shop floor and suppliers</div><div id="tilesEng" style="display:flex;flex-direction:column;gap:.8cqw"></div><button class="go" data-track="eng">Start with Engineering &#8594;</button></div>
+        <div class="bucket mkt"><h2>Sales &amp; Marketing <span>after the design is released</span></h2><div class="who">Imagery, the product page, aftermarket parts and channels</div><div id="tilesMkt" style="display:flex;flex-direction:column;gap:.8cqw"></div><button class="go" data-track="mkt">Start with Sales &amp; Marketing &#8594;</button></div>
+      </div>
+    </div>
+
+    <div class="slide" data-id="close">
+      <div class="cls">
+        <div class="k mono">The whole story</div>
+        <h1>Sell more with CAD you already own.</h1>
+        <p>One Inventor assembly from Vac-Con became every one of these, on one asset.</p>
+        <div class="recap" id="recap"></div>
+        <div class="row"><button class="btn ghost" id="toMap">Back to the two paths</button><a class="btn primary" href="vaccon.html" target="_blank">Open the Vac-Con product page</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="where" id="where"></div>
+  <button class="btn ghost" id="prev">Back</button>
+  <button class="btn primary" id="next">Next</button>
+</footer>
+<div class="notes" id="notes"><h5>Presenter notes</h5><div id="notesTxt"></div></div>
+
+<script>
+/* ================= the asset (swap these to use another model) ================= */
+const BASE="https://api.vntana.com", ORG="demo", WS="van-con";
+const UUID="cc862734-f6d3-45c4-9058-de38c334c4a5";   // 711-58067 Water Pump Assembly (demo / van-con), Live Public, Preserve Meshes and UVs
+const EMBED=`https://embed.vntana.com/v2?productUuid=${UUID}&clientSlug=${WS}&organizationSlug=${ORG}`;   // the platform's out-of-the-box embed
+// Versions 1 and 2 are not served publicly (only the current version is), so their platform web GLBs are hosted here.
+const VERS={
+  1:{src:"assets/vaccon/711-58067_demo_v1_web.glb",label:"Version 1",short:"CAD as converted · 1.9 MB",
+     b:"Vac-Con's Inventor assembly, converted as is",d:"CAD colors · 152 components · every part number kept · 1.9 MB"},
+  2:{src:"assets/vaccon/711-58067_demo_v2_named_web.glb",label:"Version 2",short:"Library colors · 4.2 MB",
+     b:"Same CAD, Industrial Unwrap pipeline",d:"Library colors assigned by part number · no manual UV work · 4.2 MB"},
+  3:{src:null,label:"Version 3",short:"Full materials · 6.0 MB",
+     b:"Full VNTANA Material Library materials",d:"Assigned by part number, baked to textures · current version · 6.0 MB"}};
+const $=id=>document.getElementById(id);
+const viewer=$("viewer");
+
+const BOM=[
+  ["810-69405","WATER PUMP SKID",1],["810-53295","PUMP BOX INTERNAL REINFORCEMENT PLATE",1],["810-53293","EXTERNAL PUMP BOX REINFORCEMENT PLATE",1],
+  ["810-53292","PUMP BOX EXTERNAL REINFORCEMENT SMALL PLATE",1],["690-2068","VIBRATION ISOLATOR - WATER PUMP SKID",6],["800-55878","WATER PUMP MOTOR MOUNT",1],
+  ["810-73744","MOTOR MOUNT PLATE",1,1],["810-73752","WATER PUMP MOTOR BRACKET",1,1],["810-69431","SPACER TUBE",4],["661-1416","WATER PUMP LP301-4000",1],
+  ["644-0273","COUPLING 35mm BORE X 10mm KEY #14 SPLINE",1],["810-32987","GUARD",1],
+  ["601-0046","HHCS 3/8-16 UNC X 1 GR 8 PLTD",6],["601-0103","HHCS M12-1.75-25MM GR8.8-PLTD",4],["601-0186","HHCS 1/2-13 UNC X 1.75 GR 8 PLTD",8],
+  ["601-0565","HHCS 1/4-20 UNC X 1.25 GR 8 PLTD",3],["602-0006","LOCKNUT 3/8-16 UNC CRIMP GR C PLTD",6],["602-0007","LOCKNUT 1/2-13 UNC CRIMP GR C PLTD",8],
+  ["602-0017","LOCKNUT 1/4-20 UNC",3],["603-0001","LOCK WASHER 3/8 PLTD",6],["603-0003","LOCK WASHER 1/2 PLTD",4],["603-0058","WASHER LOCK M12",4],
+  ["603-0006","FLAT WASHER 1/2 USS PLTD",24],["603-0007","FLAT WASHER 3/8 USS PLTD",24],["603-0012","FLAT WASHER 1/4 USS PLTD",6],["603-0057","FLATWASHER - M12",8]
+].map(([pn,desc,qty,sub])=>({pn,desc,qty,sub:!!sub}));
+const ROW=Object.fromEntries(BOM.map(r=>[r.pn,r]));
+const HW=BOM.filter(r=>/^60[123]-/.test(r.pn)).map(r=>r.pn);
+const ASSY=[
+  {t:"Start with the skid",parts:["810-69405"]},{t:"Reinforce the pump box",parts:["810-53295","810-53293","810-53292"]},
+  {t:"Set six vibration isolators",parts:["690-2068"]},{t:"Build the motor mount",parts:["800-55878","810-69431"]},
+  {t:"Mount the pump",parts:["661-1416"]},{t:"Fit the coupling and guard",parts:["644-0273","810-32987"]},{t:"Hardware: 14 part numbers",parts:HW}];
+
+/* ================= the story =================
+   type "slide": a deck slide; "b" = number of build clicks (like PowerPoint animations)
+   type "demo": live 3D on the left, story on the right
+   sec: which header section it belongs to; track: the two branches */
+const SECS=[["intro","The problem"],["how","How it works"],["eng","Engineering"],["mkt","Sales & Marketing"],["close","Wrap up"]];
+const STRIP_HOW=["V1 · CAD in, optimized","V2 · Colors + clean tree","V3 · Full materials"];
+const I=[
+ {id:"title",type:"slide",label:"Title",sec:"intro",
+  n:`Set the frame: "Engineering already built the most accurate model of this product that will ever exist. The problem is everything that happens after."`},
+ {id:"today",type:"slide",label:"Today",sec:"intro",b:7,
+  n:`Click through the builds: each row is a different team pulling content out of CAD their own way. Ask: "Which of these rows is yours? Where does it get stuck?" The red loop is the killer: any design change and every row starts over.`},
+ {id:"vntana",type:"slide",label:"With VNTANA",sec:"intro",b:4,
+  n:`Same inputs, one hub. Engineering keeps working in SolidWorks/Inventor/Creo; the PLM (Windchill etc.) can publish to VNTANA automatically when a design is approved. Then each box on the right is a use case. Next: we'll walk the blue box with the real model.`},
+
+ {id:"h1",type:"demo",label:"V1 · CAD in, optimized",sec:"how",strip:0,ver:1,sg:1,vs:1,stats:[["27 MB → 1.9 MB","Inventor files → web model"],["152","components placed"],["43,091","triangles, tuned for the web"],["29 / 29","part numbers kept"]],k:"How it works · Version 1",
+  t:"Engineering pushes the native CAD in. It comes out optimized.",
+  b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API. Optimization runs on the way in, tuned per client.</p><ul><li>Vac-Con sent an Inventor pack-and-go, exactly as engineering saved it</li><li>Every part comes in, and the scene tree is the raw CAD: bare part numbers, generic bodies like "Solid1"</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul><p class="fmth">What it takes in</p><details class="fmt"><summary>Native CAD, 40+ formats</summary><p>STEP, IGES, JT, Parasolid, ACIS, CATIA, SolidWorks, Creo and NX, Inventor, Rhino, DWG, DXF, 3MF, IFC, Revit, PRC, U3D and more</p></details><details class="fmt"><summary>Standard 3D</summary><p>GLB and glTF, OBJ, FBX, USD and USDZ, STL, DAE, VRML, 3DS</p></details><details class="fmt"><summary>Stored alongside</summary><p>Images and video, plus native Maya, Blender, 3ds Max, CLO and Browzwear files</p></details>`,
+  tryit:"Drag to spin it, and look at the scene tree. This is the raw CAD, already light enough for the web.",
+  n:`Windchill, Teamcenter, Vault, Epicor: API + webhooks. The trigger is usually an approval or release state. Native CAD formats are the CAD add-on.`},
+ {id:"h2",type:"demo",label:"V2 · Colors + clean tree",sec:"how",strip:1,ver:2,pick:1,sg:1,mat:1,vs:1,stats:[["4.2 MB","still light enough for a phone"],["29 / 29","parts named from the CAD"],["51,048","triangles, tuned for the web"],["0","manual UV work"]],k:"How it works · Version 2",
+  t:"Library colors, and a scene tree anyone can read.",
+  b:`<p>Version 2 of the same asset:</p><ul><li>The scene tree is cleaned up: every part gets its number and its CAD description, generic bodies folded away</li><li>Each part number is mapped to a library material, no manual UV work</li><li>Sub-assemblies kept; proprietary internals can be stripped before anything leaves the company</li></ul>`,
+  tryit:"Open the scene tree, or click any part: number and description came straight from the CAD, and the dot shows its material.",
+  n:`The part names are what make parts catalogs and work instructions possible later. (Industrial Unwrap is Ivan's pipeline.)`},
+ {id:"h3",type:"demo",label:"V3 · Full materials",sec:"how",strip:2,ver:3,ctl:1,vs:1,k:"How it works · Version 3",
+  t:"Full materials. One asset, every team pulls from it.",
+  b:`<p>Version 3: full VNTANA Material Library materials, baked to textures, 6.0 MB.</p><ul><li>Each version adds detail, and the file grows with it, still light enough for a phone</li><li>Comments and hotspots carry across versions</li><li>Every embed updates to the current version automatically</li><li><b>Original CAD always kept</b>; GLB, USDZ and FBX out, plus renders</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
+  tryit:"Try Exploded view, or Rotate. V1, V2, V3 below jump between the versions.",
+  stat:["2 weeks → 15 minutes","Astec: engineers used to spend 2 weeks prepping one model. VNTANA automates it."],
+  n:`Freshness: next year one thing changes, upload the new CAD as a new version, everything downstream updates. No new photo shoot. Next is the branch slide: ask which team is on the call and go there first.`},
+
+ {id:"branch",type:"slide",label:"Pick a path",sec:"how",
+  n:`Let them pick. Each tile jumps straight in. After a path ends you come back here; the other path is still waiting.`},
+
+ {id:"e1",type:"demo",sec:"eng",track:"eng",ver:3,ov:"email",tile:"Design review",sub:"From screenshot threads to the model",k:"Engineering · design review",
+  t:"Today, a design review is a screenshot and an email thread.",
+  b:`<ul><li class="x">Reviewers see one angle, frozen in time</li><li class="x">Nobody without a CAD seat can open the real file</li><li class="x">Feedback is scattered across replies</li><li class="x">"Which revision is this?"</li></ul>`,ill:1,
+  n:`The Snap-on story: design in SolidWorks, screenshot, email, wait. Let them describe their own thread.`},
+ {id:"e2",type:"demo",sec:"eng",track:"eng",ver:1,an:1,tile:"Comments on the model",sub:"Pins, @tags, version history",k:"Engineering · review",
+  t:"Comments live on the model, not in a thread.",
+  b:`<ul><li>Drop a pin on the part and write the comment right there</li><li>@tag someone and they're notified</li><li>Reply and resolve in the same place</li><li>Every comment records the version it was raised on and resolved on</li></ul><figure class="shot"><img src="assets/vaccon/platform_annotation_card.jpg" alt="An annotation on the Vac-Con asset in the VNTANA platform: pin 1 on the pump, an @tag, and a reply"><figcaption>The real thing: annotation 1 on this asset in the VNTANA platform, with an @tag and a reply that points to version 4.</figcaption></figure>`,ill:1,
+  tryit:"Hover or click the yellow pins.",
+  n:`Example pins. In the platform: + Add Annotation, place pin, comment. Only @tagged people get notified.`},
+ {id:"e3",type:"demo",sec:"eng",track:"eng",ver:1,ov:"status",flow:1,ill:1,tile:"Sign-off",sub:"Approval status, not reply-all",k:"Engineering · sign-off",
+  t:"Sign-off is a status, not a reply-all.",
+  tryit:"Watch the status change on the asset, or press Replay.",
+  b:`<ul><li><b>Send for Review</b>, then Approve or Reject internally</li><li><b>Client Review</b>, then Client Approved, Rejected, Hold or Dropped</li><li><b>Live</b>, internal or public, only once it's approved</li></ul><p>Sharing with a supplier? Internals are stripped automatically first.</p>`,
+  n:`Content managers can submit but not approve their own work. Only Live Public shows outside the company. ITAR/supplier angle: strip internals, send the shell.`},
+ {id:"e4",type:"demo",sec:"eng",track:"eng",ver:3,play:1,tile:"Work instructions",sub:"Assembly steps from the model",k:"Engineering · the shop floor",
+  t:"Work instructions, built from the same model.",
+  b:`<p>Assembly and service steps use the same parts and names. What used to take an animator two weeks is now minutes with VNTANA and the AI of your choice.</p><ol class="assy" id="assyList">${ASSY.map((a,i)=>`<li data-k="${i}">${a.t}</li>`).join("")}</ol>`,ill:1,
+  tryit:"Pause, step back or click any step.",
+  n:`Steps are illustrative, read from the model. OH1 work instruction and Bobcat harness demos go deeper.`},
+
+ {id:"m1",type:"demo",sec:"mkt",track:"mkt",ver:3,ov:"renders",tile:"Product images",sub:"No photo shoot",k:"Sales & Marketing · imagery",
+  t:"Product images, without a photo shoot.",
+  b:`<p>Rendered from the same 3D asset. Any angle, any time; when the design changes, render again.</p><ul><li>Fixes "image coming soon" on parts that never got photographed</li><li>Hero shots, close-ups, white background, lifestyle</li></ul>`,
+  stat:["67%","of B2B buyers weight images above technical specs"],
+  n:`Taco: imagery two months faster at about half the agency cost.`},
+ {id:"m2",type:"demo",sec:"mkt",track:"mkt",ver:3,ov:"pdp",tile:"3D + AR on the product page",sub:"Hotspots, AR, one embed",k:"Sales & Marketing · the product page",
+  t:"3D, hotspots and AR on the product page.",
+  b:`<p>This is the platform's own embed on a product page. Hotspots, camera views and the exploded view are set up in the platform, with no code. Edit a hotspot there and it changes here.</p><ul><li>AR and the QR code are built in</li><li>The specs come from the asset's attributes, sent in from PLM or ERP through the API</li></ul><div class="code"><span class="c">&lt;!-- the whole 3D viewer --&gt;</span>
+&lt;iframe src="https://embed.vntana.com/v2
+  ?productUuid=cc862734-f6d3-...
+  &amp;clientSlug=van-con
+  &amp;organizationSlug=demo"
+  allow="xr-spatial-tracking" allowfullscreen&gt;
+&lt;/iframe&gt;</div><div class="alltook">That's all it took.</div>`,
+  tryit:"Click a hotspot. Number 3 opens the exploded view.",
+  stat:["Higher conversion","Doosan Bobcat: buyers evaluate on their own, without waiting for a rep"],
+  n:`Full page: try.vntana.com/vaccon.html`},
+ {id:"m3",type:"demo",sec:"mkt",track:"mkt",ver:3,pick:1,cat:1,tile:"Parts catalog",sub:"Click a part, get the number",k:"Sales & Marketing · aftermarket",
+  t:"Click a part. Get the part number.",
+  b:`<p>Because the CAD kept every name, the model is already a parts catalog. The tech doesn't know what it's called, but can point at it.</p>`,
+  tryit:"Click a part on the model or in the list, then add it to the quote.",
+  n:`Snap-on: "this would save five phone calls" to identify one widget. Aftermarket is often ~40% of revenue.`},
+ {id:"m4",type:"demo",sec:"mkt",track:"mkt",ver:3,ov:"dest",tile:"Every channel",sub:"Website, dealers, marketplaces",k:"Sales & Marketing · publish",
+  t:"Publish once, everywhere it sells.",
+  b:`<p>The asset goes out to a website, a dealer portal, parts catalogue, and a mobile device, and to marketplaces that take 3D.</p><ul><li>Each channel gets the format and spec it needs, automatically</li><li>Upload a design change, and every channel picks up the new version. No re-exports, no new photo shoot.</li></ul>`,ill:1,
+  tryit:"Click a channel to open it, then try Upload a design change.",
+  stat:["73%","of industrial B2B buyers purchase online"],
+  n:`Amazon: once an asset is on VNTANA and you have the ASIN, it publishes automatically (Kohler does this).`},
+
+ {id:"close",type:"slide",label:"Wrap up",sec:"close",
+  n:`Ask: "Where does a product spend the most time waiting today: review, imagery, or parts?" That's the first project.`}
+];
+const IDX=Object.fromEntries(I.map((x,i)=>[x.id,i]));
+const TRACK={eng:I.filter(x=>x.track==="eng"),mkt:I.filter(x=>x.track==="mkt")};
+
+/* ================= diagrams ================= */
+function node(n){ const {x,y,w=210,h=76,t,s,cls="",b}=n; const lines=[].concat(t), sub=s?[].concat(s):[];
+  const total=lines.length*23+sub.length*20, y0=y+h/2-total/2+17;
+  return `<g class="nd ${cls}" data-b="${b}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>`+
+    lines.map((l,i)=>`<text x="${x+w/2}" y="${y0+i*23}">${l}</text>`).join("")+
+    sub.map((l,i)=>`<text class="s" x="${x+w/2}" y="${y0+lines.length*23+i*20}">${l}</text>`).join("")+`</g>`; }
+function curve(x1,y1,x2,y2){ const dx=Math.max(40,Math.abs(x2-x1)/2); return `M${x1} ${y1} C${x1+dx} ${y1}, ${x2-dx} ${y2}, ${x2} ${y2}`; }
+function edge(N,a,b,bld,cls=""){ const A=N[a],B=N[b]; const aw=A.w||210, ah=A.h||76, bh=B.h||76;
+  return `<path class="ln ${cls}" data-b="${bld}" marker-end="url(#ar${cls.includes("blue")?"B":cls.includes("red")?"R":""})" d="${curve(A.x+aw,A.y+ah/2,B.x-6,B.y+bh/2)}"/>`; }
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9bdc8"/></marker>
+  <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4B61F9"/></marker>
+  <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF5D35"/></marker></defs>`;
+function pill(x,y,t,b,w){ w=w||t.length*9+30; return `<g class="nd pain" data-b="${b}"><rect x="${x}" y="${y}" width="${w}" height="34" rx="17"/><text x="${x+w/2}" y="${y+23}">${t}</text></g>`; }
+
+// TODAY: four teams each pull content out of CAD their own way
+(function(){
+  const N={
+    eng:{x:30,y:385,w:220,h:150,t:["Engineering","CAD"],s:["SolidWorks · Inventor","Creo · NX"],cls:"eng",b:1},
+    shot:{x:330,y:130,t:"Screenshot",s:"one angle",b:2}, mail:{x:590,y:130,t:"Email thread",s:"14 replies",b:2}, rev:{x:850,y:130,t:"Reviewers",s:"sign off in replies",cls:"team",b:2},
+    step:{x:330,y:310,t:"Export STEP / FBX",s:"engineering time",b:3}, agency:{x:590,y:310,t:"3D agency",s:"rebuilds the model",b:3}, rend:{x:850,y:310,t:"6 renders",s:"fixed angles",b:3},
+    proto:{x:330,y:490,t:"Wait for a prototype",b:4}, shoot:{x:590,y:490,t:"Photo shoot",s:"studio + retouching",b:4}, pics:{x:850,y:490,t:"Product photos",b:4},
+    draw:{x:330,y:670,t:"2D exploded drawings",b:5}, tp:{x:590,y:670,t:"Tech pubs team",b:5}, pdf:{x:850,y:670,t:"PDF parts book",b:5},
+    mkt:{x:1110,y:400,t:"Marketing",cls:"team",b:6}, web:{x:1370,y:220,t:"Web team",s:"product page",cls:"team",b:6},
+    retail:{x:1370,y:420,t:"Amazon · retailers",s:"each its own spec",cls:"team",b:6}, dealer:{x:1370,y:670,t:"Dealer portal",cls:"team",b:6}};
+  let s=DEFS;
+  s+=edge(N,"eng","shot",2)+edge(N,"shot","mail",2)+edge(N,"mail","rev",2);
+  s+=edge(N,"eng","step",3)+edge(N,"step","agency",3)+edge(N,"agency","rend",3);
+  s+=edge(N,"eng","proto",4)+edge(N,"proto","shoot",4)+edge(N,"shoot","pics",4);
+  s+=edge(N,"eng","draw",5)+edge(N,"draw","tp",5)+edge(N,"tp","pdf",5);
+  s+=edge(N,"rend","mkt",6)+edge(N,"pics","mkt",6)+edge(N,"mkt","web",6)+edge(N,"mkt","retail",6)+edge(N,"pdf","dealer",6)+edge(N,"rend","retail",6)+edge(N,"pics","dealer",6)+edge(N,"pdf","web",6);
+  // loops
+  s+=`<path class="ln red" data-b="2" marker-end="url(#arR)" d="M955 130 C955 70, 140 60, 140 380"/><text class="lt red" data-b="2" x="560" y="80">"Which revision is this?"</text>`;
+  s+=`<path class="ln red" data-b="7" marker-end="url(#arR)" d="M1475 746 C1475 880, 140 880, 140 540"/><text class="lt red" data-b="7" x="640" y="868">Design change? Every row starts over.</text>`;
+  // pills centred under the box they belong to
+  const under=(k,t,b,w)=>{ const n=N[k]; w=w||t.length*9+30; return pill(n.x+(n.w||210)/2-w/2,n.y+(n.h||76)+16,t,b,w); };
+  s+=under("agency","4 to 8 weeks",3)+under("rend","$$ per render",3)+under("shoot","$$ per shot",4)+under("pics","Reshoot every design change",4,230)+under("pdf","Out of date at print",5,180)+under("retail","Re-export per channel",6,200);
+  s+=Object.values(N).map(node).join("");
+  $("svgToday").innerHTML=s;
+})();
+
+// WITH VNTANA: one hub, two buckets
+(function(){
+  let s=DEFS;
+  s+=`<g data-b="1">`+node({x:50,y:290,w:330,h:330,t:["Engineering"],s:["","CAD: SolidWorks · Inventor","Creo · NX · STEP","","PLM: Windchill · Teamcenter","Vault · Epicor"],cls:"eng",b:1}).replace(' data-b="1"','')+`</g>`;
+  s+=`<path class="ln blue" data-b="2" marker-end="url(#arB)" d="M382 455 L 508 455"/><text class="lt blue" data-b="2" x="445" y="430" text-anchor="middle">API</text><text class="lt" data-b="2" x="445" y="490" text-anchor="middle" style="font-size:13px">auto-publish</text><text class="lt" data-b="2" x="445" y="507" text-anchor="middle" style="font-size:13px">on approval</text>`;
+  const rows=["Convert native CAD","Optimize, tuned per client","Strip internals","Add materials","Version every change","Review and approve"];
+  s+=`<g class="hub" data-b="2"><rect class="h" x="520" y="150" width="420" height="610" rx="24"/><text x="730" y="210" style="font-size:34px;font-weight:700">VNTANA</text><text x="730" y="240" style="font-size:15px;opacity:.8">one asset, every version</text>`+
+     rows.map((r,i)=>`<g class="row"><rect x="555" y="${270+i*78}" width="350" height="62" rx="12"/><text x="730" y="${308+i*78}">${r}</text></g>`).join("")+`</g>`;
+  s+=`<path class="ln blue" data-b="3" marker-end="url(#arB)" d="${curve(942,380,1062,270)}"/><path class="ln blue" data-b="3" marker-end="url(#arB)" d="${curve(942,530,1062,640)}"/>`;
+  const bucket=(y,title,items,track,b)=>`<g class="bk click" data-b="${b}" data-track="${track}"><rect class="f" x="1070" y="${y}" width="490" height="330" rx="22"/><text class="t" x="1105" y="${y+52}">${title}</text>`+
+     items.map((it,i)=>`<circle cx="1113" cy="${y+102+i*55}" r="7"/><text class="i" x="1135" y="${y+108+i*55}">${it}</text>`).join("")+`</g>`;
+  s+=bucket(105,"Engineering",TRACK.eng.map(x=>x.tile),"eng",3)+bucket(475,"Sales & Marketing",TRACK.mkt.map(x=>x.tile),"mkt",3);
+  s+=`<g data-b="4"><text class="lt" x="730" y="830" text-anchor="middle" style="font-size:20px;fill:#1A1A1A;font-weight:500">Vac-Con: 27 MB of Inventor files → a 1.9 MB web model, 152 parts, every name kept.</text><text class="lt" x="730" y="860" text-anchor="middle">Change the design? Upload a new version. Every box on the right updates.</text></g>`;
+  $("svgVntana").innerHTML=s;
+  $("svgVntana").querySelectorAll(".bk").forEach(g=>g.addEventListener("click",e=>{ if(build<(I[cur].b||0)) return; e.stopPropagation(); go(IDX[TRACK[g.dataset.track][0].id]); }));
+})();
+
+// branch tiles
+function tiles(){ ["eng","mkt"].forEach(t=>{ $(t==="eng"?"tilesEng":"tilesMkt").innerHTML=TRACK[t].map((x,i)=>
+  `<button class="tile ${seen.has(x.id)?"seen":""}" data-go="${x.id}"><span class="n">${seen.has(x.id)?"&#10003;":i+1}</span><span><b>${x.tile}</b><small>${x.sub}</small></span></button>`).join(""); }); }
+["svgToday","svgVntana"].forEach(id=>$(id).closest(".slide").addEventListener("click",e=>{ if(e.target.closest("button,a")) return; next(); }));
+document.querySelector(".br").addEventListener("click",e=>{ const t=e.target.closest("[data-go]"), g=e.target.closest("[data-track]");
+  if(t) go(IDX[t.dataset.go]); else if(g) go(IDX[TRACK[g.dataset.track][0].id]); });
+
+/* wrap-up: the "With VNTANA" picture again, ticked for what was shown (not clickable) */
+function paintRecap(){ const li=(t,id)=>`<li class="${seen.has(id)?"y":""}"><i>${seen.has(id)?"&#10003;":""}</i>${t}</li>`;
+  $("recap").innerHTML=`<div class="bx eng"><h4>Engineering</h4><ul>${li("Native CAD in, by API","h1")}</ul></div><span class="ar2">&#8594;</span>`+
+   `<div class="bx hubx"><h4>VNTANA</h4><ul>${li("V1: CAD in, optimized","h1")}${li("V2: colors + clean scene tree","h2")}${li("V3: full materials","h3")}</ul></div><span class="ar2">&#8594;</span>`+
+   `<div class="uses"><div class="bx"><h4>Engineering</h4><ul>${TRACK.eng.map(x=>li(x.tile,x.id)).join("")}</ul></div><div class="bx"><h4>Sales &amp; Marketing</h4><ul>${TRACK.mkt.map(x=>li(x.tile,x.id)).join("")}</ul></div></div>`+
+   `<div class="key">&#10003; shown today &nbsp;·&nbsp; everything runs on one Vac-Con asset</div>`; }
+
+/* ================= navigation ================= */
+let cur=0, build=0; const seen=new Set();
+$("secs").innerHTML=SECS.map(([k,l])=>`<button data-s="${k}">${l}</button>`).join("");
+$("secs").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; go(I.findIndex(x=>x.sec===b.dataset.s)); };
+$("logo").onclick=()=>go(0); $("toMap").onclick=()=>go(IDX.branch);
+$("notesBtn").onclick=()=>{ document.body.classList.toggle("show-notes"); $("notesBtn").classList.toggle("on"); };
+$("next").onclick=next; $("prev").onclick=prev;
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){ e.preventDefault(); next(); }
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); prev(); }
+  else if(e.key.toLowerCase()==="n") $("notesBtn").click();
+  else if(e.key.toLowerCase()==="m") go(IDX.branch);
+  else if(e.key==="Escape") clearPick(); });
+
+function nextIndex(){ const it=I[cur];
+  if(it.track){ const L=TRACK[it.track], k=L.indexOf(it); if(k<L.length-1) return IDX[L[k+1].id];
+    const other=it.track==="eng"?"mkt":"eng"; return TRACK[other].every(x=>seen.has(x.id))?IDX.close:IDX.branch; }
+  if(it.id==="branch"){ const t=["eng","mkt"].find(t=>!TRACK[t].every(x=>seen.has(x.id))); return t?IDX[TRACK[t].find(x=>!seen.has(x.id)).id]:IDX.close; }
+  return Math.min(cur+1,I.length-1); }
+const minB=it=>it.b?1:0;   // build slides open with their first piece (Engineering CAD) already showing
+function next(){ const it=I[cur]; if(it.type==="slide"&&build<(it.b||0)){ build++; paintBuild(); return; } const n=nextIndex(); if(n!==cur) go(n); }
+/* Back = the page you were actually on before (like a browser), then the deck order if there is no history (deep link) */
+const hist=[];
+function prev(){ const it=I[cur]; if(it.type==="slide"&&build>minB(it)){ build--; paintBuild(); return; }
+  if(hist.length){ go(hist.pop(),true); return; }
+  if(it.track){ const L=TRACK[it.track], k=L.indexOf(it); go(k>0?IDX[L[k-1].id]:IDX.branch, true); return; }
+  if(it.id==="close"){ go(IDX.branch,true); return; }
+  if(cur>0) go(cur-1,true); }
+function paintBuild(){ const el=document.querySelector(`.slide[data-id="${I[cur].id}"]`); if(!el) return;
+  let h=el.querySelector(".bhint"); if(I[cur].b&&!h){ h=document.createElement("div"); h.className="bhint mono"; h.textContent="Click anywhere to build →"; el.appendChild(h); }
+  if(h) h.classList.toggle("in",build===minB(I[cur]));
+  el.querySelectorAll("[data-b]").forEach(x=>x.classList.toggle("in",+x.dataset.b<=build)); updWhere(); }
+
+let playT=null, flowT=null;
+function go(i,fromBack){
+  if(i<0||i>=I.length) return; if(!fromBack&&i!==cur&&I[cur]) hist.push(cur); cur=i; const it=I[i]; seen.add(it.id);
+  history.replaceState(null,"","?s="+it.id);
+  [...$("secs").children].forEach(b=>{ b.classList.toggle("on",b.dataset.s===it.sec); b.classList.toggle("seen",I.some(x=>x.sec===b.dataset.s&&seen.has(x.id))); });
+  $("notesTxt").innerHTML=it.n||"";
+  clearInterval(playT); clearInterval(flowT); stopFlow(); clearPick();
+  document.body.classList.toggle("mode-slide",it.type==="slide");
+  if(it.type==="slide"){
+    document.querySelectorAll(".slide").forEach(s=>s.classList.toggle("on",s.dataset.id===it.id));
+    build=fromBack?(it.b||0):minB(it); if(it.id==="branch") tiles(); paintBuild();
+    document.body.classList.remove("hs-on","an-on"); try{ viewer.enableAutoRotate=false; }catch(_){}
+    if(it.id==="vntana") setVersion(1);   // preload what comes next
+    if(it.id==="close") paintRecap();
+    return; }
+  // demo
+  $("panel").innerHTML=`<div class="kicker mono">${it.k}</div><h2>${it.t}</h2><div class="body">${it.b}</div>`+
+    (it.tryit?`<div class="try">&#8594; ${it.tryit}</div>`:"")+(it.cat?catHtml():"")+(it.stat?`<div class="stat"><b>${it.stat[0]}</b><span>${it.stat[1]}</span></div>`:"")+
+    (it.ill?`<div><span class="illus">Example content for illustration</span></div>`:"");
+  $("panel").scrollTop=0;
+  paintStrip(it);
+  document.querySelectorAll(".ov").forEach(o=>o.classList.toggle("show",o.id==="ov-"+it.ov));
+  document.body.classList.toggle("hs-on",!!it.hs); document.body.classList.toggle("an-on",!!it.an);
+  document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open"));
+  if(it.an) document.querySelectorAll(".hs.ann").forEach((x,k)=>{ x.classList.toggle("open",k===0); if(k===0) setTimeout(()=>flipAnn(x),900); });
+  $("versions").classList.toggle("show",!!it.vs); $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats); if(it.stats) $("stats").innerHTML=it.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join(""); resetCtl();
+  viewer.picking=!!(it.pick||it.hs); $("stepsUi").classList.remove("show");
+  try{ viewer.enableAutoRotate=false; }catch(_){}
+  if(it.flow) runFlow(); if(it.ov==="dest") runDest(); if(it.ov==="renders") showRender(0);
+  if(it.ov==="pdp"&&!$("pdpFrame").src) $("pdpFrame").src=EMBED;
+  setVersion(it.ver,()=>{ home(); if(it.play) runAssy(); });
+  showBadge(it.ver,it); updWhere();
+}
+function paintStrip(it){
+  if(it.sec==="how"){ $("strip").innerHTML=`<span class="lab mono">How it works</span>`+STRIP_HOW.map((s,k)=>`<button data-go="h${k+1}" class="${it.strip===k?"on":(seen.has("h"+(k+1))?"seen":"")}">${s}</button>`).join('<span class="ar">&#8594;</span>')+`<button class="map" data-go="branch">Two paths</button>`; return; }
+  const L=TRACK[it.track]; $("strip").innerHTML=`<span class="lab mono">${it.track==="eng"?"Engineering":"Sales & Marketing"}</span>`+
+    L.map(x=>`<button data-go="${x.id}" class="${x===it?"on":(seen.has(x.id)?"seen":"")}">${x.tile}</button>`).join("")+`<button class="map" data-go="branch">&#8592; Both paths</button>`; }
+$("strip").onclick=e=>{ const b=e.target.closest("[data-go]"); if(b) go(IDX[b.dataset.go]); };
+function updWhere(){ const it=I[cur], sec=SECS.find(s=>s[0]===it.sec)[1];
+  let pos=""; if(it.track){ const L=TRACK[it.track]; pos=` · ${L.indexOf(it)+1} of ${L.length}`; }
+  else if(it.sec==="how"&&it.strip!=null) pos=` · ${it.strip+1} of 4`;
+  const nx=I[nextIndex()]; const nlabel=(it.type==="slide"&&build<(it.b||0))?"Next":(nx===it?"":"Next: "+(nx.tile||nx.label));
+  $("where").innerHTML=`<b>${sec}</b>${pos}`+(it.id==="branch"?` &nbsp;·&nbsp; press M anytime to come back here`:"");
+  $("next").textContent=nlabel||"Next"; $("next").disabled=(nx===it&&!(it.type==="slide"&&build<(it.b||0)));
+  $("prev").disabled=cur===0&&build<=minB(it)&&!hist.length; }
+
+/* ================= viewer ================= */
+let curVer=null, pendingCb=null, v3url=null, v3usdz=null, ready=false, leaves=[], byPn={}, leafTop={};
+// names are "<part number>:<instance>" (V1) or "<part number>:<instance> <CAD description>" (V2/V3 since Dec 18);
+// isolator sub-parts read "690-2068:3 RUBBER BODY, ..."; the platform may add "_NEW_a_b" to repeated bodies
+const pnOf=s=>{ s=s.replace(/_NEW_\d+_\d+$/,"").replace(/\.\d+$/,"");
+  const iso=s.match(/^(690-2068)(?::\d+)? (RUBBER BODY|STUD SIDE|TAPPED SIDE),/); if(iso) return iso[1]+"_"+iso[2];
+  const d=s.match(/^(\d{3}-\d{4,5})(?::\d+)? /); if(d) return d[1];
+  return s.replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim(); };
+function setVersion(n,cb){
+  if(n===3&&!v3url){ pendingCb=()=>setVersion(3,cb); return; }
+  if(n===curVer){ if(ready) cb&&cb(); else pendingCb=cb; return; }
+  curVer=n; ready=false; resetMotion(); pendingCb=cb||null;
+  $("ldTxt").textContent=`Loading ${VERS[n].label}`; $("ld").classList.add("show");
+  viewer.src=n===3?v3url:VERS[n].src;
+  try{ viewer.usdzSrc=n===3?(v3usdz||""):""; }catch(_){}
+  [...$("versions").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",+b.dataset.v===n));
+}
+function showBadge(n,it){
+  const v=VERS[n]; const hide=it.ov||it.pick||it.play;
+  $("badge").innerHTML=`<b><span class="tag">${v.label}</span>${v.b}</b>${v.d}`; $("badge").classList.toggle("show",!hide);
+  $("versions").innerHTML=[1,2,3].map(k=>`<button data-v="${k}" class="${k===n?"on":""}"><b>V${k}</b><span>${VERS[k].short}</span></button>`).join('<span class="arrow">&#8594;</span>'); }
+$("versions").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const n=+b.dataset.v; if(n!==I[cur].ver) go(IDX["h"+n]); };
+function walkSG(){ const sg=viewer.sceneGraph, out=[];
+  if(sg)(function w(n,path){ const p=n.name?[...path,n.name]:path;
+    if((n.type==="mesh"||n.type==="primitive")&&!(n.children||[]).some(c=>c.type==="primitive")) out.push({uuid:n.uuid,segs:p});
+    (n.children||[]).forEach(c=>w(c,p)); })(sg,[]);
+  return out; }
+function buildIndex(tries){
+  const f=walkSG(); if(!f.length){ if(tries>0) setTimeout(()=>buildIndex(tries-1),300); return; }
+  leaves=f; byPn={}; leafTop={};
+  f.forEach(l=>{ const pns=[...new Set(l.segs.map(pnOf))].filter(p=>ROW[p]);
+    pns.forEach(p=>(byPn[p]=byPn[p]||[]).push(l.uuid)); leafTop[l.uuid]=pns.find(p=>!ROW[p].sub)||pns[0]; });
+  ready=true; $("ld").classList.remove("show"); paintTree(); paintPanels();
+  const cb=pendingCb; pendingCb=null; cb&&cb();
+  if(!window.__pre){ window.__pre=1; [1,2].forEach(k=>fetch(VERS[k].src).catch(()=>{})); }
+}
+viewer.addEventListener("load",()=>buildIndex(60));
+/* library material per part number, from vac-con/out/vaccon_711-58067_material_map_v1.csv (V2 mapping) */
+const MATS={"601-0046":"ZINC_YELLOW","601-0103":"ZINC_PLATED","601-0186":"ZINC_YELLOW","601-0565":"ZINC_YELLOW","602-0006":"ZINC_YELLOW","602-0007":"ZINC_YELLOW","602-0017":"ZINC_YELLOW",
+  "603-0001":"ZINC_PLATED","603-0003":"ZINC_PLATED","603-0006":"ZINC_PLATED","603-0007":"ZINC_PLATED","603-0012":"ZINC_PLATED","603-0057":"ZINC_PLATED","603-0058":"ZINC_PLATED",
+  "644-0273":"STEEL_BLACK_OXIDE","661-1416":"6 library materials","690-2068_RUBBER BODY":"RUBBER_BLACK","690-2068_STUD SIDE":"ZINC_PLATED","690-2068_TAPPED SIDE":"ZINC_PLATED",
+  "810-32987":"STEEL_PAINTED_BLACK","810-53292":"STEEL_PAINTED_BLACK","810-53293":"STEEL_PAINTED_BLACK","810-53295":"STEEL_PAINTED_BLACK","810-69405":"STEEL_PAINTED_BLACK",
+  "810-69431":"ZINC_PLATED","810-73744":"STEEL_PAINTED_BLACK","810-73752":"STEEL_PAINTED_BLACK"};
+const SW={ZINC_YELLOW:"#d9c26a",ZINC_PLATED:"#c9ccd1",STEEL_BLACK_OXIDE:"#2b2b2e",STEEL_PAINTED_BLACK:"#1f1f1f",RUBBER_BLACK:"#111",BRASS:"#c8a24a",PAINT_RED_ON_CAST:"#c4201b"};
+/* scene tree panel (Optimize slide): built from the documented viewer.sceneGraph, so it shows the names
+   exactly as they are in the platform asset; body rows that repeat their part's name are folded in */
+function paintTree(){
+  const sg=viewer.sceneGraph; if(!sg) return;
+  let asm=null; (function f(n){ if(asm) return; if(/^711-58067/.test(n.name||"")) asm=n; else (n.children||[]).forEach(f); })(sg);
+  if(!asm) { $("sgl").innerHTML=""; return; }
+  const leafU=n=>{ const o=[]; (function w(x){ if((x.type==="mesh"||x.type==="primitive")&&!(x.children||[]).some(c=>c.type==="primitive")) o.push(x.uuid); (x.children||[]).forEach(w); })(n); return o; };
+  // fabricated parts and sub-assemblies first (higher part numbers), hardware last, instances in order
+  const sk=t=>{ const m=(t||"").match(/^(\d{3})-(\d{4,5})(?::(\d+))?/); return m?[-(+m[1]),+m[2],+(m[3]||0)]:[1,0,0]; };
+  const kids=n=>(n.children||[]).filter(c=>c.name&&c.type!=="primitive"&&c.name.replace(/_NEW_\d+_\d+$/,"")!==n.name)
+    .sort((x,y)=>{ if(curVer===1) return 0; const a=sk(x.name),b=sk(y.name); return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]; });
+  const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const row=(n,d,open)=>{ const k=kids(n), m=(n.name||"").match(/^(\S+)\s+(.*)$/);
+    const lab=m&&/^\d{3}-\d{4}/.test(m[1])?`<span class="pn">${esc(m[1])}</span><span class="ds">${esc(m[2])}</span>`:`<span class="ds">${esc(n.name)}</span>`;
+    const mt=MATS[pnOf(n.name||"")];
+    const chip=mt?`<span class="mt"><b style="background:${SW[mt]||"conic-gradient(#c4201b 0 40%,#c8a24a 0 60%,#2b2b2e 0)"}"></b>${esc(mt.replace(/_/g," ").toLowerCase())}</span>`:"";
+    return `<div class="sgr" data-u="${n.uuid}" style="padding-left:${12+d*16}px"><i>${k.length?(open?"&#8722;":"+"):""}</i>${lab}${k.length?`<span class="ct">(${k.length})</span>`:""}${chip}</div>`+
+      (k.length?`<div class="sgk${open?" open":""}">${k.map(c=>row(c,d+1,false)).join("")}</div>`:""); };
+  window.__sgLeaves={}; (function idx(n){ window.__sgLeaves[n.uuid]=leafU(n); (n.children||[]).forEach(idx); })(asm);
+  $("sgl").innerHTML=row(asm,0,true);
+  // raw tree: open the first few parts so the generic "Solid1" bodies show without a click
+  if(curVer===1) [...$("sgl").querySelectorAll(":scope > .sgk > .sgk")].slice(0,4).forEach(k=>{ k.classList.add("open"); const i=k.previousElementSibling.querySelector("i"); if(i) i.innerHTML="&#8722;"; });
+}
+$("sgl").onclick=e=>{ const r=e.target.closest(".sgr"); if(!r) return;
+  if(e.target.tagName==="I"&&r.nextElementSibling&&r.nextElementSibling.classList.contains("sgk")){ const k=r.nextElementSibling; k.classList.toggle("open"); e.target.innerHTML=k.classList.contains("open")?"&#8722;":"+"; return; }
+  document.querySelectorAll(".sgr.on").forEach(x=>x.classList.remove("on")); r.classList.add("on");
+  const hit=new Set(window.__sgLeaves[r.dataset.u]||[]); if(!hit.size) return;
+  try{ ["glow","outline","highlight","dim"].forEach(x=>viewer.clearEffect(x)); hit.forEach(u=>viewer.setEffect(u,"highlight","outline")); leaves.forEach(l=>{ if(!hit.has(l.uuid)) viewer.setEffect(l.uuid,"dim"); }); viewer.focusNodes&&viewer.focusNodes([...hit]); }catch(_){}
+};
+const uuidsFor=pns=>[...new Set(pns.flatMap(p=>byPn[p]||[]))];
+function clearFx(){ try{["glow","outline","highlight","dim"].forEach(e=>viewer.clearEffect(e));}catch(_){} }
+function highlight(pns,{dim=true,focus=true}={}){
+  clearFx(); if(!ready||!pns||!pns.length) return; const hit=new Set(uuidsFor(pns));
+  try{ hit.forEach(u=>viewer.setEffect(u,"highlight","outline")); if(dim) leaves.forEach(l=>{ if(!hit.has(l.uuid)) viewer.setEffect(l.uuid,"dim"); }); }catch(_){}
+  if(focus) try{ viewer.focusNodes&&viewer.focusNodes([...hit]); }catch(_){} }
+/* scene tree on the Optimize slide and on V1/V2 of the versions slide (V2 shows the library material per part);
+   on V3 (versions slide, One asset) the tree gives way to Rotate and Exploded view buttons */
+let expOn=false;
+function paintPanels(){ const it=I[cur]; if(!it) return;
+  const tree=!!it.sg, ctl=!!it.ctl;
+  $("sgwrap").classList.toggle("show",tree); $("ctl").classList.toggle("show",ctl);
+  $("sgsub").textContent=it.mat?"cleaned up · material by part number":"raw, as it came out of the CAD";
+  $("sgwrap").classList.toggle("raw",curVer===1);
+  $("sgwrap").classList.toggle("mat",!!it.mat);
+  if(!tree) document.querySelectorAll(".sgr.on").forEach(x=>x.classList.remove("on"));
+  if(!ctl) resetMotion(); }
+function resetMotion(){ try{ viewer.enableAutoRotate=false; }catch(_){} if(expOn){ expOn=false; try{ viewer.setExplodedStrength(0); }catch(_){} }
+  $("bRot").classList.remove("on"); $("bExp").classList.remove("on"); }
+function resetCtl(){ resetMotion(); paintPanels(); }
+$("bRot").onclick=()=>{ const on=!$("bRot").classList.contains("on"); $("bRot").classList.toggle("on",on);
+  try{ viewer.autoRotateDelay=0; viewer.enableAutoRotate=on; }catch(_){} };
+$("bExp").onclick=()=>{ expOn=!expOn; $("bExp").classList.toggle("on",expOn); try{ viewer.setExplodedStrength(expOn?0.4:0); }catch(_){} };
+function home(){ clearFx(); try{ viewer.centerCamera(); }catch(_){} }
+fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.json()).then(p=>{
+  const m=((p.response||{}).asset||{}).models||[];
+  const g=m.find(x=>(x.conversionFormat??x.type)==="GLB"), z=m.find(x=>(x.conversionFormat??x.type)==="USDZ");
+  const url=b=>`${BASE}/assets/products/${UUID}/organizations/${ORG}/clients/${WS}/${b}`;
+  v3url=g&&url(g.modelBlobId); v3usdz=z&&url(z.modelBlobId);
+  const raw=(p.response||{}).attributes||[], at=Array.isArray(raw)?raw.map(x=>[x.key,x.value]):Object.entries(raw);   // public API: [{key,value}]
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("pdpSpecs").innerHTML=at.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+  if(pendingCb&&curVer===null){ const cb=pendingCb; pendingCb=null; cb(); }
+}).catch(()=>{ $("ldTxt").textContent="Could not load the model"; $("ld").classList.add("show"); });
+
+/* ================= stage pieces ================= */
+
+/* sign-off: animated status change on a look-alike of the platform's asset page */
+const STEPS=["Draft","Send for Review","Approved internally","Live Public"];
+let sT=[];
+function stopFlow(){ sT.forEach(clearTimeout); sT=[]; }
+function fitPf(){ const w=$("pfwrap"), pf=$("pf"); if(!w.clientWidth) return; const k=Math.min(w.clientWidth/1600,w.clientHeight/900); pf.style.transform=`translateX(-50%) scale(${k})`; }
+window.addEventListener("resize",fitPf);
+function runFlow(){ stopFlow(); const at=(ms,f)=>sT.push(setTimeout(f,ms));
+  const cur=$("pfCur"), st=$("pfStatus"), menu=$("pfMenu"), hist=$("pfHist");
+  const cap=k=>{ $("scap").innerHTML=STEPS.map((t,i)=>`<span class="${i<k?"done":i===k?"on":""}">${i<k?"&#10003; ":""}${t}</span>`).join('<span class="ar">&#8594;</span>'); };
+  const pos=(el)=>{ const r=el.getBoundingClientRect(), p=$("pf").getBoundingClientRect(), k=p.width/1600; return [(r.left-p.left+r.width/2)/k,(r.top-p.top+r.height/2)/k]; };
+  const move=el=>{ const [x,y]=pos(el); cur.style.left=x+"px"; cur.style.top=y+"px"; };
+  const click=()=>{ cur.classList.add("clk"); setTimeout(()=>cur.classList.remove("clk"),160); };
+  const setS=t=>{ st.innerHTML=t+" &#8964;"; st.classList.add("flash"); setTimeout(()=>st.classList.remove("flash"),700); };
+  const log=(t,who)=>{ hist.insertAdjacentHTML("beforeend",`<div><b>${t}</b>${who}<small>just now</small></div>`); };
+  const toast=(h,ms)=>{ const t=$("pfToast"); t.innerHTML=h; t.classList.add("show"); at(ms,()=>t.classList.remove("show")); };
+  const item=n=>menu.querySelector(`[data-s="${n}"]`);
+  // reset
+  fitPf(); cap(0); setS("Draft"); hist.innerHTML=""; log("Draft","version 3 uploaded"); menu.classList.remove("show"); $("pfModal").classList.remove("show"); $("pfDim").classList.remove("show"); $("pfChip").classList.remove("show"); $("pfReplay").classList.remove("show");
+  cur.style.left="700px"; cur.style.top="520px"; menu.querySelectorAll("div").forEach(d=>d.classList.remove("hov"));
+  at(700,()=>move(st));
+  at(1500,()=>{ click(); menu.classList.add("show"); });
+  at(1900,()=>move(item("Send for Review"))); at(2500,()=>item("Send for Review").classList.add("hov"));
+  at(2900,()=>{ click(); menu.classList.remove("show"); item("Send for Review").classList.remove("hov"); $("pfDim").classList.add("show"); $("pfModal").classList.add("show"); cap(1); });
+  at(3400,()=>move($("pfChip").parentNode)); at(3900,()=>{ click(); $("pfChip").classList.add("show"); });
+  at(4300,()=>move($("pfSend"))); at(5000,()=>{ click(); $("pfModal").classList.remove("show"); $("pfDim").classList.remove("show"); setS("Send for Review"); log("Sent for review","to Engineering lead"); toast("Sent to <b>Engineering lead</b> for review",1800); });
+  at(6600,()=>{ setS("Live Internal"); cap(2); log("Approved","by Engineering lead"); toast("&#10003; <b>Approved</b> by Engineering lead. Visible inside the company.",2000); });
+  at(8800,()=>move(st)); at(9500,()=>{ click(); menu.classList.add("show"); });
+  at(9900,()=>move(item("Live Public"))); at(10400,()=>item("Live Public").classList.add("hov"));
+  at(10800,()=>{ click(); menu.classList.remove("show"); item("Live Public").classList.remove("hov"); setS("Live Public"); cap(3); log("Live Public","every embed shows version 3"); toast("&#10003; <b>Live Public</b>. Every embed now shows version 3.",2600); });
+  at(11400,()=>{ cur.style.left="1500px"; cur.style.top="860px"; });
+  at(13200,()=>{ cap(4); $("pfReplay").classList.add("show"); }); }
+$("pfReplay").onclick=runFlow;
+const RENDERS=[["render_hero.jpg","Hero"],["render_shaft-side.jpg","Shaft side"],["render_motor-mount.jpg","Motor mount close-up"],["render_pump-closeup.jpg","Pump close-up"]];
+$("rThumbs").innerHTML=RENDERS.map((r,i)=>`<img src="assets/vaccon/${r[0]}" data-i="${i}" alt="${r[1]}">`).join("");
+$("rThumbs").onclick=e=>{ const t=e.target.closest("img"); if(t) showRender(+t.dataset.i); };
+function showRender(i){ $("rBig").src="assets/vaccon/"+RENDERS[i][0]; $("rCap").textContent=RENDERS[i][1]+" · rendered from the same 3D asset";
+  [...$("rThumbs").children].forEach((t,k)=>t.classList.toggle("on",k===i)); }
+/* every channel: generic mockups, each opens with the live 3D (the platform embed) inside */
+const R=f=>"assets/vaccon/"+f;
+const CH=[
+  {k:"web",cl:"Your site",t:"Website",sub:"3D, hotspots and AR on the product page",
+   mk:`<div class="tb"><i></i><i></i><i></i></div><div class="im"><img src="${R("render_hero.jpg")}" alt=""></div><div class="tx"><div class="ln2" style="width:80%"></div><div class="ln2" style="width:55%"></div><div class="bt b"></div></div>`,
+   side:"<p>The product page your buyers already visit, with the 3D in place of a static photo.</p><ul><li>Hotspots and exploded view from the platform</li><li>AR on phones, QR code on desktop</li></ul>"},
+  {k:"dlr",cl:"Dealers",t:"Dealer portal",sub:"The same asset, behind the dealer login",
+   mk:`<div class="tb"><span>DEALER PORTAL</span><span>&#9679; signed in</span></div><div class="rw"><img src="${R("render_shaft-side.jpg")}" alt=""><div><div class="ln2"></div><div class="ln2" style="width:60%"></div><div class="ln2" style="width:80%"></div></div></div><div class="rw"><img src="${R("render_motor-mount.jpg")}" alt=""><div><div class="ln2"></div><div class="ln2" style="width:50%"></div></div></div>`,
+   side:"<p>Dealers sell and service from the same model, with no files emailed around.</p><ul><li>Access by role</li><li>Always the current version</li></ul>"},
+  {k:"mkt",cl:"Marketplace",t:"Marketplace listing",sub:"3D on the listing, to each marketplace's spec",
+   mk:`<div class="im"><img src="${R("render_pump-closeup.jpg")}" alt=""><span class="v3">&#9651; View in 3D</span></div><div class="tx"><div class="ln2" style="width:85%"></div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><div class="pr">$ &middot;&middot;&middot;</div><div class="bt" style="background:#F5CA41"></div></div>`,
+   side:"<p>Marketplaces that take 3D get the format and size they require, automatically.</p><ul><li>GLB and USDZ out of the same asset</li><li>No re-export per channel</li></ul>"},
+  {k:"ph",cl:"In the field",t:"Phone, in AR",sub:"Full size on the shop floor",
+   mk:`<div class="phone"><span class="ar">AR</span><img src="${R("hero_split2_vntana.jpg")}" alt=""></div>`,
+   side:"<p>Scan, then place it at full size: check the footprint, the clearances, the service access.</p><ul><li>iPhone and Android, no app</li><li>Same asset as the website</li></ul>",phone:1},
+  {k:"cat",cl:"Aftermarket",t:"Parts catalog",sub:"Click a part, get the number",
+   mk:`<div class="im"><img src="${R("render_shaft-side.jpg")}" alt=""><span class="d" style="left:52%;top:44%">1</span><span class="d" style="left:26%;top:50%">2</span><span class="d" style="left:72%;top:46%">3</span></div><div class="tx">1 661-1416 PUMP<br>2 800-55878 MOUNT<br>3 810-32987 GUARD</div>`,
+   side:"<p>The model is already a parts catalog, because the CAD kept every name.</p><ul><li>Part number, description, quantity</li><li>Straight to the order</li></ul>"}];
+let destVer=3;
+function paintChan(){ $("chanRow").innerHTML=CH.map((c,i)=>`<div class="ch" data-i="${i}"><span class="vt">v${destVer}</span><div class="cl mono">${c.cl}</div><b>${c.t}</b><div class="mk ${c.k}">${c.mk}</div></div>`).join(""); }
+function runDest(){ destVer=3; $("destVer").textContent="version 3 · Live Public"; $("updBtn").disabled=false; $("updBtn").innerHTML="&#8679; Upload a design change"; $("cbig").classList.remove("show"); paintChan(); }
+$("chanRow").onclick=e=>{ const c=e.target.closest(".ch"); if(!c) return; const ch=CH[+c.dataset.i];
+  $("cTitle").textContent=ch.t; $("cSub").textContent=ch.sub+" · version "+destVer;
+  const fr=`<iframe src="${EMBED}" title="${ch.t}, live 3D" allow="xr-spatial-tracking; fullscreen" allowfullscreen></iframe>`;
+  $("cBody").className="cbody"+(ch.phone?" phone":"");
+  $("cBody").innerHTML=`<div class="v">${ch.phone?`<div class="pf">${fr}</div>`:fr}</div><div class="side">${ch.side}</div>`;
+  $("cbig").classList.add("show"); };
+$("cClose").onclick=()=>{ $("cbig").classList.remove("show"); $("cBody").innerHTML=""; };
+$("updBtn").onclick=()=>{ const b=$("updBtn"); if(b.disabled) return; b.disabled=true; b.textContent="Uploading the new CAD…";
+  setTimeout(()=>{ b.textContent="Optimizing…"; },900);
+  setTimeout(()=>{ destVer=4; $("destVer").textContent="version 4 · Live Public"; b.textContent="Updating every channel…";
+    [...$("chanRow").children].forEach((c,i)=>setTimeout(()=>{ c.classList.add("up","pulse"); c.querySelector(".vt").textContent="v4 · Updated"; },i*260)); },1900);
+  setTimeout(()=>{ b.innerHTML="&#10003; Every channel updated"; },1900+CH.length*260+300); };
+try{ new QRCode($("qr"),{text:new URL("vaccon.html?ar=1",location.href).href,width:104,height:104,correctLevel:QRCode.CorrectLevel.M}); }catch(_){}
+
+viewer.addEventListener("object-select",e=>{
+  if(!I[cur].pick) return;
+  const hit=((e.detail&&e.detail.intersections)||[])[0]; const pn=hit&&leafTop[hit.uuid];
+  if(!pn){ clearPick(); home(); return; }
+  highlight([pn],{dim:true,focus:false}); showPick(pn); });
+/* hover: part name and number follow the cursor */
+viewer.addEventListener("object-hover",e=>{ const t=$("ptip"); if(!I[cur].pick||!ready){ t.classList.remove("show"); return; }
+  const d=e.detail||{}, hit=(d.intersections||[])[0], pn=hit&&leafTop[hit.uuid], oe=d.originalEvent;
+  if(!pn||!oe){ t.classList.remove("show"); return; }
+  const r=ROW[pn], sr=$("stage").getBoundingClientRect();
+  t.innerHTML=`<span class="mono">${r.pn}</span>${r.desc}`; t.classList.add("show");
+  const x=oe.clientX-sr.left+16, y=oe.clientY-sr.top+16; t.style.left=Math.min(x,sr.width-t.offsetWidth-8)+"px"; t.style.top=Math.min(y,sr.height-t.offsetHeight-8)+"px"; });
+viewer.addEventListener("pointerleave",()=>$("ptip").classList.remove("show"));
+/* light parts catalog on the Parts catalog slide: the BOM from the CAD, click to find it on the model, add to a quote */
+const quote=new Set(); let quoteSent=false;
+const catHead=()=>`<b>Quote</b> <span>${quote.size?quote.size+" part"+(quote.size>1?"s":""):"empty"}</span><button class="rq" type="button" ${quote.size&&!quoteSent?"":"disabled"}>${quoteSent?"&#10003; Sent to your dealer":"Request quote"}</button>`;
+function catHtml(){ return `<div class="cat"><div class="cath" id="catH">${catHead()}</div><div class="catl" id="catL">`+
+  BOM.map(r=>`<div class="cr${quote.has(r.pn)?" inq":""}" data-pn="${r.pn}"><span class="pn mono">${r.pn}</span><span class="ds">${r.desc}</span><span class="q">×${r.qty}</span><button class="qa" type="button">${quote.has(r.pn)?"&#10003;":"Add"}</button></div>`).join("")+`</div></div>`; }
+function addQuote(pn){ if(quoteSent) quoteSent=false; quote.add(pn); const h=$("catH"); if(h) h.innerHTML=catHead();
+  const row=document.querySelector(`.cr[data-pn="${pn}"]`); if(row){ row.classList.add("inq"); row.querySelector(".qa").innerHTML="&#10003;"; }
+  const b=$("pick").querySelector(".add"); if(b&&$("pick").dataset.pn===pn){ b.classList.add("ok"); b.innerHTML="&#10003; In quote"; } }
+function selectRow(pn){ document.querySelectorAll(".cr.on").forEach(x=>x.classList.remove("on")); const row=document.querySelector(`.cr[data-pn="${pn}"]`);
+  if(row){ row.classList.add("on"); row.scrollIntoView({block:"nearest",behavior:"smooth"}); } }
+function showPick(pn){ const r=ROW[pn]; $("pick").dataset.pn=pn;
+  $("pick").innerHTML=`<span class="pn">${r.pn}</span><div class="d"><b>${r.desc}</b><span>Qty ${r.qty} in this assembly · name and number from Vac-Con's CAD</span></div>`+(I[cur].track?`<button class="add${quote.has(pn)?" ok":""}" type="button">${quote.has(pn)?"&#10003; In quote":"Add to quote"}</button>`:"");
+  $("pick").classList.add("show"); $("stats").classList.remove("show"); if(I[cur].cat) selectRow(pn); }
+$("panel").addEventListener("click",e=>{ if(!I[cur].cat) return;
+  if(e.target.closest(".rq")){ quoteSent=true; $("catH").innerHTML=catHead(); return; }
+  const row=e.target.closest(".cr"); if(!row) return; const pn=row.dataset.pn;
+  if(e.target.closest(".qa")){ addQuote(pn); return; }
+  highlight([pn],{dim:true,focus:true}); showPick(pn); });
+$("pick").addEventListener("click",e=>{ const b=e.target.closest(".add"); if(!b||b.classList.contains("ok")) return; addQuote($("pick").dataset.pn); });
+function clearPick(){ $("pick").classList.remove("show"); $("ptip").classList.remove("show"); if(I[cur]&&I[cur].pick){ clearFx(); if(I[cur].stats) $("stats").classList.add("show"); } }
+/* work instructions: plays once, step list + progress, play/pause, back/next */
+let assyK=0, assyOn=false;
+function runAssy(){ assyK=0; assyOn=true; paintAssy(); schedAssy(); }
+function schedAssy(){ clearTimeout(playT); if(assyOn&&assyK<ASSY.length) playT=setTimeout(()=>{ assyK++; paintAssy(); schedAssy(); },2800); }
+function paintAssy(){ const N=ASSY.length, done=assyK>=N;
+  if(done){ assyOn=false; clearFx(); try{ viewer.centerCamera(); }catch(_){} }
+  else { const a=ASSY[assyK]; highlight(a.parts,{dim:true,focus:assyK<N-1}); if(assyK===N-1) try{ viewer.centerCamera(); }catch(_){} }
+  const a=ASSY[Math.min(assyK,N-1)], pct=done?100:(assyK+1)/N*100;
+  $("stepsUi").innerHTML=`<button class="sb" data-a="back" title="Previous step">&#8249;</button><button class="sb play" data-a="play" title="${assyOn?"Pause":"Play"}">${assyOn?"&#10074;&#10074;":(done?"&#8635;":"&#9654;")}</button><button class="sb" data-a="fwd" title="Next step">&#8250;</button>`+
+    `<div class="si">`+(done?`<span class="sc mono">All ${N} steps</span><b>&#10003; Assembly complete</b><span>Next: pick a path</span>`
+      :`<span class="sc mono">Step ${assyK+1} of ${N}</span><b>${a.t}</b><span>${a.parts.length>4?a.parts.length+" part numbers":a.parts.join(", ")}</span>`)+
+    `<div class="pb"><i style="width:${pct}%"></i></div></div>`;
+  $("stepsUi").classList.add("show"); $("stepsUi").classList.toggle("done",done);
+  document.querySelectorAll("#assyList li").forEach((li,i)=>{ li.classList.toggle("on",i===assyK); li.classList.toggle("done",i<assyK); }); }
+$("stepsUi").addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b) return; const N=ASSY.length;
+  if(b.dataset.a==="play"){ if(assyK>=N){ runAssy(); return; } assyOn=!assyOn; paintAssy(); schedAssy(); return; }
+  assyOn=false; clearTimeout(playT); assyK=Math.max(0,Math.min(N,assyK+(b.dataset.a==="fwd"?1:-1))); paintAssy(); });
+$("panel").addEventListener("click",e=>{ const li=e.target.closest("#assyList li"); if(!li) return; assyOn=false; clearTimeout(playT); assyK=+li.dataset.k; paintAssy(); });
+
+document.addEventListener("click",e=>{ if(!e.target.closest(".hs")) document.querySelectorAll(".hs.ann.open").forEach(x=>{ if(!I[cur].an) x.classList.remove("open"); }); });
+
+/* example review comments (illustrative), same frame as the hotspots */
+function flipAnn(h){ const r=h.getBoundingClientRect(), sb=viewer.getBoundingClientRect(); h.classList.toggle("flip",r.left-sb.left>sb.width*0.55); }
+const ANN=[
+  {pos:"0.1428m 0.16m -0.0924m",who:"Engineering · V1",t:"Pump moved 10 mm aft in this revision. OK for the hose routing?",v:"Raised on V1"},
+  {pos:"0.1995m -0.0732m 0.4098m",who:"Purchasing · V1",t:"@Engineering is this the same isolator we stock for the other skids?",v:"Raised on V1 · resolved on V2"},
+  {pos:"0.1788m 0.1764m 0.1639m",who:"Customer · V1",t:"Guard needs a sight hole for the coupling.",v:"Raised on V1"}];
+ANN.forEach((a,i)=>{ const el=document.createElement("vntana-hotspot"); el.className="ann"; el.setAttribute("position",a.pos);
+  el.innerHTML=`<div class="hs ann"><div class="pin">${i+1}</div><div class="hcard"><div class="who">${a.who}</div>${a.t}<br><span class="v">${a.v}</span></div></div>`;
+  el.querySelector(".hs").addEventListener("click",ev=>{ ev.stopPropagation(); const h=ev.currentTarget, was=h.classList.contains("open");
+    document.querySelectorAll(".hs.ann.open").forEach(x=>x.classList.remove("open")); if(!was){ h.classList.add("open"); flipAnn(h); } });
+  viewer.appendChild(el); });
+
+/* start (deep link: ?s=<id>, e.g. ?s=branch or ?s=m3) */
+const q=new URLSearchParams(location.search).get("s");
+setVersion(3);
+go(q&&IDX[q]!=null?IDX[q]:0);
+</script>
+</body>
+</html>

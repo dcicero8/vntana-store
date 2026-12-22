@@ -181,6 +181,8 @@
   .ov.solid{background:#fff}
   .sgwrap{position:absolute;top:64px;right:18px;z-index:6;width:min(470px,46%);max-height:calc(100% - 180px);display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.08);overflow:hidden}
   .sgwrap.show{display:flex}
+  .sgwrap{width:min(430px,42%)}
+  body.tree-on #viewer{right:auto;width:calc(100% - min(430px,42%) - 18px)}   /* the skid is long: keep it clear of the tree */
   .sghd{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line)}
   .sghd b{font-size:13.5px}.sghd span{font-size:11.5px;color:var(--mute)}
   .sgl{flex:1;min-height:0;overflow:auto;padding:6px 0;font-size:12.5px}
@@ -481,7 +483,7 @@
       <vntana-viewer id="viewer" loading="eager"
         environment-src="https://storage.googleapis.com/static-prd-mul-reg-stn-unif-vntana-com/assets/environment_maps/Indoor_Studio_2.hdr"
         background="#ffffff" shadow-intensity="0.4" min-camera-distance="0.05m"
-        camera-rotation="-0.4963rad 1.2641rad 0rad" auto-rotate-delay="2"
+        camera-rotation="-0.24rad -0.593rad 0rad" auto-rotate-delay="2"
         highlight-color="#4B61F9" outline-color="#4B61F9" outline-width="2" dim-opacity="0.6" dim-color="#ffffff"></vntana-viewer>
       <div class="badge" id="badge"></div>
       <div class="ld" id="ld"><i></i><span id="ldTxt">Loading</span></div>
@@ -499,19 +501,19 @@
           <div class="mtop"><span class="dots"><i></i><i></i><i></i></span><span class="app">&#9993; Mail</span><span class="search">Search mail</span></div>
           <div class="mgrid">
             <div class="mside"><div class="compose">&#9998; Compose</div>
-              <div class="f on"><span>&#128229; Inbox</span><em>14</em></div><div class="f"><span>&#9733; Starred</span></div><div class="f"><span>&#10148; Sent</span></div><div class="f"><span>&#128196; Drafts</span><em>3</em></div><div class="f"><span>&#128193; 711-58067</span></div></div>
+              <div class="f on"><span>&#128229; Inbox</span><em>14</em></div><div class="f"><span>&#9733; Starred</span></div><div class="f"><span>&#10148; Sent</span></div><div class="f"><span>&#128196; Drafts</span><em>3</em></div><div class="f"><span>&#128193; PS-0040</span></div></div>
             <div class="mlist">
-              <div class="mi on u"><b>Engineering, Sales (14)</b><span class="tm">9:42 AM</span><div class="sj">RE: RE: FW: 711-58067 pump skid, updated screenshots</div><div class="pv">Customer: Looks good I think? Signing off pending...</div></div>
-              <div class="mi u"><b>Purchasing</b><span class="tm">8:15 AM</span><div class="sj">711-58067 BOM, which rev?</div><div class="pv">I have two files that both say FINAL...</div></div>
+              <div class="mi on u"><b>Engineering, Sales (14)</b><span class="tm">9:42 AM</span><div class="sj">RE: RE: FW: PS-0040 pump skid, updated screenshots</div><div class="pv">Customer: Looks good I think? Signing off pending...</div></div>
+              <div class="mi u"><b>Purchasing</b><span class="tm">8:15 AM</span><div class="sj">PS-0040 BOM, which rev?</div><div class="pv">I have two files that both say FINAL...</div></div>
               <div class="mi"><b>3D agency</b><span class="tm">Yesterday</span><div class="sj">Quote: re-model pump skid</div><div class="pv">4 to 6 weeks once we get the STEP export...</div></div>
               <div class="mi"><b>Marketing</b><span class="tm">Yesterday</span><div class="sj">Photo shoot for the new skid?</div><div class="pv">Can we get a prototype to the studio by...</div></div>
               <div class="mi"><b>Dealer support</b><span class="tm">Mon</span><div class="sj">Which guard ships on this unit?</div><div class="pv">Dealer is asking for a picture of the back...</div></div>
             </div>
             <div class="mread">
-              <h4>RE: RE: FW: 711-58067 pump skid, updated screenshots</h4>
+              <h4>RE: RE: FW: PS-0040 pump skid, updated screenshots</h4>
               <div class="msg"><span class="av e">E</span><div><div class="who"><b>Engineering</b><span>to Sales, Purchasing, Customer &middot; Tue 4:10 PM</span></div>
-                <p>Attached is the latest from Inventor. Let me know if this works.</p>
-                <div class="att"><img src="assets/vaccon/inventor_preview_711-58067.png" alt="Inventor screenshot of the pump assembly"><span><b>711-58067_screenshot_v7_FINAL.png</b><br>one angle, one moment in time</span></div></div></div>
+                <p>Attached is the latest from CAD. Let me know if this works.</p>
+                <div class="att"><img src="assets/pump-skid/cad_screenshot.jpg" alt="CAD screenshot of the pump skid"><span><b>PS-0040_screenshot_v7_FINAL.png</b><br>one angle, one moment in time</span></div></div></div>
               <div class="msg"><span class="av s">S</span><div><div class="who"><b>Sales</b><span>Wed 8:02 AM</span></div><p>Can you send the back side? Customer is asking about the guard.</p></div></div>
               <div class="msg"><span class="av p">P</span><div><div class="who"><b>Purchasing</b><span>Wed 11:37 AM</span></div><p>Which revision is this? I have two that say FINAL.</p></div></div>
               <div class="msg"><span class="av c">C</span><div><div class="who"><b>Customer</b><span>9:42 AM</span></div><p>Looks good I think? Signing off pending the motor mount.</p></div></div>
@@ -529,13 +531,13 @@
               <div class="pf-org"><span class="v">V</span><div><b>Demo</b><small>Organization</small></div></div>
               <div class="pf-nav">&#9638; Dashboard</div><div class="pf-nav">&#8767; Analytics</div><div class="pf-nav">&#9655; Showroom</div>
               <div class="pf-ws">WORKSPACES</div>
-              <div class="pf-nav sm">&#8250; Demo</div><div class="pf-nav sm">&#8964; Vac-Con</div>
+              <div class="pf-nav sm">&#8250; Demo</div><div class="pf-nav sm">&#8964; Industrial</div>
               <div class="pf-nav sub">Project List</div><div class="pf-nav sub on">Asset Library</div><div class="pf-nav sub">Variant Groups</div><div class="pf-nav sub">Tags</div><div class="pf-nav sub">Locations</div>
             </div>
-            <div class="pf-crumb"><span>Demo &#8250; Van-Con &#8250; Asset Library &#8250; <b>711-58067 Water Pump Assembly, Giant LP301A</b></span>
+            <div class="pf-crumb"><span>Demo &#8250; Industrial &#8250; Asset Library &#8250; <b>PS-0040 Pump Skid Assembly</b></span>
               <span class="pf-acts">&#10150; Share &nbsp; &#9998; &nbsp; &#9776;</span><span class="pf-status" id="pfStatus">Draft &#8964;</span><span class="pf-kb">&#8942;</span>
               <div class="pf-menu" id="pfMenu"><div data-s="Draft">Draft</div><div data-s="Live Public">Live Public</div><div data-s="Send for Review">Send for Review</div><div data-s="Client Review">Client Review</div></div></div>
-            <div class="pf-view"><img src="assets/vaccon/platform_viewer_v3.jpg" alt=""></div>
+            <div class="pf-view"><img src="assets/pump-skid/viewer_v3.jpg" alt=""></div>
             <div class="pf-panel"><div class="pf-ph">3D VIEWER SETTINGS <small>version 3</small></div>
               <div class="pf-preset"><small>Viewer Presets</small><span>None Selected &#8964;</span></div>
               <div class="pf-acc">Scene Settings</div><div class="pf-acc">Camera Settings</div><div class="pf-acc">Lighting Settings</div><div class="pf-acc">Post Processing Settings</div><div class="pf-acc">Embed Settings</div>
@@ -551,17 +553,17 @@
         </div>
       </div>
       <div class="ov solid" id="ov-renders">
-        <div class="gal"><div class="big"><img id="rBig" alt="Render of the 711-58067 water pump assembly"><span class="cap" id="rCap"></span></div><div class="th" id="rThumbs"></div></div>
+        <div class="gal"><div class="big"><img id="rBig" alt="Render of the PS-0040 pump skid"><span class="cap" id="rCap"></span></div><div class="th" id="rThumbs"></div></div>
       </div>
       <div class="ov solid" id="ov-pdp">
         <div class="pdp">
-          <div class="bbar"><i></i><i></i><i></i><span class="url mono">yoursite.com/parts/water-system/711-58067</span></div>
+          <div class="bbar"><i></i><i></i><i></i><span class="url mono">yoursite.com/products/pump-skids/PS-0040</span></div>
           <div class="pg">
-            <div class="pv"><iframe id="pdpFrame" title="711-58067 water pump assembly, interactive 3D" allow="xr-spatial-tracking; fullscreen" allowfullscreen></iframe></div>
+            <div class="pv"><iframe id="pdpFrame" title="PS-0040 pump skid, interactive 3D" allow="xr-spatial-tracking; fullscreen" allowfullscreen></iframe></div>
             <div class="pi">
-              <div class="crumb">Parts &nbsp;/&nbsp; Water system &nbsp;/&nbsp; Water pumps</div>
-              <h3>Water Pump Assembly, Giant LP301A</h3>
-              <div class="pnum mono">711-58067</div>
+              <div class="crumb">Products &nbsp;/&nbsp; Pumps &nbsp;/&nbsp; Pump skids</div>
+              <h3>Pump Skid, 20 HP End Suction</h3>
+              <div class="pnum mono">PS-0040</div>
               <div class="cta"><span class="b1">Request a quote</span><span class="b2">Find a dealer</span></div>
               <div class="specs"><div class="sh2">Specifications <em>from the asset's attributes</em></div><table id="pdpSpecs"></table></div>
             </div>
@@ -570,7 +572,7 @@
       </div>
       <div class="ov dim" id="ov-dest">
         <div class="dest">
-          <div class="dtop"><div class="hub2"><b>One 3D asset: 711-58067</b><span id="destVer">version 3 · Live Public</span></div><button class="upd" id="updBtn" type="button">&#8679; Upload a design change</button></div>
+          <div class="dtop"><div class="hub2"><b>One 3D asset: PS-0040</b><span id="destVer">version 3 · Live Public</span></div><button class="upd" id="updBtn" type="button">&#8679; Upload a design change</button></div>
           <div class="chan" id="chanRow"></div>
           <div class="dnote">Click a channel to open it with the live 3D inside.</div>
         </div>
@@ -589,9 +591,9 @@
         <div class="k mono">3D Product Digital Asset Management</div>
         <h1>Your CAD already holds every image, product page and parts catalog you need.</h1>
         <p>Today, getting it out of engineering is slow, manual and starts over with every design change. Here's how that changes.</p>
-        <div class="who">Shown on a real Vac-Con assembly: 711-58067 water pump skid, from Inventor.</div>
+        <div class="who">Shown on one demo assembly: PS-0040 pump skid, 185 parts, from a STEP export.</div>
       </div>
-      <img class="ttl-img" src="assets/vaccon/render_hero.jpg" alt="711-58067 water pump assembly">
+      <img class="ttl-img" src="assets/pump-skid/render_hero.jpg" alt="PS-0040 pump skid">
     </div>
 
     <div class="slide" data-id="today">
@@ -616,9 +618,9 @@
       <div class="cls">
         <div class="k mono">The whole story</div>
         <h1>Sell more with CAD you already own.</h1>
-        <p>One Inventor assembly from Vac-Con became every one of these, on one asset.</p>
+        <p>One CAD assembly became every one of these, on one asset.</p>
         <div class="recap" id="recap"></div>
-        <div class="row"><button class="btn ghost" id="toMap">Back to the two paths</button><a class="btn primary" href="vaccon.html" target="_blank">Open the Vac-Con product page</a></div>
+        <div class="row"><button class="btn ghost" id="toMap">Back to the two paths</button><button class="btn primary" id="toPdp">See the product page</button></div>
       </div>
     </div>
   </section>
@@ -633,36 +635,50 @@
 
 <script>
 /* ================= the asset (swap these to use another model) ================= */
-const BASE="https://api.vntana.com", ORG="demo", WS="van-con";
-const UUID="cc862734-f6d3-45c4-9058-de38c334c4a5";   // 711-58067 Water Pump Assembly (demo / van-con), Live Public, Preserve Meshes and UVs
+const BASE="https://api.vntana.com", ORG="demo", WS="industrial";
+const UUID="0d87d584-eb6b-4e19-b924-cf18dc284a5c";   // PS-0040 Pump Skid Assembly (demo / industrial), our own CAD, Preserve Meshes and UVs
 const EMBED=`https://embed.vntana.com/v2?productUuid=${UUID}&clientSlug=${WS}&organizationSlug=${ORG}`;   // the platform's out-of-the-box embed
 // Versions 1 and 2 are not served publicly (only the current version is), so their platform web GLBs are hosted here.
+const V3_LOCAL="assets/pump-skid/PS-0040_v3_web.glb";   // same file the platform serves; used only if the public API has no asset
 const VERS={
-  1:{src:"assets/vaccon/711-58067_demo_v1_web.glb",label:"Version 1",short:"CAD as converted · 1.9 MB",
-     b:"Vac-Con's Inventor assembly, converted as is",d:"CAD colors · 152 components · every part number kept · 1.9 MB"},
-  2:{src:"assets/vaccon/711-58067_demo_v2_named_web.glb",label:"Version 2",short:"Library colors · 4.2 MB",
-     b:"Same CAD, Industrial Unwrap pipeline",d:"Library colors assigned by part number · no manual UV work · 4.2 MB"},
-  3:{src:null,label:"Version 3",short:"Full materials · 6.0 MB",
-     b:"Full VNTANA Material Library materials",d:"Assigned by part number, baked to textures · current version · 6.0 MB"}};
+  1:{src:"assets/pump-skid/PS-0040_v1_web.glb",label:"Version 1",short:"Raw CAD · 1.9 MB",
+     b:"The STEP export, converted as is",d:"No colors · 185 components · file names from the CAD · 1.9 MB"},
+  2:{src:"assets/pump-skid/PS-0040_v2_web.glb",label:"Version 2",short:"Colors + clean tree · 1.0 MB",
+     b:"Same CAD, colors and clean names",d:"Colors assigned by part number · 185 parts named · 1.0 MB"},
+  3:{src:null,label:"Version 3",short:"Full materials · 3.6 MB",
+     b:"Photoreal materials",d:"Assigned by part number, baked to textures · current version · 3.6 MB"}};
 const $=id=>document.getElementById(id);
 const viewer=$("viewer");
 
 const BOM=[
-  ["810-69405","WATER PUMP SKID",1],["810-53295","PUMP BOX INTERNAL REINFORCEMENT PLATE",1],["810-53293","EXTERNAL PUMP BOX REINFORCEMENT PLATE",1],
-  ["810-53292","PUMP BOX EXTERNAL REINFORCEMENT SMALL PLATE",1],["690-2068","VIBRATION ISOLATOR - WATER PUMP SKID",6],["800-55878","WATER PUMP MOTOR MOUNT",1],
-  ["810-73744","MOTOR MOUNT PLATE",1,1],["810-73752","WATER PUMP MOTOR BRACKET",1,1],["810-69431","SPACER TUBE",4],["661-1416","WATER PUMP LP301-4000",1],
-  ["644-0273","COUPLING 35mm BORE X 10mm KEY #14 SPLINE",1],["810-32987","GUARD",1],
-  ["601-0046","HHCS 3/8-16 UNC X 1 GR 8 PLTD",6],["601-0103","HHCS M12-1.75-25MM GR8.8-PLTD",4],["601-0186","HHCS 1/2-13 UNC X 1.75 GR 8 PLTD",8],
-  ["601-0565","HHCS 1/4-20 UNC X 1.25 GR 8 PLTD",3],["602-0006","LOCKNUT 3/8-16 UNC CRIMP GR C PLTD",6],["602-0007","LOCKNUT 1/2-13 UNC CRIMP GR C PLTD",8],
-  ["602-0017","LOCKNUT 1/4-20 UNC",3],["603-0001","LOCK WASHER 3/8 PLTD",6],["603-0003","LOCK WASHER 1/2 PLTD",4],["603-0058","WASHER LOCK M12",4],
-  ["603-0006","FLAT WASHER 1/2 USS PLTD",24],["603-0007","FLAT WASHER 3/8 USS PLTD",24],["603-0012","FLAT WASHER 1/4 USS PLTD",6],["603-0057","FLATWASHER - M12",8]
+  ["PS-1101","BASE FRAME WELDMENT",1],["PS-1102","DRIP PAN",1],["PS-1103","MOTOR SHIM 1.8 MM",4],["PS-1104","SKID NAMEPLATE",1],
+  ["PS-2101","PUMP CASING 4X3-10",1],["PS-2102","CASING WEAR RING",1],["PS-2103","IMPELLER 10 IN CLOSED",1],["PS-2104","IMPELLER KEY",1],
+  ["PS-2105","IMPELLER NUT",1],["PS-2106","CASING GASKET",1],["PS-2107","CASING COVER AND SEAL CHAMBER",1],["PS-2108","CASING COVER O-RING",1],
+  ["PS-2201","PUMP SHAFT",1],["PS-2202","SHAFT SLEEVE",1],["PS-2203","MECHANICAL SEAL ROTARY",1],["PS-2204","MECHANICAL SEAL SPRING",1],
+  ["PS-2205","MECHANICAL SEAL SEAT",1],["PS-2206","SEAL GLAND",1],["PS-2301","BEARING FRAME",1],["PS-2302","BEARING FRAME FOOT",1],
+  ["PS-2303","RADIAL BALL BEARING 6210",2],["PS-2304","BEARING COVER, INBOARD",1],["PS-2305","BEARING COVER, OUTBOARD",1],["PS-2306","OIL SEAL 50X72X8",2],
+  ["PS-2307","SHAFT DEFLECTOR",1],["PS-2308","OIL FILLER BREATHER",1],["PS-2309","OIL SIGHT GLASS",1],["PS-2310","CONSTANT LEVEL OILER BODY",1],
+  ["PS-2311","CONSTANT LEVEL OILER BOTTLE",1],["PS-2312","PIPE PLUG 1/4 IN",1],["PS-2313","PIPE PLUG 3/8 IN",1],["PS-2401","SEAL FLUSH TUBE 3/8 IN",1],
+  ["PS-2402","TUBE FITTING 3/8 IN",2],["PS-2403","PRESSURE GAUGE BODY 2.5 IN",1],["PS-2404","PRESSURE GAUGE DIAL",1],["PS-2405","PRESSURE GAUGE POINTER",1],
+  ["PS-2406","PRESSURE GAUGE LENS",1],["PS-3101","COUPLING HUB, PUMP SIDE",1],["PS-3102","COUPLING HUB, MOTOR SIDE",1],["PS-3103","COUPLING SPIDER INSERT",1],
+  ["PS-3104","COUPLING KEY 10 MM",1],["PS-3105","COUPLING KEY 14 MM",1],["PS-3201","COUPLING GUARD",1],["PS-3202","GUARD END PLATE, PUMP SIDE",1],
+  ["PS-3203","GUARD END PLATE, MOTOR SIDE",1],["PS-3204","GUARD WARNING LABEL",1],["PS-4101","MOTOR FRAME",1],["PS-4102","END SHIELD, DRIVE END",1],
+  ["PS-4103","END SHIELD, FAN END",1],["PS-4104","STATOR CORE",1],["PS-4105","STATOR WINDING",1],["PS-4106","ROTOR AND SHAFT",1],
+  ["PS-4107","BALL BEARING 6312, DRIVE END",1],["PS-4108","BALL BEARING 6311, FAN END",1],["PS-4109","COOLING FAN",1],["PS-4110","FAN COVER",1],
+  ["PS-4111","FAN KEY 8 MM",1],["PS-4201","TERMINAL BOX",1],["PS-4202","TERMINAL BOX GASKET",1],["PS-4203","TERMINAL BOX LID",1],
+  ["PS-4204","TERMINAL BLOCK",1],["PS-4205","CONDUIT PLUG",1],["PS-4206","MOTOR NAMEPLATE",1],["PS-4207","LIFTING EYE BOLT M12",2],
+  ["HW-0501","PAN HEAD SCREW M5 X 7",12],["HW-0502","PAN HEAD SCREW M5 X 10",4],["HW-0601","SOCKET HEAD SCREW M6 X 20",4],["HW-0801","STUD M8 X 36",4],
+  ["HW-0802","HEX NUT M8",4],["HW-0803","SOCKET HEAD SCREW M8 X 25",8],["HW-0804","HEX BOLT M8 X 20",4],["HW-0805","FLAT WASHER M8",4],
+  ["HW-0806","SOCKET HEAD SCREW M8 X 35",12],["HW-1001","HEX BOLT M10 X 30",2],["HW-1201","STUD M12 X 60",8],["HW-1202","HEX NUT M12",8],
+  ["HW-1203","FLAT WASHER M12",10],["HW-1204","HEX BOLT M12 X 45",2],["HW-1601","HEX BOLT M16 X 55",4],["HW-1602","FLAT WASHER M16",12],
+  ["HW-1603","HEX BOLT M16 X 60",4],["HW-1604","ANCHOR STUD M16 X 45",4],["HW-1605","HEX NUT M16",4]
 ].map(([pn,desc,qty,sub])=>({pn,desc,qty,sub:!!sub}));
 const ROW=Object.fromEntries(BOM.map(r=>[r.pn,r]));
-const HW=BOM.filter(r=>/^60[123]-/.test(r.pn)).map(r=>r.pn);
+const HW=BOM.filter(r=>/^HW-/.test(r.pn)).map(r=>r.pn);
 const ASSY=[
-  {t:"Start with the skid",parts:["810-69405"]},{t:"Reinforce the pump box",parts:["810-53295","810-53293","810-53292"]},
-  {t:"Set six vibration isolators",parts:["690-2068"]},{t:"Build the motor mount",parts:["800-55878","810-69431"]},
-  {t:"Mount the pump",parts:["661-1416"]},{t:"Fit the coupling and guard",parts:["644-0273","810-32987"]},{t:"Hardware: 14 part numbers",parts:HW}];
+  {t:"Set the base frame and drip pan",parts:["PS-1101","PS-1102","HW-1604","HW-1605"]},{t:"Mount the pump casing",parts:["PS-2101","PS-2107","PS-2106"]},
+  {t:"Fit the bearing frame",parts:["PS-2301","PS-2302","PS-2304","PS-2305"]},{t:"Add the seal flush line, gauge and oiler",parts:["PS-2401","PS-2402","PS-2403","PS-2404","PS-2405","PS-2406","PS-2308","PS-2310","PS-2311"]},
+  {t:"Set the motor on its shims",parts:BOM.filter(r=>/^PS-4/.test(r.pn)).map(r=>r.pn).concat("PS-1103")},{t:"Join the coupling, then bolt on the guard",parts:BOM.filter(r=>/^PS-3/.test(r.pn)).map(r=>r.pn)},{t:"Hardware: "+HW.length+" part numbers",parts:HW}];
 
 /* ================= the story =================
    type "slide": a deck slide; "b" = number of build clicks (like PowerPoint animations)
@@ -678,19 +694,19 @@ const I=[
  {id:"vntana",type:"slide",label:"With VNTANA",sec:"intro",b:4,
   n:`Same inputs, one hub. Engineering keeps working in SolidWorks/Inventor/Creo; the PLM (Windchill etc.) can publish to VNTANA automatically when a design is approved. Then each box on the right is a use case. Next: we'll walk the blue box with the real model.`},
 
- {id:"h1",type:"demo",label:"V1 · CAD in, optimized",sec:"how",strip:0,ver:1,sg:1,vs:1,stats:[["27 MB → 1.9 MB","Inventor files → web model"],["152","components placed"],["43,091","triangles, tuned for the web"],["29 / 29","part numbers kept"]],k:"How it works · Version 1",
+ {id:"h1",type:"demo",label:"V1 · CAD in, optimized",sec:"how",strip:0,ver:1,sg:1,vs:1,stats:[["27 MB → 1.9 MB","STEP file → web model"],["185","components placed"],["300,000","triangles, tuned for the web"]],k:"How it works · Version 1",
   t:"Engineering pushes the native CAD in. It comes out optimized.",
-  b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API. Optimization runs on the way in, tuned per client.</p><ul><li>Vac-Con sent an Inventor pack-and-go, exactly as engineering saved it</li><li>Every part comes in, and the scene tree is the raw CAD: bare part numbers, generic bodies like "Solid1"</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul><p class="fmth">What it takes in</p><details class="fmt"><summary>Native CAD, 40+ formats</summary><p>STEP, IGES, JT, Parasolid, ACIS, CATIA, SolidWorks, Creo and NX, Inventor, Rhino, DWG, DXF, 3MF, IFC, Revit, PRC, U3D and more</p></details><details class="fmt"><summary>Standard 3D</summary><p>GLB and glTF, OBJ, FBX, USD and USDZ, STL, DAE, VRML, 3DS</p></details><details class="fmt"><summary>Stored alongside</summary><p>Images and video, plus native Maya, Blender, 3ds Max, CLO and Browzwear files</p></details>`,
+  b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API. Optimization runs on the way in, tuned per client.</p><ul><li>A 27 MB STEP export went in, exactly as engineering saved it</li><li>Every part comes in, and the scene tree is the raw CAD: no colors, and names like "Part20" and "SUBASM-02"</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul><p class="fmth">What it takes in</p><details class="fmt"><summary>Native CAD, 40+ formats</summary><p>STEP, IGES, JT, Parasolid, ACIS, CATIA, SolidWorks, Creo and NX, Inventor, Rhino, DWG, DXF, 3MF, IFC, Revit, PRC, U3D and more</p></details><details class="fmt"><summary>Standard 3D</summary><p>GLB and glTF, OBJ, FBX, USD and USDZ, STL, DAE, VRML, 3DS</p></details><details class="fmt"><summary>Stored alongside</summary><p>Images and video, plus native Maya, Blender, 3ds Max, CLO and Browzwear files</p></details>`,
   tryit:"Drag to spin it, and look at the scene tree. This is the raw CAD, already light enough for the web.",
   n:`Windchill, Teamcenter, Vault, Epicor: API + webhooks. The trigger is usually an approval or release state. Native CAD formats are the CAD add-on.`},
- {id:"h2",type:"demo",label:"V2 · Colors + clean tree",sec:"how",strip:1,ver:2,pick:1,sg:1,mat:1,vs:1,stats:[["4.2 MB","still light enough for a phone"],["29 / 29","parts named from the CAD"],["51,048","triangles, tuned for the web"],["0","manual UV work"]],k:"How it works · Version 2",
+ {id:"h2",type:"demo",label:"V2 · Colors + clean tree",sec:"how",strip:1,ver:2,pick:1,sg:1,mat:1,vs:1,stats:[["1.0 MB","light enough for any phone"],["185 / 185","parts with a number and a name"],["83","part numbers, each with a material"]],k:"How it works · Version 2",
   t:"Library colors, and a scene tree anyone can read.",
-  b:`<p>Version 2 of the same asset:</p><ul><li>The scene tree is cleaned up: every part gets its number and its CAD description, generic bodies folded away</li><li>Each part number is mapped to a library material, no manual UV work</li><li>Sub-assemblies kept; proprietary internals can be stripped before anything leaves the company</li></ul>`,
-  tryit:"Open the scene tree, or click any part: number and description came straight from the CAD, and the dot shows its material.",
-  n:`The part names are what make parts catalogs and work instructions possible later. (Industrial Unwrap is Ivan's pipeline.)`},
+  b:`<p>Version 2 of the same asset:</p><ul><li>The scene tree is cleaned up: "Part20" becomes a part number and a plain description</li><li>Each part number is mapped to a material, so every matching part gets it at once</li><li>Sub-assemblies kept; proprietary internals can be stripped before anything leaves the company</li></ul>`,
+  tryit:"Open the scene tree, or click any part: you get its number and description, and the dot shows its material.",
+  n:`The part names are what make parts catalogs and work instructions possible later.`},
  {id:"h3",type:"demo",label:"V3 · Full materials",sec:"how",strip:2,ver:3,ctl:1,vs:1,k:"How it works · Version 3",
   t:"Full materials. One asset, every team pulls from it.",
-  b:`<p>Version 3: full VNTANA Material Library materials, baked to textures, 6.0 MB.</p><ul><li>Each version adds detail, and the file grows with it, still light enough for a phone</li><li>Comments and hotspots carry across versions</li><li>Every embed updates to the current version automatically</li><li><b>Original CAD always kept</b>; GLB, USDZ and FBX out, plus renders</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
+  b:`<p>Version 3: photoreal materials, baked to textures, 3.6 MB.</p><ul><li>Painted castings, machined steel, safety yellow, readable labels, and still light enough for a phone</li><li>Comments and hotspots carry across versions</li><li>Every embed updates to the current version automatically</li><li><b>Original CAD always kept</b>; GLB, USDZ and FBX out, plus renders</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
   tryit:"Try Exploded view, or Rotate. V1, V2, V3 below jump between the versions.",
   stat:["2 weeks → 15 minutes","Astec: engineers used to spend 2 weeks prepping one model. VNTANA automates it."],
   n:`Freshness: next year one thing changes, upload the new CAD as a new version, everything downstream updates. No new photo shoot. Next is the branch slide: ask which team is on the call and go there first.`},
@@ -704,7 +720,7 @@ const I=[
   n:`The Snap-on story: design in SolidWorks, screenshot, email, wait. Let them describe their own thread.`},
  {id:"e2",type:"demo",sec:"eng",track:"eng",ver:1,an:1,tile:"Comments on the model",sub:"Pins, @tags, version history",k:"Engineering · review",
   t:"Comments live on the model, not in a thread.",
-  b:`<ul><li>Drop a pin on the part and write the comment right there</li><li>@tag someone and they're notified</li><li>Reply and resolve in the same place</li><li>Every comment records the version it was raised on and resolved on</li></ul><figure class="shot"><img src="assets/vaccon/platform_annotation_card.jpg" alt="An annotation on the Vac-Con asset in the VNTANA platform: pin 1 on the pump, an @tag, and a reply"><figcaption>The real thing: annotation 1 on this asset in the VNTANA platform, with an @tag and a reply that points to version 4.</figcaption></figure>`,ill:1,
+  b:`<ul><li>Drop a pin on the part and write the comment right there</li><li>@tag someone and they're notified</li><li>Reply and resolve in the same place</li><li>Every comment records the version it was raised on and resolved on</li></ul>`,ill:1,
   tryit:"Hover or click the yellow pins.",
   n:`Example pins. In the platform: + Add Annotation, place pin, comment. Only @tagged people get notified.`},
  {id:"e3",type:"demo",sec:"eng",track:"eng",ver:1,ov:"status",flow:1,ill:1,tile:"Sign-off",sub:"Approval status, not reply-all",k:"Engineering · sign-off",
@@ -727,17 +743,17 @@ const I=[
   t:"3D, hotspots and AR on the product page.",
   b:`<p>This is the platform's own embed on a product page. Hotspots, camera views and the exploded view are set up in the platform, with no code. Edit a hotspot there and it changes here.</p><ul><li>AR and the QR code are built in</li><li>The specs come from the asset's attributes, sent in from PLM or ERP through the API</li></ul><div class="code"><span class="c">&lt;!-- the whole 3D viewer --&gt;</span>
 &lt;iframe src="https://embed.vntana.com/v2
-  ?productUuid=cc862734-f6d3-...
-  &amp;clientSlug=van-con
+  ?productUuid=0d87d584-eb6b-...
+  &amp;clientSlug=industrial
   &amp;organizationSlug=demo"
   allow="xr-spatial-tracking" allowfullscreen&gt;
 &lt;/iframe&gt;</div><div class="alltook">That's all it took.</div>`,
-  tryit:"Click a hotspot. Number 3 opens the exploded view.",
+  tryit:"Click a hotspot. The one on the yellow guard opens the exploded view.",
   stat:["Higher conversion","Doosan Bobcat: buyers evaluate on their own, without waiting for a rep"],
-  n:`Full page: try.vntana.com/vaccon.html`},
+  n:`The model on this page is the platform's own embed. Edit a hotspot in the platform and reload.`},
  {id:"m3",type:"demo",sec:"mkt",track:"mkt",ver:3,pick:1,cat:1,tile:"Parts catalog",sub:"Click a part, get the number",k:"Sales & Marketing · aftermarket",
   t:"Click a part. Get the part number.",
-  b:`<p>Because the CAD kept every name, the model is already a parts catalog. The tech doesn't know what it's called, but can point at it.</p>`,
+  b:`<p>Because every part has a number and a name, the model is already a parts catalog. The tech doesn't know what it's called, but can point at it.</p>`,
   tryit:"Click a part on the model or in the list, then add it to the quote.",
   n:`Snap-on: "this would save five phone calls" to identify one widget. Aftermarket is often ~40% of revenue.`},
  {id:"m4",type:"demo",sec:"mkt",track:"mkt",ver:3,ov:"dest",tile:"Every channel",sub:"Website, dealers, marketplaces",k:"Sales & Marketing · publish",
@@ -805,7 +821,7 @@ function pill(x,y,t,b,w){ w=w||t.length*9+30; return `<g class="nd pain" data-b=
   const bucket=(y,title,items,track,b)=>`<g class="bk click" data-b="${b}" data-track="${track}"><rect class="f" x="1070" y="${y}" width="490" height="330" rx="22"/><text class="t" x="1105" y="${y+52}">${title}</text>`+
      items.map((it,i)=>`<circle cx="1113" cy="${y+102+i*55}" r="7"/><text class="i" x="1135" y="${y+108+i*55}">${it}</text>`).join("")+`</g>`;
   s+=bucket(105,"Engineering",TRACK.eng.map(x=>x.tile),"eng",3)+bucket(475,"Sales & Marketing",TRACK.mkt.map(x=>x.tile),"mkt",3);
-  s+=`<g data-b="4"><text class="lt" x="730" y="830" text-anchor="middle" style="font-size:20px;fill:#1A1A1A;font-weight:500">Vac-Con: 27 MB of Inventor files → a 1.9 MB web model, 152 parts, every name kept.</text><text class="lt" x="730" y="860" text-anchor="middle">Change the design? Upload a new version. Every box on the right updates.</text></g>`;
+  s+=`<g data-b="4"><text class="lt" x="730" y="830" text-anchor="middle" style="font-size:20px;fill:#1A1A1A;font-weight:500">One pump skid: 27 MB of CAD → a 1.9 MB web model, all 185 parts in place.</text><text class="lt" x="730" y="860" text-anchor="middle">Change the design? Upload a new version. Every box on the right updates.</text></g>`;
   $("svgVntana").innerHTML=s;
   $("svgVntana").querySelectorAll(".bk").forEach(g=>g.addEventListener("click",e=>{ if(build<(I[cur].b||0)) return; e.stopPropagation(); go(IDX[TRACK[g.dataset.track][0].id]); }));
 })();
@@ -822,13 +838,13 @@ function paintRecap(){ const li=(t,id)=>`<li class="${seen.has(id)?"y":""}"><i>$
   $("recap").innerHTML=`<div class="bx eng"><h4>Engineering</h4><ul>${li("Native CAD in, by API","h1")}</ul></div><span class="ar2">&#8594;</span>`+
    `<div class="bx hubx"><h4>VNTANA</h4><ul>${li("V1: CAD in, optimized","h1")}${li("V2: colors + clean scene tree","h2")}${li("V3: full materials","h3")}</ul></div><span class="ar2">&#8594;</span>`+
    `<div class="uses"><div class="bx"><h4>Engineering</h4><ul>${TRACK.eng.map(x=>li(x.tile,x.id)).join("")}</ul></div><div class="bx"><h4>Sales &amp; Marketing</h4><ul>${TRACK.mkt.map(x=>li(x.tile,x.id)).join("")}</ul></div></div>`+
-   `<div class="key">&#10003; shown today &nbsp;·&nbsp; everything runs on one Vac-Con asset</div>`; }
+   `<div class="key">&#10003; shown today &nbsp;·&nbsp; everything runs on one asset</div>`; }
 
 /* ================= navigation ================= */
 let cur=0, build=0; const seen=new Set();
 $("secs").innerHTML=SECS.map(([k,l])=>`<button data-s="${k}">${l}</button>`).join("");
 $("secs").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; go(I.findIndex(x=>x.sec===b.dataset.s)); };
-$("logo").onclick=()=>go(0); $("toMap").onclick=()=>go(IDX.branch);
+$("logo").onclick=()=>go(0); $("toMap").onclick=()=>go(IDX.branch); $("toPdp").onclick=()=>go(IDX.m2);
 $("notesBtn").onclick=()=>{ document.body.classList.toggle("show-notes"); $("notesBtn").classList.toggle("on"); };
 $("next").onclick=next; $("prev").onclick=prev;
 document.addEventListener("keydown",e=>{
@@ -897,7 +913,7 @@ function paintStrip(it){
 $("strip").onclick=e=>{ const b=e.target.closest("[data-go]"); if(b) go(IDX[b.dataset.go]); };
 function updWhere(){ const it=I[cur], sec=SECS.find(s=>s[0]===it.sec)[1];
   let pos=""; if(it.track){ const L=TRACK[it.track]; pos=` · ${L.indexOf(it)+1} of ${L.length}`; }
-  else if(it.sec==="how"&&it.strip!=null) pos=` · ${it.strip+1} of 4`;
+  else if(it.sec==="how"&&it.strip!=null) pos=` · ${it.strip+1} of 3`;
   const nx=I[nextIndex()]; const nlabel=(it.type==="slide"&&build<(it.b||0))?"Next":(nx===it?"":"Next: "+(nx.tile||nx.label));
   $("where").innerHTML=`<b>${sec}</b>${pos}`+(it.id==="branch"?` &nbsp;·&nbsp; press M anytime to come back here`:"");
   $("next").textContent=nlabel||"Next"; $("next").disabled=(nx===it&&!(it.type==="slide"&&build<(it.b||0)));
@@ -905,12 +921,8 @@ function updWhere(){ const it=I[cur], sec=SECS.find(s=>s[0]===it.sec)[1];
 
 /* ================= viewer ================= */
 let curVer=null, pendingCb=null, v3url=null, v3usdz=null, ready=false, leaves=[], byPn={}, leafTop={};
-// names are "<part number>:<instance>" (V1) or "<part number>:<instance> <CAD description>" (V2/V3 since Dec 18);
-// isolator sub-parts read "690-2068:3 RUBBER BODY, ..."; the platform may add "_NEW_a_b" to repeated bodies
-const pnOf=s=>{ s=s.replace(/_NEW_\d+_\d+$/,"").replace(/\.\d+$/,"");
-  const iso=s.match(/^(690-2068)(?::\d+)? (RUBBER BODY|STUD SIDE|TAPPED SIDE),/); if(iso) return iso[1]+"_"+iso[2];
-  const d=s.match(/^(\d{3}-\d{4,5})(?::\d+)? /); if(d) return d[1];
-  return s.replace(/:\d+$/,"").replace(/(_V|-D| SIMULATED)$/,"").trim(); };
+// V2/V3 names are "<part number>:<instance> <description>"; V1 keeps the raw CAD names on purpose
+const pnOf=s=>{ const d=s.match(/^((?:PS|HW)-\d{4})(?::\d+)? /); return d?d[1]:s; };
 function setVersion(n,cb){
   if(n===3&&!v3url){ pendingCb=()=>setVersion(3,cb); return; }
   if(n===curVer){ if(ready) cb&&cb(); else pendingCb=cb; return; }
@@ -940,35 +952,31 @@ function buildIndex(tries){
   if(!window.__pre){ window.__pre=1; [1,2].forEach(k=>fetch(VERS[k].src).catch(()=>{})); }
 }
 viewer.addEventListener("load",()=>buildIndex(60));
-/* library material per part number, from vac-con/out/vaccon_711-58067_material_map_v1.csv (V2 mapping) */
-const MATS={"601-0046":"ZINC_YELLOW","601-0103":"ZINC_PLATED","601-0186":"ZINC_YELLOW","601-0565":"ZINC_YELLOW","602-0006":"ZINC_YELLOW","602-0007":"ZINC_YELLOW","602-0017":"ZINC_YELLOW",
-  "603-0001":"ZINC_PLATED","603-0003":"ZINC_PLATED","603-0006":"ZINC_PLATED","603-0007":"ZINC_PLATED","603-0012":"ZINC_PLATED","603-0057":"ZINC_PLATED","603-0058":"ZINC_PLATED",
-  "644-0273":"STEEL_BLACK_OXIDE","661-1416":"6 library materials","690-2068_RUBBER BODY":"RUBBER_BLACK","690-2068_STUD SIDE":"ZINC_PLATED","690-2068_TAPPED SIDE":"ZINC_PLATED",
-  "810-32987":"STEEL_PAINTED_BLACK","810-53292":"STEEL_PAINTED_BLACK","810-53293":"STEEL_PAINTED_BLACK","810-53295":"STEEL_PAINTED_BLACK","810-69405":"STEEL_PAINTED_BLACK",
-  "810-69431":"ZINC_PLATED","810-73744":"STEEL_PAINTED_BLACK","810-73752":"STEEL_PAINTED_BLACK"};
-const SW={ZINC_YELLOW:"#d9c26a",ZINC_PLATED:"#c9ccd1",STEEL_BLACK_OXIDE:"#2b2b2e",STEEL_PAINTED_BLACK:"#1f1f1f",RUBBER_BLACK:"#111",BRASS:"#c8a24a",PAINT_RED_ON_CAST:"#c4201b"};
+/* material per part number, from pump-skid-teaser/versions/PS-0040_part-to-material_v1.csv */
+const MATS={"PS-1101":"PAINT_BLUE_FRAME","PS-1104":"STAINLESS","PS-1102":"STAINLESS","PS-1103":"BRASS","HW-1603":"ZINC_CLEAR","HW-1602":"ZINC_CLEAR","HW-1604":"GALVANIZED","HW-1605":"GALVANIZED","PS-2101":"PAINT_BLUE_ON_CAST","PS-2102":"BRONZE_CAST","PS-2103":"BRONZE_CAST","PS-2104":"STEEL_MACHINED","PS-2105":"STAINLESS","PS-2106":"GASKET_GREEN","PS-2107":"PAINT_BLUE_ON_CAST","PS-2108":"RUBBER_BLACK","PS-2201":"STEEL_MACHINED","PS-2202":"STEEL_MACHINED","PS-2203":"STEEL_MACHINED","PS-2204":"STEEL_MACHINED","PS-2205":"CERAMIC_BLACK","PS-2206":"STAINLESS","PS-2301":"PAINT_BLUE_ON_CAST","PS-2302":"PAINT_BLUE_ON_CAST","PS-2303":"STEEL_MACHINED","PS-2304":"PAINT_BLUE_ON_CAST","PS-2305":"PAINT_BLUE_ON_CAST","PS-2306":"RUBBER_RED","PS-2307":"RUBBER_BLACK","PS-2308":"PLASTIC_YELLOW","PS-2309":"BRASS","PS-2310":"BRASS","PS-2311":"GLASS_CLEAR","PS-2312":"ZINC_CLEAR","PS-2313":"ZINC_CLEAR","PS-2401":"STAINLESS","PS-2402":"STAINLESS","PS-2403":"STAINLESS","PS-2404":"DIAL_WHITE","PS-2405":"PLASTIC_BLACK","PS-2406":"GLASS_CLEAR","HW-1201":"ZINC_CLEAR","HW-1202":"ZINC_CLEAR","HW-1203":"ZINC_CLEAR","HW-0801":"STAINLESS","HW-0802":"STAINLESS","HW-0803":"STEEL_BLACK_OXIDE","HW-1001":"ZINC_CLEAR","HW-1204":"ZINC_CLEAR","HW-1601":"ZINC_CLEAR","PS-3101":"STEEL_MACHINED","PS-3102":"STEEL_MACHINED","PS-3103":"RUBBER_RED","PS-3104":"STEEL_MACHINED","PS-3105":"STEEL_MACHINED","PS-3201":"PAINT_SAFETY_YELLOW","PS-3204":"DIAL_WHITE","PS-3202":"PAINT_SAFETY_YELLOW","PS-3203":"PAINT_SAFETY_YELLOW","HW-0501":"ZINC_CLEAR","HW-0804":"ZINC_CLEAR","HW-0805":"ZINC_CLEAR","PS-4101":"PAINT_GRAY_ON_CAST","PS-4102":"PAINT_GRAY_ON_CAST","PS-4103":"PAINT_GRAY_ON_CAST","PS-4104":"ALUMINIUM_SATIN","PS-4105":"COPPER","PS-4106":"STEEL_MACHINED","PS-4107":"STEEL_MACHINED","PS-4108":"STEEL_MACHINED","PS-4109":"PLASTIC_BLACK","PS-4110":"PAINT_GRAY_SHEET","PS-4111":"STEEL_MACHINED","PS-4201":"PAINT_GRAY_ON_CAST","PS-4202":"RUBBER_BLACK","PS-4203":"PAINT_GRAY_ON_CAST","PS-4204":"BRASS","PS-4205":"PLASTIC_BLACK","PS-4206":"STAINLESS","PS-4207":"ZINC_CLEAR","HW-0806":"STEEL_BLACK_OXIDE","HW-0601":"STEEL_BLACK_OXIDE","HW-0502":"ZINC_CLEAR"};
+const SW={"PAINT_BLUE_FRAME":"#1e4f88","PAINT_BLUE_ON_CAST":"#1e4f88","PAINT_GRAY_ON_CAST":"#3b4650","PAINT_GRAY_SHEET":"#3b4650","PAINT_SAFETY_YELLOW":"#f2c200","PLASTIC_YELLOW":"#f0a800","PLASTIC_BLACK":"#1c1c1e","RUBBER_BLACK":"#111","RUBBER_RED":"#a8281e","STAINLESS":"#c4c7cb","STEEL_MACHINED":"#a9adb2","STEEL_BLACK_OXIDE":"#2b2b2e","ZINC_CLEAR":"#c9ccd1","GALVANIZED":"#b3b8bc","ALUMINIUM_SATIN":"#d3d6d9","BRASS":"#c8a24a","BRONZE_CAST":"#a9713a","COPPER":"#b8693f","CERAMIC_BLACK":"#26262a","GASKET_GREEN":"#4d7a58","DIAL_WHITE":"#f4f4f2","GLASS_CLEAR":"#e3eef4"};
 /* scene tree panel (Optimize slide): built from the documented viewer.sceneGraph, so it shows the names
    exactly as they are in the platform asset; body rows that repeat their part's name are folded in */
 function paintTree(){
   const sg=viewer.sceneGraph; if(!sg) return;
-  let asm=null; (function f(n){ if(asm) return; if(/^711-58067/.test(n.name||"")) asm=n; else (n.children||[]).forEach(f); })(sg);
+  let asm=null; (function f(n){ if(asm) return; if(/^(PS-0040 |10482_SKID)/.test(n.name||"")) asm=n; else (n.children||[]).forEach(f); })(sg);
   if(!asm) { $("sgl").innerHTML=""; return; }
   const leafU=n=>{ const o=[]; (function w(x){ if((x.type==="mesh"||x.type==="primitive")&&!(x.children||[]).some(c=>c.type==="primitive")) o.push(x.uuid); (x.children||[]).forEach(w); })(n); return o; };
-  // fabricated parts and sub-assemblies first (higher part numbers), hardware last, instances in order
-  const sk=t=>{ const m=(t||"").match(/^(\d{3})-(\d{4,5})(?::(\d+))?/); return m?[-(+m[1]),+m[2],+(m[3]||0)]:[1,0,0]; };
+  // parts and sub-assemblies first, hardware last, instances in order
+  const sk=t=>{ const m=(t||"").match(/^(PS|HW)-(\d{4})(?::(\d+))?/); return m?[m[1]==="PS"?0:1,+m[2],+(m[3]||0)]:[2,0,0]; };
   const kids=n=>(n.children||[]).filter(c=>c.name&&c.type!=="primitive"&&c.name.replace(/_NEW_\d+_\d+$/,"")!==n.name)
     .sort((x,y)=>{ if(curVer===1) return 0; const a=sk(x.name),b=sk(y.name); return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]; });
   const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const row=(n,d,open)=>{ const k=kids(n), m=(n.name||"").match(/^(\S+)\s+(.*)$/);
-    const lab=m&&/^\d{3}-\d{4}/.test(m[1])?`<span class="pn">${esc(m[1])}</span><span class="ds">${esc(m[2])}</span>`:`<span class="ds">${esc(n.name)}</span>`;
+    const lab=m&&/^(PS|HW)-\d{4}/.test(m[1])?`<span class="pn">${esc(m[1])}</span><span class="ds">${esc(m[2])}</span>`:`<span class="ds">${esc(n.name)}</span>`;
     const mt=MATS[pnOf(n.name||"")];
     const chip=mt?`<span class="mt"><b style="background:${SW[mt]||"conic-gradient(#c4201b 0 40%,#c8a24a 0 60%,#2b2b2e 0)"}"></b>${esc(mt.replace(/_/g," ").toLowerCase())}</span>`:"";
     return `<div class="sgr" data-u="${n.uuid}" style="padding-left:${12+d*16}px"><i>${k.length?(open?"&#8722;":"+"):""}</i>${lab}${k.length?`<span class="ct">(${k.length})</span>`:""}${chip}</div>`+
       (k.length?`<div class="sgk${open?" open":""}">${k.map(c=>row(c,d+1,false)).join("")}</div>`:""); };
   window.__sgLeaves={}; (function idx(n){ window.__sgLeaves[n.uuid]=leafU(n); (n.children||[]).forEach(idx); })(asm);
   $("sgl").innerHTML=row(asm,0,true);
-  // raw tree: open the first few parts so the generic "Solid1" bodies show without a click
-  if(curVer===1) [...$("sgl").querySelectorAll(":scope > .sgk > .sgk")].slice(0,4).forEach(k=>{ k.classList.add("open"); const i=k.previousElementSibling.querySelector("i"); if(i) i.innerHTML="&#8722;"; });
+  // open one sub-assembly so the names show without a click: the first in the raw CAD tree, the pump in the clean one
+  { const k=[...$("sgl").querySelectorAll(":scope > .sgk > .sgk")][curVer===1?0:1]; if(k){ k.classList.add("open"); const i=k.previousElementSibling.querySelector("i"); if(i) i.innerHTML="&#8722;"; } }
 }
 $("sgl").onclick=e=>{ const r=e.target.closest(".sgr"); if(!r) return;
   if(e.target.tagName==="I"&&r.nextElementSibling&&r.nextElementSibling.classList.contains("sgk")){ const k=r.nextElementSibling; k.classList.toggle("open"); e.target.innerHTML=k.classList.contains("open")?"&#8722;":"+"; return; }
@@ -987,7 +995,7 @@ function highlight(pns,{dim=true,focus=true}={}){
 let expOn=false;
 function paintPanels(){ const it=I[cur]; if(!it) return;
   const tree=!!it.sg, ctl=!!it.ctl;
-  $("sgwrap").classList.toggle("show",tree); $("ctl").classList.toggle("show",ctl);
+  document.body.classList.toggle("tree-on",tree); $("sgwrap").classList.toggle("show",tree); $("ctl").classList.toggle("show",ctl);
   $("sgsub").textContent=it.mat?"cleaned up · material by part number":"raw, as it came out of the CAD";
   $("sgwrap").classList.toggle("raw",curVer===1);
   $("sgwrap").classList.toggle("mat",!!it.mat);
@@ -1000,11 +1008,11 @@ $("bRot").onclick=()=>{ const on=!$("bRot").classList.contains("on"); $("bRot").
   try{ viewer.autoRotateDelay=0; viewer.enableAutoRotate=on; }catch(_){} };
 $("bExp").onclick=()=>{ expOn=!expOn; $("bExp").classList.toggle("on",expOn); try{ viewer.setExplodedStrength(expOn?0.4:0); }catch(_){} };
 function home(){ clearFx(); try{ viewer.centerCamera(); }catch(_){} }
-fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.json()).then(p=>{
+fetch(`${BASE}/products/${UUID}/organizations/${ORG}/clients/${WS}`).then(r=>r.ok?r.text():"").then(t=>{ const p=t?JSON.parse(t):{};
   const m=((p.response||{}).asset||{}).models||[];
   const g=m.find(x=>(x.conversionFormat??x.type)==="GLB"), z=m.find(x=>(x.conversionFormat??x.type)==="USDZ");
   const url=b=>`${BASE}/assets/products/${UUID}/organizations/${ORG}/clients/${WS}/${b}`;
-  v3url=g&&url(g.modelBlobId); v3usdz=z&&url(z.modelBlobId);
+  v3url=g?url(g.modelBlobId):V3_LOCAL; v3usdz=z&&url(z.modelBlobId);
   const raw=(p.response||{}).attributes||[], at=Array.isArray(raw)?raw.map(x=>[x.key,x.value]):Object.entries(raw);   // public API: [{key,value}]
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   $("pdpSpecs").innerHTML=at.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
@@ -1045,29 +1053,29 @@ function runFlow(){ stopFlow(); const at=(ms,f)=>sT.push(setTimeout(f,ms));
   at(11400,()=>{ cur.style.left="1500px"; cur.style.top="860px"; });
   at(13200,()=>{ cap(4); $("pfReplay").classList.add("show"); }); }
 $("pfReplay").onclick=runFlow;
-const RENDERS=[["render_hero.jpg","Hero"],["render_shaft-side.jpg","Shaft side"],["render_motor-mount.jpg","Motor mount close-up"],["render_pump-closeup.jpg","Pump close-up"]];
-$("rThumbs").innerHTML=RENDERS.map((r,i)=>`<img src="assets/vaccon/${r[0]}" data-i="${i}" alt="${r[1]}">`).join("");
+const RENDERS=[["render_hero.jpg","Hero"],["render_pump-close.jpg","Pump close-up"],["render_labels.jpg","Guard and nameplate"],["render_fan-end.jpg","Motor, fan end"],["render_gauge.jpg","Gauge close-up"]];
+$("rThumbs").innerHTML=RENDERS.map((r,i)=>`<img src="assets/pump-skid/${r[0]}" data-i="${i}" alt="${r[1]}">`).join("");
 $("rThumbs").onclick=e=>{ const t=e.target.closest("img"); if(t) showRender(+t.dataset.i); };
-function showRender(i){ $("rBig").src="assets/vaccon/"+RENDERS[i][0]; $("rCap").textContent=RENDERS[i][1]+" · rendered from the same 3D asset";
+function showRender(i){ $("rBig").src="assets/pump-skid/"+RENDERS[i][0]; $("rCap").textContent=RENDERS[i][1]+" · rendered from the same 3D asset";
   [...$("rThumbs").children].forEach((t,k)=>t.classList.toggle("on",k===i)); }
 /* every channel: generic mockups, each opens with the live 3D (the platform embed) inside */
-const R=f=>"assets/vaccon/"+f;
+const R=f=>"assets/pump-skid/"+f;
 const CH=[
   {k:"web",cl:"Your site",t:"Website",sub:"3D, hotspots and AR on the product page",
    mk:`<div class="tb"><i></i><i></i><i></i></div><div class="im"><img src="${R("render_hero.jpg")}" alt=""></div><div class="tx"><div class="ln2" style="width:80%"></div><div class="ln2" style="width:55%"></div><div class="bt b"></div></div>`,
    side:"<p>The product page your buyers already visit, with the 3D in place of a static photo.</p><ul><li>Hotspots and exploded view from the platform</li><li>AR on phones, QR code on desktop</li></ul>"},
   {k:"dlr",cl:"Dealers",t:"Dealer portal",sub:"The same asset, behind the dealer login",
-   mk:`<div class="tb"><span>DEALER PORTAL</span><span>&#9679; signed in</span></div><div class="rw"><img src="${R("render_shaft-side.jpg")}" alt=""><div><div class="ln2"></div><div class="ln2" style="width:60%"></div><div class="ln2" style="width:80%"></div></div></div><div class="rw"><img src="${R("render_motor-mount.jpg")}" alt=""><div><div class="ln2"></div><div class="ln2" style="width:50%"></div></div></div>`,
+   mk:`<div class="tb"><span>DEALER PORTAL</span><span>&#9679; signed in</span></div><div class="rw"><img src="${R("render_fan-end.jpg")}" alt=""><div><div class="ln2"></div><div class="ln2" style="width:60%"></div><div class="ln2" style="width:80%"></div></div></div><div class="rw"><img src="${R("render_labels.jpg")}" alt=""><div><div class="ln2"></div><div class="ln2" style="width:50%"></div></div></div>`,
    side:"<p>Dealers sell and service from the same model, with no files emailed around.</p><ul><li>Access by role</li><li>Always the current version</li></ul>"},
   {k:"mkt",cl:"Marketplace",t:"Marketplace listing",sub:"3D on the listing, to each marketplace's spec",
-   mk:`<div class="im"><img src="${R("render_pump-closeup.jpg")}" alt=""><span class="v3">&#9651; View in 3D</span></div><div class="tx"><div class="ln2" style="width:85%"></div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><div class="pr">$ &middot;&middot;&middot;</div><div class="bt" style="background:#F5CA41"></div></div>`,
+   mk:`<div class="im"><img src="${R("render_pump-close.jpg")}" alt=""><span class="v3">&#9651; View in 3D</span></div><div class="tx"><div class="ln2" style="width:85%"></div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><div class="pr">$ &middot;&middot;&middot;</div><div class="bt" style="background:#F5CA41"></div></div>`,
    side:"<p>Marketplaces that take 3D get the format and size they require, automatically.</p><ul><li>GLB and USDZ out of the same asset</li><li>No re-export per channel</li></ul>"},
   {k:"ph",cl:"In the field",t:"Phone, in AR",sub:"Full size on the shop floor",
-   mk:`<div class="phone"><span class="ar">AR</span><img src="${R("hero_split2_vntana.jpg")}" alt=""></div>`,
+   mk:`<div class="phone"><span class="ar">AR</span><img src="${R("viewer_v3.jpg")}" alt=""></div>`,
    side:"<p>Scan, then place it at full size: check the footprint, the clearances, the service access.</p><ul><li>iPhone and Android, no app</li><li>Same asset as the website</li></ul>",phone:1},
   {k:"cat",cl:"Aftermarket",t:"Parts catalog",sub:"Click a part, get the number",
-   mk:`<div class="im"><img src="${R("render_shaft-side.jpg")}" alt=""><span class="d" style="left:52%;top:44%">1</span><span class="d" style="left:26%;top:50%">2</span><span class="d" style="left:72%;top:46%">3</span></div><div class="tx">1 661-1416 PUMP<br>2 800-55878 MOUNT<br>3 810-32987 GUARD</div>`,
-   side:"<p>The model is already a parts catalog, because the CAD kept every name.</p><ul><li>Part number, description, quantity</li><li>Straight to the order</li></ul>"}];
+   mk:`<div class="im"><img src="${R("render_hero.jpg")}" alt=""><span class="d" style="left:28%;top:48%">1</span><span class="d" style="left:52%;top:52%">2</span><span class="d" style="left:70%;top:38%">3</span></div><div class="tx">1 PS-2101 PUMP CASING<br>2 PS-3201 GUARD<br>3 PS-4101 MOTOR</div>`,
+   side:"<p>The model is already a parts catalog, because every part has a number and a name.</p><ul><li>Part number, description, quantity</li><li>Straight to the order</li></ul>"}];
 let destVer=3;
 function paintChan(){ $("chanRow").innerHTML=CH.map((c,i)=>`<div class="ch" data-i="${i}"><span class="vt">v${destVer}</span><div class="cl mono">${c.cl}</div><b>${c.t}</b><div class="mk ${c.k}">${c.mk}</div></div>`).join(""); }
 function runDest(){ destVer=3; $("destVer").textContent="version 3 · Live Public"; $("updBtn").disabled=false; $("updBtn").innerHTML="&#8679; Upload a design change"; $("cbig").classList.remove("show"); paintChan(); }
@@ -1083,7 +1091,7 @@ $("updBtn").onclick=()=>{ const b=$("updBtn"); if(b.disabled) return; b.disabled
   setTimeout(()=>{ destVer=4; $("destVer").textContent="version 4 · Live Public"; b.textContent="Updating every channel…";
     [...$("chanRow").children].forEach((c,i)=>setTimeout(()=>{ c.classList.add("up","pulse"); c.querySelector(".vt").textContent="v4 · Updated"; },i*260)); },1900);
   setTimeout(()=>{ b.innerHTML="&#10003; Every channel updated"; },1900+CH.length*260+300); };
-try{ new QRCode($("qr"),{text:new URL("vaccon.html?ar=1",location.href).href,width:104,height:104,correctLevel:QRCode.CorrectLevel.M}); }catch(_){}
+try{ new QRCode($("qr"),{text:new URL("cad-story.html?s=m2",location.href).href,width:104,height:104,correctLevel:QRCode.CorrectLevel.M}); }catch(_){}
 
 viewer.addEventListener("object-select",e=>{
   if(!I[cur].pick) return;
@@ -1109,7 +1117,7 @@ function addQuote(pn){ if(quoteSent) quoteSent=false; quote.add(pn); const h=$("
 function selectRow(pn){ document.querySelectorAll(".cr.on").forEach(x=>x.classList.remove("on")); const row=document.querySelector(`.cr[data-pn="${pn}"]`);
   if(row){ row.classList.add("on"); row.scrollIntoView({block:"nearest",behavior:"smooth"}); } }
 function showPick(pn){ const r=ROW[pn]; $("pick").dataset.pn=pn;
-  $("pick").innerHTML=`<span class="pn">${r.pn}</span><div class="d"><b>${r.desc}</b><span>Qty ${r.qty} in this assembly · name and number from Vac-Con's CAD</span></div>`+(I[cur].track?`<button class="add${quote.has(pn)?" ok":""}" type="button">${quote.has(pn)?"&#10003; In quote":"Add to quote"}</button>`:"");
+  $("pick").innerHTML=`<span class="pn">${r.pn}</span><div class="d"><b>${r.desc}</b><span>Qty ${r.qty} in this assembly · number and name from the scene tree</span></div>`+(I[cur].track?`<button class="add${quote.has(pn)?" ok":""}" type="button">${quote.has(pn)?"&#10003; In quote":"Add to quote"}</button>`:"");
   $("pick").classList.add("show"); $("stats").classList.remove("show"); if(I[cur].cat) selectRow(pn); }
 $("panel").addEventListener("click",e=>{ if(!I[cur].cat) return;
   if(e.target.closest(".rq")){ quoteSent=true; $("catH").innerHTML=catHead(); return; }
@@ -1142,9 +1150,9 @@ document.addEventListener("click",e=>{ if(!e.target.closest(".hs")) document.que
 /* example review comments (illustrative), same frame as the hotspots */
 function flipAnn(h){ const r=h.getBoundingClientRect(), sb=viewer.getBoundingClientRect(); h.classList.toggle("flip",r.left-sb.left>sb.width*0.55); }
 const ANN=[
-  {pos:"0.1428m 0.16m -0.0924m",who:"Engineering · V1",t:"Pump moved 10 mm aft in this revision. OK for the hose routing?",v:"Raised on V1"},
-  {pos:"0.1995m -0.0732m 0.4098m",who:"Purchasing · V1",t:"@Engineering is this the same isolator we stock for the other skids?",v:"Raised on V1 · resolved on V2"},
-  {pos:"0.1788m 0.1764m 0.1639m",who:"Customer · V1",t:"Guard needs a sight hole for the coupling.",v:"Raised on V1"}];
+  {pos:"-0.545m 0.639m 0.036m",who:"Engineering · V1",t:"Gauge moved to the discharge neck in this revision. Can the operator still read it?",v:"Raised on V1"},
+  {pos:"0.33m 0.37m 0.198m",who:"Purchasing · V1",t:"@Engineering is this the same 20 HP motor we stock for the other skids?",v:"Raised on V1 · resolved on V2"},
+  {pos:"0.02m 0.34m 0.117m",who:"Customer · V1",t:"Guard needs a sight hole for the coupling.",v:"Raised on V1"}];
 ANN.forEach((a,i)=>{ const el=document.createElement("vntana-hotspot"); el.className="ann"; el.setAttribute("position",a.pos);
   el.innerHTML=`<div class="hs ann"><div class="pin">${i+1}</div><div class="hcard"><div class="who">${a.who}</div>${a.t}<br><span class="v">${a.v}</span></div></div>`;
   el.querySelector(".hs").addEventListener("click",ev=>{ ev.stopPropagation(); const h=ev.currentTarget, was=h.classList.contains("open");
