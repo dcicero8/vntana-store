@@ -163,14 +163,6 @@
   .badge.show{opacity:1}
   .badge b{display:block;font-size:14px;margin-bottom:2px}
   .badge .tag{display:inline-block;background:var(--blue);border-radius:5px;padding:1px 7px;margin-right:6px;font-size:11px;font-weight:500}
-  .versions{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:6px}
-  .versions.show{display:flex}
-  .versions button{background:none;border:0;border-radius:10px;padding:8px 16px;text-align:left;min-width:140px}
-  .versions button b{display:block;font-size:13.5px}
-  .versions button span{font-size:11.5px;color:var(--mute)}
-  .versions button.on{background:var(--blue);color:#fff}
-  .versions button.on span{color:#dfe4ff}
-  .versions .arrow{align-self:center;color:#b5b9c4}
   .ld{position:absolute;right:18px;top:64px;z-index:7;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:12px;color:var(--mute);display:none;align-items:center;gap:8px}
   .ld.show{display:flex}
   .ld i{width:14px;height:14px;border-radius:50%;border:2px solid #d9dbe1;border-top-color:var(--blue);animation:sp .8s linear infinite}
@@ -207,11 +199,10 @@
   .panel details.fmt p{margin:0 0 10px;font-size:13.5px;color:#444}
   .panel .fmth{margin:14px 0 4px;font-weight:700}
   .sgk{display:none}.sgk.open{display:block}
-  .stats{position:absolute;left:18px;bottom:18px;z-index:6;display:none;gap:10px}
+  .stats{position:absolute;left:22px;bottom:22px;z-index:6;display:none;gap:16px}
   .stats.show{display:flex}
-  .versions.show ~ .stats{bottom:92px}
-  .stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
-  .stats b{display:block;font-family:"Nimbus Sans",Arial,sans-serif;font-size:20px}
+  .stats div{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:10px 14px;box-shadow:0 0 0 4px rgba(75,97,249,.12),0 6px 18px rgba(75,97,249,.14)}
+  .stats b{display:block;font-family:"Nimbus Sans",Arial,sans-serif;font-size:20px;color:var(--blue)}
   .stats span{font-size:11.5px;color:var(--mute)}
 
   .mailapp{width:min(1180px,100%);height:min(100%,680px);background:#fff;border:1px solid #cfd3dc;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.16);overflow:hidden;display:flex;flex-direction:column;font-size:13px}
@@ -488,7 +479,6 @@
         highlight-color="#4B61F9" outline-color="#4B61F9" outline-width="2" dim-opacity="0.6" dim-color="#ffffff"></vntana-viewer>
       <div class="badge" id="badge"></div>
       <div class="ld" id="ld"><i></i><span id="ldTxt">Loading</span></div>
-      <div class="versions" id="versions"></div>
       <div class="stats" id="stats"></div>
       <div class="ctl" id="ctl"><button id="bRot">&#8635; Rotate</button><button id="bExp">Exploded view</button></div>
       <div class="sgwrap" id="sgwrap"><div class="sghd"><b>Scene tree</b><span id="sgsub">names from the CAD</span></div><div class="sgl" id="sgl"></div></div>
@@ -695,20 +685,20 @@ const I=[
  {id:"vntana",type:"slide",label:"With VNTANA",sec:"intro",b:4,
   n:`Same inputs, one hub. Engineering keeps working in SolidWorks/Inventor/Creo; the PLM (Windchill etc.) can publish to VNTANA automatically when a design is approved. Then each box on the right is a use case. Next: we'll walk the blue box with the real model.`},
 
- {id:"h1",type:"demo",label:"V1 · CAD in, optimized",sec:"how",strip:0,ver:1,sg:1,vs:1,stats:[["27 MB → 1.9 MB","STEP file → web model"],["185","components placed"],["300,000","triangles, tuned for the web"]],k:"How it works · Version 1",
+ {id:"h1",type:"demo",label:"V1 · CAD in, optimized",sec:"how",strip:0,ver:1,sg:1,stats:[["27 MB → 1.9 MB","STEP file → web model"],["185","components placed"],["300,000","triangles, tuned for the web"]],k:"How it works · Version 1",
   t:"Engineering pushes the native CAD in. It comes out optimized.",
   b:`<p>Drag and drop, or automatic: when a design is approved in your PLM, it publishes to VNTANA through the API. Optimization runs on the way in, tuned per client.</p><ul><li>A 27 MB STEP export went in, exactly as engineering saved it</li><li>Every part comes in, and the scene tree is the raw CAD: no colors, and names like "Part20" and "SUBASM-02"</li><li>Anyone with the link opens it in a browser. No CAD seat.</li></ul><details class="fmt all"><summary>What it takes in</summary><p><b>Native CAD, 40+ formats</b><br>STEP, IGES, JT, Parasolid, ACIS, CATIA, SolidWorks, Creo and NX, Inventor, Rhino, DWG, DXF, 3MF, IFC, Revit, PRC, U3D and more</p><p><b>Standard 3D</b><br>GLB and glTF, OBJ, FBX, USD and USDZ, STL, DAE, VRML, 3DS</p><p><b>Stored alongside</b><br>Images and video, plus native Maya, Blender, 3ds Max, CLO and Browzwear files</p></details>`,
   tryit:"Drag to spin it, and look at the scene tree. This is the raw CAD, already light enough for the web.",
   n:`Windchill, Teamcenter, Vault, Epicor: API + webhooks. The trigger is usually an approval or release state. Native CAD formats are the CAD add-on.`},
- {id:"h2",type:"demo",label:"V2 · Colors + clean tree",sec:"how",strip:1,ver:2,pick:1,sg:1,mat:1,vs:1,stats:[["1.0 MB","light enough for any phone"],["185 / 185","parts with a number and a name"],["83","part numbers, each with a material"]],k:"How it works · Version 2",
+ {id:"h2",type:"demo",label:"V2 · Colors + clean tree",sec:"how",strip:1,ver:2,pick:1,sg:1,mat:1,stats:[["1.0 MB","light enough for any phone"],["185 / 185","parts with a number and a name"],["83","part numbers, each with a material"]],k:"How it works · Version 2",
   t:"Library colors, and a scene tree anyone can read.",
   b:`<p>Version 2 of the same asset:</p><ul><li>The scene tree is cleaned up: "Part20" becomes a part number and a plain description</li><li>Each part number is mapped to a material, so every matching part gets it at once</li><li>Sub-assemblies kept; proprietary internals can be stripped before anything leaves the company</li></ul>`,
   tryit:"Open the scene tree, or click any part: you get its number and description, and the dot shows its material.",
   n:`The part names are what make parts catalogs and work instructions possible later.`},
- {id:"h3",type:"demo",label:"V3 · Full materials",sec:"how",strip:2,ver:3,ctl:1,vs:1,k:"How it works · Version 3",
+ {id:"h3",type:"demo",label:"V3 · Full materials",sec:"how",strip:2,ver:3,ctl:1,k:"How it works · Version 3",
   t:"Full materials. One asset, every team pulls from it.",
   b:`<p>Version 3: photoreal materials, baked to textures, 3.6 MB.</p><ul><li>Painted castings, machined steel, safety yellow, readable labels, and still light enough for a phone</li><li>Comments and hotspots carry across versions</li><li>Every embed updates to the current version automatically</li><li><b>Original CAD always kept</b>; GLB, USDZ and FBX out, plus renders</li><li>Connects to your PLM, ERP, PIM and eCommerce systems through open APIs</li></ul><p>From here it splits into two teams.</p>`,
-  tryit:"Try Exploded view, or Rotate. V1, V2, V3 below jump between the versions.",
+  tryit:"Try Exploded view, or Rotate. Click V1, V2 or V3 at the top to compare.",
   stat:["2 weeks → 15 minutes","Astec: engineers used to spend 2 weeks prepping one model. VNTANA automates it."],
   n:`Freshness: next year one thing changes, upload the new CAD as a new version, everything downstream updates. No new photo shoot. Next is the branch slide: ask which team is on the call and go there first.`},
 
@@ -899,7 +889,7 @@ function go(i,fromBack){
   document.body.classList.toggle("hs-on",!!it.hs); document.body.classList.toggle("an-on",!!it.an);
   document.querySelectorAll(".hs.open").forEach(x=>x.classList.remove("open"));
   if(it.an) document.querySelectorAll(".hs.ann").forEach((x,k)=>{ x.classList.toggle("open",k===0); if(k===0) setTimeout(()=>flipAnn(x),900); });
-  $("versions").classList.toggle("show",!!it.vs); $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats); if(it.stats) $("stats").innerHTML=it.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join(""); resetCtl();
+  $("qrbox").classList.toggle("show",!!it.qr); $("stats").classList.toggle("show",!!it.stats); if(it.stats) $("stats").innerHTML=it.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join(""); resetCtl();
   viewer.picking=!!(it.pick||it.hs); $("stepsUi").classList.remove("show");
   try{ viewer.enableAutoRotate=false; }catch(_){}
   if(it.flow) runFlow(); if(it.ov==="dest") runDest(); if(it.ov==="renders") showRender(0);
@@ -931,13 +921,11 @@ function setVersion(n,cb){
   $("ldTxt").textContent=`Loading ${VERS[n].label}`; $("ld").classList.add("show");
   viewer.src=n===3?v3url:VERS[n].src;
   try{ viewer.usdzSrc=n===3?(v3usdz||""):""; }catch(_){}
-  [...$("versions").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",+b.dataset.v===n));
 }
 function showBadge(n,it){
   const v=VERS[n]; const hide=it.ov||it.pick||it.play;
   $("badge").innerHTML=`<b><span class="tag">${v.label}</span>${v.b}</b>${v.d}`; $("badge").classList.toggle("show",!hide);
-  $("versions").innerHTML=[1,2,3].map(k=>`<button data-v="${k}" class="${k===n?"on":""}"><b>V${k}</b><span>${VERS[k].short}</span></button>`).join('<span class="arrow">&#8594;</span>'); }
-$("versions").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; const n=+b.dataset.v; if(n!==I[cur].ver) go(IDX["h"+n]); };
+  }
 function walkSG(){ const sg=viewer.sceneGraph, out=[];
   if(sg)(function w(n,path){ const p=n.name?[...path,n.name]:path;
     if((n.type==="mesh"||n.type==="primitive")&&!(n.children||[]).some(c=>c.type==="primitive")) out.push({uuid:n.uuid,segs:p});
