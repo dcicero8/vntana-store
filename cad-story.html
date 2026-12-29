@@ -181,9 +181,9 @@
   .pdpipe em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--blue);color:#fff;font-style:normal;font-size:12.5px;font-weight:500;border-radius:999px;padding:5px 14px;white-space:nowrap}
   @keyframes pdf{to{background-position:0 12px}}
   .pdshot{position:relative}
-  .pdshot .full{display:block;width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.13)}
+  .pdshot .full{display:block;width:100%;height:auto;aspect-ratio:1512/733;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.13)}
   .pdzoom{position:absolute;right:1.5%;top:9%;height:96%;background:#fff;border:3px solid var(--blue);border-radius:12px;padding:10px 6px 8px 12px;box-shadow:0 14px 40px rgba(30,40,120,.28)}
-  .pdzoom img{height:100%;display:block}
+  .pdzoom img{height:100%;width:auto;aspect-ratio:470/718;display:block}
   .ov.show .pdzoom{animation:pdz .5s .25s both}
   .ov.show .pdzoom img{animation:pdr 2.2s .7s linear both}
   @keyframes pdz{from{opacity:0;transform:scale(.8)}}
@@ -584,7 +584,7 @@
         <div class="pd">
           <div class="pdsrc"><div><b>PIM</b><span>Descriptions, sizes, specifications</span></div><div><b>PLM</b><span>Part number, revision, release state</span></div><div><b>ERP</b><span>Item data, components, quantities</span></div></div>
           <div class="pdpipe"><i></i><i></i><i></i><em>Open APIs</em></div>
-          <div class="pdshot"><img class="full" src="assets/pump-skid/platform_v3_attributes.png" alt="The PS-0040 pump skid in the VNTANA platform, version 3, with its attributes"><div class="pdzoom"><img src="assets/pump-skid/platform_attributes_zoom.png" alt="Attributes on the asset: part number PS-0040, pump size 4 x 3 - 10, motor power 20 HP, motor speed 1780 RPM, power supply 3 PH 60 HZ, revision A, lifecycle state Released, source system PIM"></div></div>
+          <div class="pdshot"><img class="full" width="1512" height="733" src="assets/pump-skid/platform_v3_attributes.png" alt="The PS-0040 pump skid in the VNTANA platform, version 3, with its attributes"><div class="pdzoom"><img width="470" height="718" src="assets/pump-skid/platform_attributes_zoom.png" alt="Attributes on the asset: part number PS-0040, pump size 4 x 3 - 10, motor power 20 HP, motor speed 1780 RPM, power supply 3 PH 60 HZ, revision A, lifecycle state Released, source system PIM"></div></div>
         </div>
       </div>
       <div class="ov dim" id="ov-dest">
