@@ -103,6 +103,32 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
 .kitbtn{width:100%;margin-top:.7rem;font-size:.82rem;font-weight:800;background:var(--navy);color:#fff;border:none;border-radius:9px;padding:.65rem;cursor:pointer;}
 .kitbtn:hover{background:var(--steel);}
 
+/* 2D drawing: takes the viewer's place for assemblies that have no 3D */
+#d2{position:absolute;inset:0;z-index:3;background:#fff;display:none;flex-direction:column;}
+.viewer-col.d2 #d2{display:flex;}
+.viewer-col.d2 .hint,.viewer-col.d2 .legend,.viewer-col.d2 vntana-center-button,.viewer-col.d2 .loading{display:none!important;}
+.d2-hd{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);}
+.d2-hd .kick{font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);}
+.d2-hd b{font-size:.86rem;}
+.d2-hd p{font-size:.72rem;color:var(--muted);line-height:1.4;}
+.d2-hd button{margin-left:auto;background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:.45rem .8rem;font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+.d2-hd button:hover{background:var(--navy);color:#fff;}
+#d2-svg{flex:1;min-height:0;padding:.6rem 1rem;}
+#d2-svg svg{width:100%;height:100%;display:block;}
+.hs{cursor:pointer;outline:none;}
+.hs .s{fill:#fff;stroke:#2b3b49;stroke-width:2;stroke-linejoin:round;}
+.hs .t{fill:none;stroke:#2b3b49;stroke-width:1.2;}
+.hs .ld{stroke:#9aa8b3;stroke-width:1.2;}
+.hs .b{fill:#fff;stroke:#14222e;stroke-width:2;}
+.hs text{font-size:19px;font-weight:700;fill:#14222e;text-anchor:middle;dominant-baseline:central;}
+.hs:hover .b,.hs:focus-visible .b{stroke:var(--orange);stroke-width:4;}
+.hs:hover .s,.hs:focus-visible .s{stroke:var(--orange);}
+.hs.on .s{fill:#fde3d5;stroke:var(--orange);stroke-width:3;}
+.hs.on .t{stroke:var(--orange);}
+.hs.on .b{fill:var(--orange);stroke:var(--orange);}
+.hs.on text{fill:#fff;}
+.tag.d2t{background:var(--rep);}
+
 /* BOM tree */
 .bom-col{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;}
 .bc-head{padding:.9rem 1rem .7rem;border-bottom:1px solid var(--line);}
@@ -219,6 +245,8 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
 
 @media(max-width:980px){.grid{grid-template-columns:1fr;height:auto;}.viewer-col{height:62vw;min-height:320px;}.bom-col{height:auto;max-height:none;}.tree{max-height:none;}
   .kit-in{grid-template-columns:1fr;grid-template-rows:auto 45% 1fr auto;}.kit-hd,.kit-ft{grid-column:1;}.kit-img{border-right:none;border-bottom:1px solid var(--line);}}
+@media(max-width:980px){.viewer-col.d2{height:auto;min-height:0;padding-bottom:1rem;background:#fff;}.viewer-col.d2 vntana-viewer{position:absolute;inset:0;visibility:hidden;}
+  .viewer-col.d2 #d2{position:relative;}#d2-svg{padding-bottom:.6rem!important;}.viewer-col.d2 #detail{position:relative;left:auto;bottom:auto;margin:0 1rem;width:auto;}}
 @media(max-width:700px){header{gap:.5rem;padding:0 .75rem;}header .sub,header .vn,header label,header .brand span{display:none;}header .brand{font-size:.85rem;}header select{max-width:120px;min-width:0;flex:1;}.legend{display:none;}
   #landing h1{font-size:1.45rem;}.vinbox .row{flex-direction:column;}.ctx{gap:.8rem;}#detail{bottom:.8rem;}}
 </style>
@@ -271,6 +299,10 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
         <div><span class="dot exact"></span>Exact: part number 1:1 with CAD</div>
         <div><span class="dot representative"></span>Representative position</div>
         <div><span class="dot not_modelled"></span>Not modelled</div>
+      </div>
+      <div id="d2" role="group" aria-label="2D parts drawing">
+        <div class="d2-hd"><div><div class="kick">No 3D for this assembly, shown in 2D</div><b id="d2-title"></b><p>Click a numbered part. Sample drawing for this demo, not an engineering drawing.</p></div><button id="d2-x">Back to 3D</button></div>
+        <div id="d2-svg"></div>
       </div>
       <div id="detail"></div>
       <div class="hint">Click a part on the model &nbsp;·&nbsp; Drag to rotate &nbsp;·&nbsp; Scroll to zoom</div>
@@ -386,11 +418,10 @@ function initLanding(){
   CUST=D.customers[0];
   $("chips").insertAdjacentHTML("beforeend",D.vins.map(v=>`<span class="chip" data-vin="${v.vin}">${v.vin}<small>${esc(typeName(v.type))}</small></span>`).join(""));
   $("chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ $("vin").value=c.dataset.vin; lookup(); });
-  // landing shortcut: open the tanker VIN and land on the airbag line
-  const ab=D.vins.find(v=>SHORTCUTS[v.bom]);
-  if(ab){ const s=SHORTCUTS[ab.bom][0];
-    $("chips").insertAdjacentHTML("beforeend",`<span class="chip jump" id="jump">Jump to ${esc(s.label.toLowerCase())} &rsaquo;</span>`);
-    $("jump").onclick=()=>{ $("vin").value=ab.vin; openVin(ab); jumpTo(s.line); }; }
+  // landing shortcuts: open the VIN and land on the line
+  D.vins.forEach(v=>(SHORTCUTS[v.bom]||[]).forEach(s=>{
+    $("chips").insertAdjacentHTML("beforeend",`<span class="chip jump" data-l="${s.line}">Jump to ${esc(s.label.replace(/^[A-Z][a-z]/,m=>m.toLowerCase()))} &rsaquo;</span>`);
+    $("chips").lastElementChild.onclick=()=>{ $("vin").value=v.vin; openVin(v); jumpTo(s.line); }; }));
   // demo trailer cards: high-res render per VIN, click opens that VIN
   $("trailers").innerHTML=D.vins.map(v=>{ const c=D.customers.find(x=>x.id===v.customer);
     return `<div class="trailer" data-vin="${v.vin}" role="button" tabindex="0"><img src="assets/brucerock/demo2/hero_${v.type}.jpg" alt="${esc(typeName(v.type))}, rendered from the 3D model" loading="lazy">`+
@@ -410,7 +441,7 @@ function lookup(){
 }
 $("go").onclick=lookup; $("vin").addEventListener("keydown",e=>{ if(e.key==="Enter") lookup(); });
 $("home").onclick=()=>showLanding();
-function showLanding(){ $("desk").style.display="none"; $("landing").style.display="block"; closeDetail(); $("vin").focus(); }
+function showLanding(){ $("desk").style.display="none"; $("landing").style.display="block"; hideDrawing(); closeDetail(); $("vin").focus(); }
 
 // ---------- desk ----------
 function openVin(v){
@@ -429,7 +460,8 @@ function openVin(v){
   $("quick").querySelectorAll(".qbtn").forEach(b=>b.onclick=()=>jumpTo(b.dataset.l));
 }
 // demo shortcuts per BOM: the BPW airbag sits under the tanker, hidden from the default camera
-const SHORTCUTS={"165584":[{line:"970",label:"Airbag",sub:"BPW Airlight II, 05.429.43.69.0"}]};
+// line 620 has no 3D: it opens the clickable 2D drawing
+const SHORTCUTS={"166070":[{line:"620",label:"2D drawing",sub:"parts with no 3D"}],"165584":[{line:"970",label:"Airbag",sub:"BPW Airlight II, 05.429.43.69.0"}]};
 function jumpTo(line){
   if($("search").value){ $("search").value=""; renderTree(); }
   select(line);
@@ -451,7 +483,7 @@ function openType(tid){
 const ctxField=(k,v,mono,id)=>`<div class="f"><i>${k}</i><b class="${mono?'mono':''}" ${id?`id="${id}"`:''}>${esc(v)}</b></div>`;
 function enterDesk(){
   $("landing").style.display="none"; $("desk").style.display="block";
-  $("newlook").onclick=showLanding; $("search").value=""; closeDetail(); SEL=null;
+  $("newlook").onclick=showLanding; $("search").value=""; hideDrawing(); closeDetail(); SEL=null;
   renderTree(); loadModel(TYPE.glb);
 }
 
@@ -483,11 +515,44 @@ function rowHTML(r,d){
   return `<div class="r${nm?" nm":""}${SEL===r.line?" sel":""}" data-l="${r.line}" title="${nm?"Not modelled in 3D":""}" style="margin-left:${d*14}px">
     <span class="ln">${ln}</span><span class="d" title="${esc(r.desc)}">${esc(r.desc)}</span>
     <span class="p">${money(priceFor(r.price))}</span>
-    <span class="s"><span class="dot ${r.match}" title="${esc(MATCH_TXT[r.match])}"></span>${r.pn} · ${r.type==="Asm"?"Assembly":"Part"} · qty ${fmtQty(r.req)} ${r.uom}${kit}${nm?'<span class="tag no3d">Not in 3D</span>':""}</span></div>`;
+    <span class="s"><span class="dot ${r.match}" title="${esc(MATCH_TXT[r.match])}"></span>${r.pn} · ${r.type==="Asm"?"Assembly":"Part"} · qty ${fmtQty(r.req)} ${r.uom}${kit}${drawingFor(r.line)?'<span class="tag d2t">2D drawing</span>':nm?'<span class="tag no3d">Not in 3D</span>':""}</span></div>`;
 }
 const fmtQty=q=>{ const n=parseFloat(q); return isNaN(n)?q:(Math.round(n*100)/100).toString(); };
 $("search").addEventListener("input",renderTree);
 $("showall").addEventListener("change",()=>{ renderTree(); if(viewer.sceneGraph) buildIndex(1); });
+
+// ---------- 2D drawings (assemblies with no 3D) ----------
+// Keyed by BOM, then assembly line. Each hot spot is one numbered bubble tied to a BOM line, so the
+// drawing and the BOM list drive the same select(). Shapes are a made-up sample, not a BRE drawing.
+const hs=(n,line,x,y,lead,art)=>`<g class="hs" data-l="${line}" data-n="${n}" role="button" tabindex="0">${art}<path class="ld" d="${lead}"/><circle class="b" cx="${x}" cy="${y}" r="18"/><text x="${x}" y="${y}">${n}</text></g>`;
+const DRAWINGS={"166070":{"620":{title:"Hydraulic filter and spool valve",svg:`<svg viewBox="0 0 960 400" preserveAspectRatio="xMidYMid meet">
+  <path d="M40 210H790" stroke="#9aa8b3" stroke-width="1.2" stroke-dasharray="14 5 3 5" fill="none"/>
+  <path d="M640 150L845 92M640 262L845 310" stroke="#9aa8b3" stroke-width="1.2" stroke-dasharray="5 5" fill="none"/>`
+  +hs(4,"620.40",95,60,"M95 78V178",`<path class="s" d="M66 310V222Q66 178 110 178H128V242H122V310Z"/><rect class="s" x="58" y="300" width="72" height="24" rx="3"/><rect class="s" x="126" y="170" width="24" height="80" rx="3"/><path class="t" d="M150 184H172V236H150M157 184V236M164 184V236"/>`)
+  +hs(1,"620.10",285,40,"M285 58V140",`<rect class="s" x="215" y="140" width="140" height="92" rx="8"/><path class="s" d="M232 232H338V338Q338 362 312 362H258Q232 362 232 338Z"/><rect class="s" x="225" y="232" width="120" height="20" rx="3"/><rect class="s" x="268" y="362" width="34" height="14" rx="2"/><circle class="t" cx="285" cy="186" r="25"/><circle class="t" cx="285" cy="186" r="16"/><path class="t" d="M252 268V336M268 268V344M285 268V344M302 268V344M318 268V336"/>`)
+  +hs(3,"620.30",440,60,"M440 78V170",`<path class="s" d="M396 186H422V234H396Z"/><path class="s" d="M458 186H484V234H458Z"/><rect class="s" x="420" y="170" width="40" height="80" rx="4"/><path class="t" d="M420 192H460M420 228H460M403 186V234M410 186V234M466 186V234M474 186V234"/>`)
+  +hs(2,"620.20",640,40,"M640 58V140",`<rect class="s" x="560" y="140" width="160" height="140" rx="8"/><rect class="s" x="526" y="176" width="34" height="68" rx="4"/><rect class="s" x="720" y="168" width="44" height="84" rx="12"/><circle class="s" cx="604" cy="210" r="22"/><circle class="t" cx="604" cy="210" r="13"/><circle class="s" cx="672" cy="210" r="22"/><circle class="t" cx="672" cy="210" r="13"/><path class="s" d="M630 280H650V318H630Z"/><path class="s" d="M634 318L618 366H634L648 318Z"/><circle class="s" cx="625" cy="370" r="11"/><path class="t" d="M574 154H588M692 154H706M574 266H588M692 266H706"/>`)
+  +hs(6,"620.60",915,40,"M901 51L880 66",`<rect class="s" x="800" y="66" width="112" height="60" rx="5"/><circle class="t" cx="809" cy="75" r="3"/><circle class="t" cx="903" cy="75" r="3"/><circle class="t" cx="809" cy="117" r="3"/><circle class="t" cx="903" cy="117" r="3"/><path class="t" d="M822 86H890M822 97H890M822 108H868"/>`)
+  +hs(5,"620.50",915,374,"M901 363L880 346",`<path class="s" d="M800 276H912V330L896 346H800Z"/><path class="t" d="M896 346V330H912M814 294H890M814 307H890M814 320H862"/>`)
+  +`</svg>`}}};
+function drawingFor(line){
+  if(MODE!=="vin"||!VIN) return null; const set=DRAWINGS[VIN.bom]||{};
+  for(let l=line;l;l=byLine[l]&&byLine[l].parent) if(set[l]) return {line:l,...set[l]};
+  return null;
+}
+let D2=null;
+function showDrawing(dr,line){
+  if(D2!==dr.line){ D2=dr.line; $("d2-title").textContent=`${dr.title} (BOM line ${dr.line})`; $("d2-svg").innerHTML=dr.svg;
+    $("d2-svg").querySelectorAll(".hs").forEach(g=>{ const l=g.dataset.l; g.setAttribute("aria-label",`Part ${g.dataset.n}, ${byLine[l].desc}`);
+      g.onclick=()=>select(l,false); g.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(l,false); } }; }); }
+  $("d2-svg").querySelectorAll(".hs").forEach(g=>{ const on=g.dataset.l===line; g.classList.toggle("on",on); g.setAttribute("aria-pressed",on); });
+  document.querySelector(".viewer-col").classList.add("d2"); fitDrawing();
+}
+function hideDrawing(){ D2=null; document.querySelector(".viewer-col").classList.remove("d2"); }
+// keep the drawing clear of the part card that sits over the bottom of the column
+function fitDrawing(){ if(!D2) return; const c=$("detail"); $("d2-svg").style.paddingBottom=c.classList.contains("on")?`calc(${c.offsetHeight}px + 4.2rem)`:".6rem"; }
+window.addEventListener("resize",fitDrawing);
+$("d2-x").onclick=()=>{ hideDrawing(); closeDetail(); clearFx(); renderNow(); };
 
 // ---------- selection + detail card ----------
 let SEL=null, lastSel=0;
@@ -506,7 +571,8 @@ function select(line,fromTree){
   const el=document.querySelector(`.r[data-l="${CSS.escape(line)}"]`); el&&el.scrollIntoView({block:fromTree?"nearest":"center",behavior:"smooth"});
   const parent=r.parent&&byLine[r.parent]&&MODE==="vin"?byLine[r.parent]:null;
   const kit=(r.kits||[])[0]?KITS[r.kits[0]]:null;
-  const ms=r.match==="not_modelled"?`<div class="mstate not_modelled"><div class="ph">No 3D<br>image</div><span>${MATCH_TXT.not_modelled} An OEM drawing or photo can be attached here.</span></div>`
+  const dr=drawingFor(line);
+  const ms=dr?"":r.match==="not_modelled"?`<div class="mstate not_modelled"><div class="ph">No 3D<br>image</div><span>${MATCH_TXT.not_modelled} An OEM drawing or photo can be attached here.</span></div>`
           :`<div class="mstate"><span class="dot ${r.match}"></span><span>${MATCH_TXT[r.match]}</span></div>`;
   $("detail").innerHTML=`<button class="x" id="dx" aria-label="Close">&times;</button>
     <div class="pn">Bruce Rock part ${r.pn}${MODE==="vin"?" · BOM line "+r.line:""}</div>
@@ -517,10 +583,11 @@ function select(line,fromTree){
       <input class="qty" id="dq" type="number" min="1" value="1" aria-label="Quantity"><button class="add" id="dadd">Add to order</button></div>
     ${kit?`<button class="kitbtn" id="dkit">Open kit: ${esc(kit.title)} (${kit.components.length} parts) &rsaquo;</button>`:""}`;
   $("detail").classList.add("on"); $("detail").classList.toggle("nm",r.match==="not_modelled");
-  $("dx").onclick=()=>{ closeDetail(); clearFx(); renderNow(); };
+  $("dx").onclick=()=>{ closeDetail(); clearFx(); renderNow(); if(D2) showDrawing(drawingFor(D2),null); };
   if(parent) $("up").onclick=()=>select(parent.line,false);
   $("dadd").onclick=()=>addToCart({bomLine:MODE==="vin"?r.line:"",bre:r.pn,oem:"",desc:r.desc,base:r.price,qty:+$("dq").value||1});
   if(kit) $("dkit").onclick=()=>openKit(kit.id,r.line);
+  if(dr){ $("detail").classList.remove("nm"); showDrawing(dr,line); } else hideDrawing();
   highlight(line);
 }
 function closeDetail(){ SEL=null; $("detail").classList.remove("on"); document.querySelectorAll(".r.sel").forEach(e=>e.classList.remove("sel")); }
