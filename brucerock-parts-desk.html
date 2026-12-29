@@ -188,8 +188,18 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
 .kit-tabs button{font-size:.66rem;border:1px solid var(--line);background:#fff;border-radius:14px;padding:.25rem .6rem;cursor:pointer;color:var(--steel);}
 .kit-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);}
 .kit-pic{flex:1;overflow:auto;background:#f7f9fa;min-height:0;}
+.kit-wrap{position:relative;width:100%;}
+.kit-wrap.zoom{width:200%;}
 .kit-pic img{width:100%;display:block;cursor:zoom-in;}
-.kit-pic img.zoom{width:200%;cursor:zoom-out;}
+.kit-wrap.zoom img{cursor:zoom-out;}
+/* clickable bubbles on a real OEM drawing */
+.spot{position:absolute;width:3.1%;aspect-ratio:1;min-width:20px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(232,98,29,.45);background:rgba(232,98,29,.07);cursor:pointer;padding:0;}
+.spot:hover,.spot:focus-visible{border-color:var(--orange);background:rgba(232,98,29,.22);outline:none;box-shadow:0 0 0 3px rgba(232,98,29,.2);}
+.spot.on{border-color:var(--orange);background:rgba(232,98,29,.32);box-shadow:0 0 0 4px rgba(232,98,29,.3);}
+.kit-tip{padding:.45rem .8rem;font-size:.74rem;font-weight:600;color:#a8430f;background:#fff4ee;border-bottom:1px solid #f7d7c4;display:none;}
+.kit-tip.on{display:block;}
+.kr.has{cursor:pointer;}
+.kr.hit{background:#fde3d5;box-shadow:inset 0 0 0 2px var(--orange);}
 .kit-tbl{display:flex;flex-direction:column;min-height:0;}
 .kit-tbl .tools{padding:.6rem .8rem;border-bottom:1px solid var(--line);display:flex;gap:.5rem;align-items:center;}
 .kit-rows{flex:1;overflow-y:auto;}
@@ -248,7 +258,7 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
 @media(max-width:980px){.viewer-col.d2{height:auto;min-height:0;padding-bottom:1rem;background:#fff;}.viewer-col.d2 vntana-viewer{position:absolute;inset:0;visibility:hidden;}
   .viewer-col.d2 #d2{position:relative;}#d2-svg{padding-bottom:.6rem!important;}.viewer-col.d2 #detail{position:relative;left:auto;bottom:auto;margin:0 1rem;width:auto;}}
 @media(max-width:700px){header{gap:.5rem;padding:0 .75rem;}header .sub,header .vn,header label,header .brand span{display:none;}header .brand{font-size:.85rem;}header select{max-width:120px;min-width:0;flex:1;}.legend{display:none;}
-  #landing h1{font-size:1.45rem;}.vinbox .row{flex-direction:column;}.ctx{gap:.8rem;}#detail{bottom:.8rem;}}
+  .spot{min-width:12px;border-width:1px;}#landing h1{font-size:1.45rem;}.vinbox .row{flex-direction:column;}.ctx{gap:.8rem;}#detail{bottom:.8rem;}}
 </style>
 </head>
 <body>
@@ -325,7 +335,7 @@ vntana-center-button{position:absolute;left:1rem;top:1rem;z-index:2;background:r
 
 <div id="kit"><div class="kit-in">
   <div class="kit-hd"><div><div class="kick">OEM kit breakdown</div><h2 id="kit-title"></h2><p id="kit-sub"></p></div><button class="x" id="kit-x">Close</button></div>
-  <div class="kit-img"><div class="kit-tabs" id="kit-tabs"></div><div class="kit-pic"><img id="kit-pic" alt="OEM exploded diagram"></div></div>
+  <div class="kit-img"><div class="kit-tabs" id="kit-tabs"></div><div class="kit-tip" id="kit-tip" role="status"></div><div class="kit-pic"><div class="kit-wrap" id="kit-wrap"><img id="kit-pic" alt="OEM exploded diagram"><div id="kit-spots"></div></div></div></div>
   <div class="kit-tbl"><div class="tools"><input class="search" id="kit-q" placeholder="Search this kit, e.g. airbag, bush, spring"></div><div class="kit-rows" id="kit-rows"></div></div>
   <div class="kit-ft"><span id="kit-src"></span><span>Bruce Rock part numbers for OEM components: cross-reference pending</span></div>
 </div></div>
@@ -421,7 +431,7 @@ function initLanding(){
   // landing shortcuts: open the VIN and land on the line
   D.vins.forEach(v=>(SHORTCUTS[v.bom]||[]).forEach(s=>{
     $("chips").insertAdjacentHTML("beforeend",`<span class="chip jump" data-l="${s.line}">Jump to ${esc(s.label.replace(/^[A-Z][a-z]/,m=>m.toLowerCase()))} &rsaquo;</span>`);
-    $("chips").lastElementChild.onclick=()=>{ $("vin").value=v.vin; openVin(v); jumpTo(s.line); }; }));
+    $("chips").lastElementChild.onclick=()=>{ $("vin").value=v.vin; openVin(v); jumpTo(s.line,s.kit); }; }));
   // demo trailer cards: high-res render per VIN, click opens that VIN
   $("trailers").innerHTML=D.vins.map(v=>{ const c=D.customers.find(x=>x.id===v.customer);
     return `<div class="trailer" data-vin="${v.vin}" role="button" tabindex="0"><img src="assets/brucerock/demo2/hero_${v.type}.jpg" alt="${esc(typeName(v.type))}, rendered from the 3D model" loading="lazy">`+
@@ -456,15 +466,17 @@ function openVin(v){
   $("alltoggle").style.display="";
   enterDesk();
   const qs=SHORTCUTS[v.bom]||[];
-  $("quick").innerHTML=qs.length?`<span>Quick find</span>`+qs.map(s=>`<button class="qbtn" data-l="${s.line}">${esc(s.label)}<small>${esc(s.sub)}</small></button>`).join(""):"";
-  $("quick").querySelectorAll(".qbtn").forEach(b=>b.onclick=()=>jumpTo(b.dataset.l));
+  $("quick").innerHTML=qs.length?`<span>Quick find</span>`+qs.map(s=>`<button class="qbtn" data-l="${s.line}" data-k="${s.kit||""}">${esc(s.label)}<small>${esc(s.sub)}</small></button>`).join(""):"";
+  $("quick").querySelectorAll(".qbtn").forEach(b=>b.onclick=()=>jumpTo(b.dataset.l,b.dataset.k));
 }
 // demo shortcuts per BOM: the BPW airbag sits under the tanker, hidden from the default camera
 // line 620 has no 3D: it opens the clickable 2D drawing
-const SHORTCUTS={"166070":[{line:"620",label:"2D drawing",sub:"parts with no 3D"}],"165584":[{line:"970",label:"Airbag",sub:"BPW Airlight II, 05.429.43.69.0"}]};
-function jumpTo(line){
+const SHORTCUTS={"166070":[{line:"620",label:"2D drawing",sub:"parts with no 3D"},
+  {line:"20.190",label:"Axle drawing",sub:"real K-Hitch PDF",kit:"kit1"}],"165584":[{line:"970",label:"Airbag",sub:"BPW Airlight II, 05.429.43.69.0"}]};
+function jumpTo(line,kit){
   if($("search").value){ $("search").value=""; renderTree(); }
   select(line);
+  if(kit&&KITS[kit]) openKit(kit,line);
 }
 function openType(tid){
   MODE="type"; VIN=null; TYPE=D.trailer_types.find(t=>t.id===tid);
@@ -602,9 +614,9 @@ viewer.addEventListener("pointerup",e=>{ if(!pdown) return; pdown=false; if(Math
   setTimeout(()=>{ if(SEL&&performance.now()-lastSel>150){ closeDetail(); clearFx(); renderNow(); } },90); },true);
 
 // ---------- kit drawer ----------
-let KIT=null, KIT_FROM=null;
+let KIT=null, KIT_FROM=null, KIT_ITEM=null;
 function openKit(id,fromLine){
-  KIT=KITS[id]; KIT_FROM=fromLine||null; $("kit-q").value="";
+  KIT=KITS[id]; KIT_FROM=fromLine||null; KIT_ITEM=null; $("kit-q").value="";
   $("kit-title").textContent=KIT.title;
   const lines=KIT.bom_lines.filter(l=>byLine[l]).map(l=>`${l} (${byLine[l].pn})`).join(", ");
   $("kit-sub").textContent=`${KIT.oem}${KIT.oem_model?" "+KIT.oem_model:""} · On this trailer's BOM as line ${lines} · ${VIN?VIN.vin:""}`;
@@ -614,22 +626,48 @@ function openKit(id,fromLine){
   $("kit-src").innerHTML=`Source: ${esc(KIT.oem)} documentation, `+(KIT.pdf?`<a href="${IMG_BASE+KIT.pdf}" target="_blank" rel="noopener">${esc(KIT.source_pdf)}</a>. Click a page number to open the PDF at that page.`:`${esc(KIT.source_pdf)}. Page numbers shown per part.`);
   $("kit").classList.add("on"); setTimeout(()=>$("kit-q").focus(),50);
 }
+const TIP="Click a numbered bubble to find the part, or a part to find its bubble. Click the drawing to zoom.";
 function showDiagram(i){
-  const d=KIT.diagrams[i]; const img=$("kit-pic"); img.classList.remove("zoom"); img.src=IMG_BASE+d.file;
+  const d=KIT.diagrams[i]; $("kit-wrap").classList.remove("zoom"); $("kit-pic").src=IMG_BASE+d.file;
   $("kit-tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+  const name=it=>(KIT.components.find(c=>String(c.item)===it)||{}).description||"";
+  $("kit-spots").innerHTML=(d.spots||[]).map(s=>`<button class="spot" data-item="${esc(s.item)}" style="left:${s.x}%;top:${s.y}%" title="${esc(s.label)}: ${esc(name(s.item))}" aria-label="Bubble ${esc(s.label)}, ${esc(name(s.item))}"></button>`).join("");
+  $("kit-spots").querySelectorAll(".spot").forEach(b=>b.onclick=()=>pickItem(b.dataset.item,true));
+  $("kit-tip").classList.toggle("on",!!d.spots); markItem();
 }
-$("kit-pic").onclick=function(){ this.classList.toggle("zoom"); };
+// one item number can sit on several bubbles (14) and several rows (10: LH/RH, new/old), so mark them all
+function markItem(){
+  document.querySelectorAll("#kit-spots .spot").forEach(b=>b.classList.toggle("on",b.dataset.item===KIT_ITEM));
+  const rows=[...document.querySelectorAll("#kit-rows .kr")]; rows.forEach(r=>r.classList.toggle("hit",r.dataset.item===KIT_ITEM));
+  const c=KIT_ITEM&&KIT.components.filter(c=>String(c.item)===KIT_ITEM);
+  $("kit-tip").textContent=c&&c.length?`Item ${KIT_ITEM}: ${c[0].description}${c.length>1?` (${c.length} options, pick one from the list)`:""}`:TIP;
+}
+function pickItem(item,fromDrawing){
+  KIT_ITEM=item;
+  if(fromDrawing){
+    if($("kit-q").value){ $("kit-q").value=""; renderKitRows(); } else markItem();
+    const r=document.querySelector("#kit-rows .kr.hit"); r&&r.scrollIntoView({block:"center",behavior:"smooth"});
+  } else {
+    const di=KIT.diagrams.findIndex(d=>(d.spots||[]).some(s=>s.item===item)); const cur=[...$("kit-tabs").children].findIndex(b=>b.classList.contains("on"));
+    if(di>=0&&di!==cur) showDiagram(di); else markItem();
+    const b=document.querySelector("#kit-spots .spot.on"); b&&b.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+  }
+}
+$("kit-pic").onclick=()=>$("kit-wrap").classList.toggle("zoom");
 function renderKitRows(){
   const q=$("kit-q").value.trim().toUpperCase();
   const rows=KIT.components.filter(c=>!q||(c.description||"").toUpperCase().includes(q)||(c.oem_part||"").toUpperCase().includes(q)||String(c.item).toUpperCase()===q);
   $("kit-rows").innerHTML=rows.map(c=>{ const i=KIT.components.indexOf(c);
-    return `<div class="kr${c.demo_pick?" pick":""}${c.applies?"":" na"}">
+    const has=KIT.diagrams.some(d=>(d.spots||[]).some(s=>s.item===String(c.item)));
+    return `<div class="kr${c.demo_pick?" pick":""}${c.applies?"":" na"}${has?" has":""}" data-item="${esc(c.item)}">
       <span class="it">${esc(c.item)}</span>
       <span class="dd">${esc(c.description)}</span>
       <span class="bb"><span class="pp">${money(priceFor(c.price))}</span><input class="qty" type="number" min="1" value="1" data-q="${i}" aria-label="Quantity"><button class="add ghost" data-a="${i}">Add</button></span>
       <span class="oo">OEM ${esc(c.oem_part||"-")}${c.qty?` <em>· qty in kit ${esc(c.qty)}</em>`:""}${c.page?(KIT.pdf?` <em>· <a class="pg" href="${IMG_BASE+KIT.pdf}#page=${c.page}" target="_blank" rel="noopener">p${c.page}</a></em>`:` <em>· p${c.page}</em>`):""}${c.group?` <em>· ${esc(c.group)}</em>`:""}</span>
       ${c.notes||!c.applies?`<span class="nt">${c.applies?"":"Not this build (other axle spread). "}${esc(c.notes)}</span>`:""}</div>`; }).join("")
     || `<div class="empty">Nothing in this kit matches "${esc(q)}".</div>`;
+  $("kit-rows").querySelectorAll(".kr.has").forEach(r=>r.onclick=e=>{ if(!e.target.closest("button,input,a")) pickItem(r.dataset.item,false); });
+  markItem();
   $("kit-rows").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
     const c=KIT.components[+b.dataset.a]; const q=+$("kit-rows").querySelector(`[data-q="${b.dataset.a}"]`).value||1;
     const kl=KIT_FROM||KIT.bom_lines.find(l=>byLine[l]);
@@ -707,7 +745,7 @@ fetch(DATA_URL).then(r=>r.json()).then(d=>{
   D=d; D.kits.forEach(k=>KITS[k.id]=k);
   initLanding(); renderCart();
   const p=new URLSearchParams(location.search);
-  if(p.get("vin")){ const v=D.vins.find(x=>x.vin===p.get("vin").toUpperCase()); if(v){ openVin(v); if(p.get("line")) jumpTo(p.get("line")); } }
+  if(p.get("vin")){ const v=D.vins.find(x=>x.vin===p.get("vin").toUpperCase()); if(v){ openVin(v); if(p.get("line")) jumpTo(p.get("line"),p.get("kit")); } }
   else if(p.get("type")) openType(p.get("type"));
 });
 </script>
